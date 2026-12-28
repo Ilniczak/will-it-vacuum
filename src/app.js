@@ -545,7 +545,7 @@ function frame(t) {
 follow()
 requestAnimationFrame(frame)
 if (new URLSearchParams(location.search).has('debug'))
-  window.flatbot = {
+  window.debug = {
     get scene() {
       return view?.scene
     },

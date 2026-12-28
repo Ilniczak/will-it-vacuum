@@ -1,4 +1,4 @@
-// Takes from the deposit of Sokienah, Bouzir and Berkouk what flatbot is compared with, house by house, and writes lists/published.json:
+// Takes from the deposit of Sokienah, Bouzir and Berkouk what our answers are compared with, house by house, and writes lists/published.json:
 //
 //   node study/homes/published.mjs wheelchair_reachability_audit_deposit_v1.0.zip     from https://doi.org/10.5281/zenodo.24377545
 //

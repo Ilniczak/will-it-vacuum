@@ -12,7 +12,7 @@ const s = (n, one, more = one + 's') => (n === 1 ? one : more)
 
 export const TEXT = {
   en: {
-    page: 'flatbot: draw your flat, watch a robot vacuum figure it out',
+    page: 'Will it vacuum? Draw your flat, watch a robot figure it out',
     title1: 'Draw your flat.',
     title2: 'Watch a robot vacuum figure it out.',
     lead: 'It starts with an empty map and a laser. Before it moves, you know if it fits.',
@@ -114,7 +114,7 @@ export const TEXT = {
     onwardExportHint: 'The Export menu of the editor',
     onwardHumanoid: 'Make a mess for a humanoid',
     onwardHumanoidHint: 'It finds your things and puts them away',
-    source: 'flatbot is open source.',
+    source: 'This page is open source.',
     sourceLink: 'See the code on GitHub',
     scene: '3D model of the flat with the robot at work. Arrow keys turn the view, the space bar pauses.',
 
@@ -158,7 +158,7 @@ export const TEXT = {
     pictureLine: (min, m, d) => [`${min} ${s(min, 'minute')}, ${m}\u00a0m driven`, `by a ${d}\u00a0cm robot`]
   },
   pl: {
-    page: 'flatbot: narysuj mieszkanie i zobacz, jak radzi sobie w nim robot',
+    page: 'Will it vacuum? Narysuj mieszkanie i zobacz, jak radzi sobie robot',
     title1: 'Narysuj mieszkanie.',
     title2: 'Zobacz, jak poradzi sobie robot.',
     lead: 'Zaczyna z pustą mapą i laserem. Zanim ruszy, wiadomo, czy się zmieści.',
@@ -261,7 +261,7 @@ export const TEXT = {
     onwardExportHint: 'Menu Eksport w edytorze',
     onwardHumanoid: 'Bałagan dla humanoida',
     onwardHumanoidHint: 'Znajdzie rzeczy i odłoży je na miejsce',
-    source: 'flatbot ma otwarty kod.',
+    source: 'Ta strona ma otwarty kod.',
     sourceLink: 'Zobacz go na GitHubie',
     scene: 'Model 3D mieszkania z pracującym robotem. Strzałki obracają widok, spacja zatrzymuje.',
 

@@ -21,6 +21,9 @@ with a file for every home, `results.json` with every number, `results.md` to re
 stage, in the main run only after stage 0 and at the end. How far a run is stands in `log.txt`. One that was interrupted goes on where it stopped. The
 same code and the same homes give the same bytes, with any number of threads.
 
+In the plan, the code and the results our robot is called `flatbot`. That was the first name of the project. These files were sealed or written with
+it, so we left it.
+
 | Option              |                                                                                                      |
 | ------------------- | ---------------------------------------------------------------------------------------------------- |
 | `--stages 1,4`      | only these. What the others have found already still goes into the report                            |
@@ -163,7 +166,8 @@ fetches those files from their makers and calculates it again.
   wall. In the main run about a third of the difference went away with it, 2.9 of 8.4 points (2.2 and 5.9 in the middle). So the same pair is run with
   such a map as well, and whoever quotes the main result has to quote this one.
 - **One matcher, one laser.** How much the order matters depends on how big the errors are, and the report draws it so.
-- **Three planners are not three independent witnesses.** flatbot, the snake and BA\* share a map and a laser, and all of them were written here.
+- **Three planners are not three independent witnesses.** Our robot's own planner, the snake and BA\* share a map and a laser, and all of them were written
+  here.
 - **The noise protocol of the papers is not their experiment.** Their planners did not run here, and our homes are flats, not halls.
 - **The homes are made up.** Those of the generator are furnished without a thought for robots (docs/homes.md), the ProcTHOR houses were made
   by others. MuJoCo (stage 7) checks the body and the laser, not the matcher and the planner.

@@ -1,13 +1,13 @@
-# flatbot
+# Will it vacuum?
 
 **Draw your flat. Watch a robot vacuum figure it out.**
 
-[<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/flatbot.png"><img src="docs/media/flatbot.webp" width="100%" alt="A drawing rises into a paper model of a flat. A robot vacuum maps it, cleans it and drives home."></picture>][demo]
+[<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/film.png"><img src="docs/media/film.webp" width="100%" alt="A drawing rises into a paper model of a flat. A robot vacuum maps it, cleans it and drives home."></picture>][demo]
 
 [<img src="docs/media/try.png" height="44" alt="Try it in your browser">][demo]
 
 - **It starts with an empty map** and a laser, finds its way, cleans and drives home. The film is one such run, sped up.
-- **It says whether your robot fits** and, where it does not, what to move and how far.
+- **The page says whether your robot fits** and, where it does not, what to move and how far.
 - **No account, nothing to install.** It is all simulated, and your flat stays in your browser.
 
 [Will it fit](#will-your-robot-fit) · [write a brain](#race-your-own-brain) · [two legs](#a-robot-on-two-legs) · [run it yourself](#on-your-own-computer) · [Gazebo, ROS 2, MuJoCo](#in-other-simulators) · [the study](#the-study) · [po polsku](README.pl.md)
@@ -24,13 +24,13 @@ No time to draw? [Take a made-up flat][random].
 
 ## Will your robot fit?
 
-Pick the size of the robot you have or want to buy. flatbot marks the gaps that keep it out. Here is the bookshelf from the plan above:
+Pick the size of the robot you have or want to buy. The page marks the gaps that keep it out. Here is the bookshelf from the plan above:
 
 ![The bookshelf leaves a gap of 28 cm. Moved by 12 cm, it opens 3.2 m² more floor. Less than 9 cm cannot work.](docs/media/advice.png)
 
 <!-- numbers in the picture and its description: node tools/film.mjs --stills advice -->
 
-- **What do I have to move?** If one thing is enough, flatbot says what, which way and how far. Of the moves it tried here, 12 cm is the shortest that leaves 2 cm to spare. Less than 9 cm cannot work, whichever one thing you move: that is [our proof](docs/smallest-shift.md).<!-- numbers: docs/smallest-shift.md, second paragraph and "What the pages say, and when" -->
+- **What do I have to move?** If one thing is enough, the page says what, which way and how far. Of the moves it tried here, 12 cm is the shortest that leaves 2 cm to spare. Less than 9 cm cannot work, whichever one thing you move: that is [our proof](docs/smallest-shift.md).<!-- numbers: docs/smallest-shift.md, second paragraph and "What the pages say, and when" -->
 - **Would another robot do better?** A lower one gets under the sofa. A narrower one gets between the chairs.
 - **Why is there still dirt?** After the run, missed floor [gets a colour for the reason](docs/media/why.png): out of reach, along an edge, between two lanes, or never visited.
 
@@ -38,7 +38,7 @@ Pick the size of the robot you have or want to buy. flatbot marks the gaps that 
 
 In the [arena][arena], robots with different ideas clean the same flat side by side.
 
-![Four robots in the same flat. Cleaned: Bounce 26%, Spiral 35%, Greedy 62%, flatbot 64%.](docs/media/arena.png)
+![Four robots in the same flat. Cleaned: Bounce 26%, Spiral 35%, Greedy 62%, our robot 64%.](docs/media/arena.png)
 
 <!-- numbers in the picture and its description: node tools/film.mjs --stills arena -->
 
@@ -59,7 +59,7 @@ export default function* greedy(robot) {
 
 **[Open them in the arena][brain]** and press Run: a tie with Greedy. Then change a line. A brain gets a laser, a bumper, the map it has drawn so far and the numbers of the rooms on it, but not the plan. [`pilot.js`](src/brains/pilot.js) explains every move.
 
-What there is to beat, on average over twelve flats: after an hour Bounce, which turns at random, has cleaned 75% of the floor it can reach, Greedy 97%, flatbot 98%. In the middle flat Greedy needs 33.5 minutes to finish, flatbot 21.<!-- numbers: docs/brains.md, "They know where they are": column 60 min, and "Minutes" in the last table --> If they have to find out where they are, Greedy comes to 96% and flatbot to 97%.<!-- numbers: docs/brains.md, "They have to find out", column 60 min --> We wrote the brains with these flats, so this is no test. [All brains, all numbers](docs/brains.md). [Where each number comes from](docs/numbers.md).
+What there is to beat, on average over twelve flats: after an hour Bounce, which turns at random, has cleaned 75% of the floor it can reach, Greedy 97%, our robot, the one in the film, 98%. In the middle flat Greedy needs 33.5 minutes to finish, our robot 21.<!-- numbers: docs/brains.md, "They know where they are": column 60 min, and "Minutes" in the last table --> If they have to find out where they are, Greedy comes to 96% and our robot to 97%.<!-- numbers: docs/brains.md, "They have to find out", column 60 min --> We wrote the brains with these flats, so this is no test. [All brains, all numbers](docs/brains.md). [Where each number comes from](docs/numbers.md).
 
 ## A robot on two legs
 
@@ -74,7 +74,7 @@ It knows the flat, but not where you left things. It is an experiment: geometry,
 You need git and Node 20.12<!-- number: package.json, "engines" --> or newer, nothing else. There are no dependencies and no build step: change a file, reload the page.
 
 ```sh
-git clone https://github.com/ilniczak/flatbot-simm && cd flatbot-simm && npm start
+git clone https://github.com/ilniczak/will-it-vacuum && cd will-it-vacuum && npm start
 ```
 
 Then open http://localhost:4173 (if that port is taken: `PORT=4174 npm start`). To measure a brain, save it as `my-brain.js`:
@@ -83,7 +83,9 @@ Then open http://localhost:4173 (if that port is taken: `PORT=4174 npm start`). 
 node tools/bench.mjs --brain my-brain.js --brains greedy,flatbot --flats studio --luck 7
 ```
 
-It is a library too, [`src/index.js`](src/index.js), with a comment on every export:
+`flatbot` is our robot. That was the first name of this project, and it stays in the code, in the plan files and in the sealed study.
+
+This project is a library too: [`src/index.js`](src/index.js), with a comment on every export:
 
 ```js
 import { Judge, Robot, check, generate, worldFrom } from './src/index.js'
@@ -106,7 +108,7 @@ console.log((100 * judge.share).toFixed(1), '% clean')
 node tools/export.mjs random:12 --format all --out worlds/12
 ```
 
-flatbot's brain can drive there too, in MuJoCo and in Gazebo over ROS 2:
+Our robot's brain can drive there too, in MuJoCo and in Gazebo over ROS 2:
 
 ```sh
 pip install mujoco
@@ -161,16 +163,16 @@ A flat, a brain or a piece of furniture is easy to add: [CONTRIBUTING.md](CONTRI
 
 ## Who made it
 
-[Dominik Ilnicki](https://github.com/ilniczak) started flatbot, leads it and its study, and is responsible for both. The code, the runs and the texts were made with an AI system, Claude, on his instructions: [who did what](docs/who-did-what.md).
+[Dominik Ilnicki](https://github.com/ilniczak) started this project, leads it and its study, and is responsible for both. The code, the runs and the texts were made with an AI system, Claude, on his instructions: [who did what](docs/who-did-what.md).
 
 [MIT licence](LICENSE). Three.js, the fonts, and the homes and tables of others in the study keep [their own](THIRD_PARTY_NOTICES.md).
 
 <!-- The address follows REPO in src/shell.js. Only the lines below and the one with "git clone" name it. -->
 
-[demo]: https://ilniczak.github.io/flatbot-simm/
-[random]: https://ilniczak.github.io/flatbot-simm/?flat=random&seed=12
-[draw]: https://ilniczak.github.io/flatbot-simm/draw.html
-[arena]: https://ilniczak.github.io/flatbot-simm/arena.html
-[brain]: https://ilniczak.github.io/flatbot-simm/arena.html#brain=ZcpBDoJADEbhfU_xL1sW3sBbeAGlBSdO6GQowYnh7gZ0pcuX79mzeA2oDdclB4Zl6iP51GGsZtq4-s1D8CIgW2AuHgSs95QNzHvijGM6aarRWORzAy1Z1u6Lo1_82OXf5tWs8A4b_ZB6_2Chjd4
-[humanoid]: https://ilniczak.github.io/flatbot-simm/humanoid.html
-[stuck]: https://github.com/ilniczak/flatbot-simm/issues/new?template=robot-got-stuck.yml
+[demo]: https://ilniczak.github.io/will-it-vacuum/
+[random]: https://ilniczak.github.io/will-it-vacuum/?flat=random&seed=12
+[draw]: https://ilniczak.github.io/will-it-vacuum/draw.html
+[arena]: https://ilniczak.github.io/will-it-vacuum/arena.html
+[brain]: https://ilniczak.github.io/will-it-vacuum/arena.html#brain=ZcpBDoJADEbhfU_xL1sW3sBbeAGlBSdO6GQowYnh7gZ0pcuX79mzeA2oDdclB4Zl6iP51GGsZtq4-s1D8CIgW2AuHgSs95QNzHvijGM6aarRWORzAy1Z1u6Lo1_82OXf5tWs8A4b_ZB6_2Chjd4
+[humanoid]: https://ilniczak.github.io/will-it-vacuum/humanoid.html
+[stuck]: https://github.com/ilniczak/will-it-vacuum/issues/new?template=robot-got-stuck.yml

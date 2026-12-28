@@ -1,12 +1,12 @@
 # The same brain with another body
 
-On the page a brain drives a body that flatbot works out itself. Here the body is somewhere else, in MuJoCo, in Gazebo or on wheels, and the
+On the page a brain drives a body that the program works out itself. Here the body is somewhere else, in MuJoCo, in Gazebo or on wheels, and the
 brain is still the very same file. It finds out what the other body has seen and felt, and answers with wheel speeds, twenty times a second.
 
 ```
 bridge/
   far.js            puts the far body under the brains
-  scan.js           turns any laser into the one flatbot has: 360 rays from the middle, clockwise, as if taken just now
+  scan.js           turns any laser into the one our robot has: 360 rays from the middle, clockwise, as if taken just now
   picture.js        the brain's map, for rviz2
   brain.mjs         a brain at the end of a pipe
   mujoco/body.py    a body in MuJoCo at the end of a pipe
@@ -26,6 +26,9 @@ node tools/drive.mjs moves         # straight lines, turns on the spot, a square
 node tools/drive.mjs missions      # four drawn flats and ten made-up ones
 ```
 
+`flatbot`, the default for `--brain`, is the id of our robot's brain. It was the first name of the project, and the ROS node, its topics and
+`FLATBOT_PYTHON` still carry it.
+
 If your Python with MuJoCo is not `python3`, add `--python path/to/python` or put it in `FLATBOT_PYTHON`. The scene is the one
 `tools/export.mjs --format mujoco` writes. Its vacuum has two driven wheels that touch the floor and a caster, and MuJoCo works out friction
 and collisions at 500 steps a second. The laser is cast with `mj_multiRay`.
@@ -39,7 +42,7 @@ ros2 launch bridge/ros/gazebo.launch.py flat:=plans/studio.json out:=runs/studio
 node tools/drive.mjs score plans/studio.json runs/studio/truth.jsonl
 ```
 
-That exports the flat, opens it in Gazebo without a window, puts the vacuum in its dock and lets flatbot clean until it is back there.
+That exports the flat, opens it in Gazebo without a window, puts the vacuum in its dock and lets our robot's brain clean until it is back there.
 `gui:=true` opens the window, `photos:=20` keeps a picture from above every 20 s, `amcl:=true` takes the position from nav2's AMCL on the
 exported map, and `brain:=./my-brain.js` lets your own brain drive. In rviz2 add `/flatbot/map` and `/flatbot/way`.
 
@@ -71,7 +74,7 @@ The brain is JavaScript and `rclpy` is Python, so there are two processes with a
 else can listen or talk, and when one of the two dies the other reads an end of file at once.
 
 Lines of JSON, one there and one back. The body speaks first in every pair, and the brain never speaks unasked. Everything is in the axes of
-ROS and of flatbot's exports: metres, seconds, radians, x ahead or to the right on the plan, y to the left or up the page, angles to the
+ROS and of our exports: metres, seconds, radians, x ahead or to the right on the plan, y to the left or up the page, angles to the
 left.
 
 `node bridge/brain.mjs` first gets one line that says who should think and for what robot:
@@ -104,14 +107,14 @@ and says what to do next:
 
 Wheel speeds `v` and `w`, for so many seconds; where it thinks it is, what it is up to, and how much floor it thinks it has swept. At the
 end there is `"done": true` with an `outcome`, or with an `error` in plain words. When `for` is over and there is no new answer, the wheels
-should stop. A robot that is slower than flatbot's gets a longer `for` with a lower speed, so that a turn stays the turn the brain meant.
+should stop. A robot that is slower than ours gets a longer `for` with a lower speed, so that a turn stays the turn the brain meant.
 
 `body.py` is the other way round. It gets `{"v", "w", "for"}` and answers with `t`, `pose`, `odom` and `bump`; with `"look": 0` in the
 question there is a `scan` in the answer. `{"put": [x, y, yaw]}` puts the robot somewhere.
 
 ## How far apart they are
 
-Everything here is simulated, with a robot 34 cm wide and seed 7, MuJoCo 4.2.0 and flatbot's brain `382363b57301`. That is the checksum
+Everything here is simulated, with a robot 34 cm wide and seed 7, MuJoCo 4.2.0 and our robot's brain `382363b57301`. That is the checksum
 `tools/drive.mjs` prints, over all files the brain is made of. If it prints another one, the brain has changed since, and so may the
 numbers. 1 % of a flat of 40 m² is a square of 63 cm.
 
@@ -119,12 +122,12 @@ numbers. 1 % of a flat of 40 m² is a square of 63 cm.
 
 `node tools/drive.mjs scans`: 1,000 looks around from random places in 14 flats, 360,000 rays.
 
-| MuJoCo against                  | Half of the rays within | 95 % within |                                                                     |
-| ------------------------------- | ----------------------: | ----------: | ------------------------------------------------------------------- |
-| flatbot's world of 2 cm squares |                  0.3 cm |      1.6 cm | 1.9 % are more than 5 cm off: they just pass an edge or just do not |
-| the shapes as they are drawn    |                0.000 cm |    0.001 cm |                                                                     |
+| MuJoCo against               | Half of the rays within | 95 % within |                                                                     |
+| ---------------------------- | ----------------------: | ----------: | ------------------------------------------------------------------- |
+| our world of 2 cm squares    |                  0.3 cm |      1.6 cm | 1.9 % are more than 5 cm off: they just pass an edge or just do not |
+| the shapes as they are drawn |                0.000 cm |    0.001 cm |                                                                     |
 
-So the two simulators have the same flat, and what is between them is flatbot's squares.
+So the two simulators have the same flat, and what is between them is our squares.
 
 ### How it moves
 
@@ -137,9 +140,9 @@ So the two simulators have the same flat, and what is between them is flatbot's 
 | One turn on the spot, 0.5 rad/s |             0 cm |                  2.6° |
 | Square of 4 x 4 m, either way   |      45 to 48 cm |                   10° |
 
-In this test flatbot's wheels never slip. In MuJoCo the tyres scrub in a turn, and the robot's count of its wheels does not notice. We have left that
-as it is. How much they scrub depends on the settings of MuJoCo's contacts, so it says nothing about rubber on oak, only that the two differ
-here.
+In our simulation the wheels never slip in this test. In MuJoCo the tyres scrub in a turn, and the robot's count of its wheels does not notice. We
+have left that as it is. How much they scrub depends on the settings of MuJoCo's contacts, so it says nothing about rubber on oak, only that the two
+differ here.
 
 It is also what a brain is for. The same square driven by one that says where to go ends **0.1 cm** apart, both ways. One that only says "4
 m ahead, 90 degrees to the right", and never where it should be by now, ends 28 cm apart.
@@ -149,59 +152,60 @@ behind, as the computer in a robot's base does.
 
 ### What comes of it
 
-Clean floor in % of what the robot can reach, on squares of 1 cm along the way it has really gone (`src/score.js`). On the left the brain is
-told where it is. On the right it finds out by itself, with the wheels and the laser of a cheap vacuum.
+Clean floor in % of what the robot can reach, on squares of 1 cm along the way it has really gone (`src/score.js`). On the left the brain is told
+where it is. On the right it finds out by itself, with the wheels and the laser of a cheap vacuum. "Ours" is our own simulation, the one on the page;
+the brain is the same on both sides.
 
 ```sh
 node tools/drive.mjs missions
 node tools/drive.mjs missions --locate scan --sense vacuum
 ```
 
-| Flat        | Told: flatbot |   MuJoCo | Finds out: flatbot |   MuJoCo | Minutes then: flatbot | MuJoCo |
-| ----------- | ------------: | -------: | -----------------: | -------: | --------------------: | -----: |
-| studio      |          98.0 |     97.9 |               98.2 |     98.6 |                    10 |     11 |
-| two-bedroom |          98.3 |     99.0 |               98.7 |     98.8 |                    23 |     21 |
-| family      |          98.4 |     98.7 |               98.8 |     98.8 |                    41 |     42 |
-| loft        |          98.2 |     99.0 |               98.9 |     99.2 |                    35 |     35 |
-| random:1    |          98.4 |     98.8 |               98.5 |     98.7 |                    26 |     27 |
-| random:2    |          98.1 |     98.8 |               98.3 |     98.9 |                    27 |     25 |
-| random:3    |          98.0 |     98.6 |               98.3 |     98.8 |                    27 |     25 |
-| random:4    |          98.4 |     99.0 |               98.7 |     98.8 |                    41 |     39 |
-| random:5    |          98.3 |     99.0 |               98.3 |     98.8 |                    24 |     26 |
-| random:6    |          98.4 |     98.8 |               98.1 |     98.6 |                    15 |     15 |
-| random:7    |          97.1 |     98.5 |               98.5 |     98.6 |                    10 |     10 |
-| random:8    |          98.1 |     98.5 |               98.2 |     98.8 |                    14 |     16 |
-| random:9    |          98.5 |     98.8 |               98.6 |     98.7 |                    14 |     13 |
-| random:10   |          98.5 |     99.1 |               98.6 |     98.8 |                    21 |     21 |
-| **mean**    |      **98.2** | **98.8** |           **98.5** | **98.8** |                **23** | **23** |
+| Flat        | Told: ours |   MuJoCo | Finds out: ours |   MuJoCo | Minutes then: ours | MuJoCo |
+| ----------- | ---------: | -------: | --------------: | -------: | -----------------: | -----: |
+| studio      |       98.0 |     97.9 |            98.2 |     98.6 |                 10 |     11 |
+| two-bedroom |       98.3 |     99.0 |            98.7 |     98.8 |                 23 |     21 |
+| family      |       98.4 |     98.7 |            98.8 |     98.8 |                 41 |     42 |
+| loft        |       98.2 |     99.0 |            98.9 |     99.2 |                 35 |     35 |
+| random:1    |       98.4 |     98.8 |            98.5 |     98.7 |                 26 |     27 |
+| random:2    |       98.1 |     98.8 |            98.3 |     98.9 |                 27 |     25 |
+| random:3    |       98.0 |     98.6 |            98.3 |     98.8 |                 27 |     25 |
+| random:4    |       98.4 |     99.0 |            98.7 |     98.8 |                 41 |     39 |
+| random:5    |       98.3 |     99.0 |            98.3 |     98.8 |                 24 |     26 |
+| random:6    |       98.4 |     98.8 |            98.1 |     98.6 |                 15 |     15 |
+| random:7    |       97.1 |     98.5 |            98.5 |     98.6 |                 10 |     10 |
+| random:8    |       98.1 |     98.5 |            98.2 |     98.8 |                 14 |     16 |
+| random:9    |       98.5 |     98.8 |            98.6 |     98.7 |                 14 |     13 |
+| random:10   |       98.5 |     99.1 |            98.6 |     98.8 |                 21 |     21 |
+| **mean**    |   **98.2** | **98.8** |        **98.5** | **98.8** |             **23** | **23** |
 
 All 56 missions ended in the dock. MuJoCo's floor is a little cleaner nearly every time: by 0.6 points on average and 1.3 at most when the
 brain is told where it is, by 0.3 and 0.6 when it finds out. Most of that is the strip along walls and furniture, of which 1.1 % of the
-floor stays dirty in flatbot and 0.6 to 0.7 % in MuJoCo. The likely reason is that flatbot's squares are 2 cm wide and stand a little into
+floor stays dirty in our simulation and 0.6 to 0.7 % in MuJoCo. The likely reason is that our squares are 2 cm wide and stand a little into
 the room along an edge. A stricter test in 12 other homes [did not pass](../docs/study.md#what-failed-and-what-held): in one of them the two were 5.5
 points apart.
 
-**Where it finds out, that is one robot in 14 flats, not 14 robots.** A seed also decides how far off the wheels and the laser are, and
-every flat got seed 7: a laser that measures 2 % too long. In the loft we tried five more robots, `--seed 1` to `5`. flatbot cleans 97.1 to
-98.4 % there, MuJoCo 98.1 to 98.9 %, and all ten come home. But MuJoCo's robot takes 40 to 49 minutes and flatbot's 34 to 38. We have not
-looked into why.
+**Where it finds out, that is one robot in 14 flats, not 14 robots.** A seed also decides how far off the wheels and the laser are, and every flat got
+seed 7: a laser that measures 2 % too long. In the loft we tried five more robots, `--seed 1` to `5`. In our simulation they clean 97.1 to 98.4 %
+there, in MuJoCo 98.1 to 98.9 %, and all ten come home. But in MuJoCo they take 40 to 49 minutes and in our simulation 34 to 38. We have not looked
+into why.
 
-A second simulator is for such things. With an older brain, two of these five missions in MuJoCo left out the bathroom, and none in flatbot:
-between the chairs of the dining table there are ways in with a few millimetres to spare, and flatbot's squares round them to open or shut.
+A second simulator is for such things. With an older brain, two of these five missions in MuJoCo left out the bathroom, and none in our simulation:
+between the chairs of the dining table there are ways in with a few millimetres to spare, and our squares round them to open or shut.
 
 Better senses than those of a cheap vacuum gain nothing here. Worse ones cost some floor, and a robot that does not look around at all is
 lost. The four drawn flats on average, seed 7:
 
-| Its senses                                 | `--locate`, `--sense` | flatbot, % | MuJoCo, % | Docked: flatbot | MuJoCo |
-| ------------------------------------------ | --------------------- | ---------: | --------: | --------------: | -----: |
-| exact wheels, and the laser of the pages   | `scan`, `ideal`       |       98.1 |      98.7 |          4 of 4 | 4 of 4 |
-| a good robot                               | `scan`, `good`        |       98.1 |      98.8 |          4 of 4 | 4 of 4 |
-| a cheap vacuum                             | `scan`, `vacuum`      |       98.6 |      98.8 |          4 of 4 | 4 of 4 |
-| worse than that                            | `scan`, `stress`      |       94.1 |      97.0 |          4 of 4 | 4 of 4 |
-| a cheap vacuum that only counts its wheels | `wheels`, `vacuum`    |       68.4 |      32.1 |          0 of 4 | 0 of 4 |
+| Its senses                                 | `--locate`, `--sense` | Ours, % | MuJoCo, % | Docked: ours | MuJoCo |
+| ------------------------------------------ | --------------------- | ------: | --------: | -----------: | -----: |
+| exact wheels, and the laser of the pages   | `scan`, `ideal`       |    98.1 |      98.7 |       4 of 4 | 4 of 4 |
+| a good robot                               | `scan`, `good`        |    98.1 |      98.8 |       4 of 4 | 4 of 4 |
+| a cheap vacuum                             | `scan`, `vacuum`      |    98.6 |      98.8 |       4 of 4 | 4 of 4 |
+| worse than that                            | `scan`, `stress`      |    94.1 |      97.0 |       4 of 4 | 4 of 4 |
+| a cheap vacuum that only counts its wheels | `wheels`, `vacuum`    |    68.4 |      32.1 |       0 of 4 | 0 of 4 |
 
-Under stress the two part: flatbot's robot leaves out 2.2 m² of the two-bedroom flat and 1.5 m² of the loft, MuJoCo's next to nothing. With
-one run per flat that may be luck. Counting wheels alone goes wrong sooner in MuJoCo, where the tyres slip on top of it.
+Under stress the two part: in our simulation the robot leaves out 2.2 m² of the two-bedroom flat and 1.5 m² of the loft, in MuJoCo next to nothing.
+With one run per flat that may be luck. Counting wheels alone goes wrong sooner in MuJoCo, where the tyres slip on top of it.
 
 ### In Gazebo
 
@@ -220,7 +224,7 @@ Simulated. The picture is of an earlier mission than the table._
 | nav2's AMCL, on the exported map                 | 95.9 % |    16.3 |    199 |       2.9 cm off |
 | the same once more                               | 95.4 % |    15.3 |    191 |       2.7 cm off |
 
-Gazebo runs against the clock, so no two missions there are alike. In flatbot's own world the same flat comes to 98.2 % in 10 minutes, in
+Gazebo runs against the clock, so no two missions there are alike. In our own simulation the same flat comes to 98.2 % in 10 minutes, in
 MuJoCo to 98.6 % in 11.
 
 By itself the robot was 0.6 and 0.7 cm off on its own map in the median and never more than 2.7 cm. The wheels alone would have been off by
@@ -238,7 +242,7 @@ scans in time, the node stands still and waits.
 
 - **A brain sees no difference, and that is checked.** `far.js` slides its body between `Vacuum` and the brains that extend it. A robot
   without a far body runs to the last digit as before.
-- **Rays are moved, not trusted.** A laser that sits off the middle, turns while the robot drives, or has 640 rays is turned into flatbot's
+- **Rays are moved, not trusted.** A laser that sits off the middle, turns while the robot drives, or has 640 rays is turned into our robot's
   360 with the odometry of that tenth of a second. A ray without an answer stays without one: it makes neither a wall nor free floor.
 - **Whoever writes a body of his own:** a heading that jumps from 180 to −180 degrees, as every heading in ROS does, is fine. Time that goes
   back is not.

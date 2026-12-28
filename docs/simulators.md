@@ -9,7 +9,7 @@ node tools/export.mjs random:12 --format all --out worlds/12     # a different f
 node tools/export.mjs random:12 --format ros2 --out map.zip
 ```
 
-If you would rather have flatbot's own brain drive in there, see [bridge/README.md](../bridge/README.md).
+If you would rather have our robot's brain drive in there, see [bridge/README.md](../bridge/README.md).
 
 `--format` is `gazebo`, `ros2`, `mujoco`, `svg` (a floor plan with dimensions, to scale on A4), `json` or `all`. The first three come with a
 `README.txt` that has the commands below filled in for that flat. `--robot 32x8` sets the diameter and height of your robot in centimetres:
@@ -90,7 +90,7 @@ On Linux without a graphics card, so everything was drawn in software. These you
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------- |
 | World, scene and map against the squares the browser drives in, at laser height, four plans and three made-up flats | the same, apart from squares of the map next to an edge | `node --test test/export.test.js`                                          |
 | MuJoCo 4.2.0: its laser against the drawn shapes, 360,000 rays in 14 flats                                          | 95 % of the rays within 0.01 mm                         | `node tools/drive.mjs scans`                                               |
-| MuJoCo 4.2.0, and Gazebo Harmonic 8.16 with ROS 2 Jazzy: whole missions of flatbot's own brain                      | see [bridge/README.md](../bridge/README.md)             | `node tools/drive.mjs missions`, `ros2 launch bridge/ros/gazebo.launch.py` |
+| MuJoCo 4.2.0, and Gazebo Harmonic 8.16 with ROS 2 Jazzy: whole missions of our robot's brain                        | see [bridge/README.md](../bridge/README.md)             | `node tools/drive.mjs missions`, `ros2 launch bridge/ros/gazebo.launch.py` |
 
 And these were done once by hand, on 26 December 2026, with scripts that are not in this repository:
 

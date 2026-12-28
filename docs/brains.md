@@ -17,8 +17,8 @@ A brain of your own is a few lines in one file: see [CONTRIBUTING.md](../CONTRIB
 | `ba`      | BA\*           | lanes on a board of tiles, A\* to the nearest place where a tile is left | **BA\***, Viet et al. 2013                                           |
 | `stc`     | Spiral-STC     | grows a tree over the floor and drives once around it                    | **Spiral-STC**, Gabriely and Rimon 2002 and 2003                     |
 | `first`   | (the example)  | what the code window of the arena starts with, not in the tables below   | none                                                                 |
-| `flatbot` | flatbot        | explores, then room by room: along the walls, then lanes                 | frontiers after Yamauchi 1997, the rest is our own                   |
-| `known`   | Knows the flat | the yardstick: flatbot's lines in one round trip, planned beforehand     | lanes after Choset and Pignon 1998; nearest neighbour, 2-opt, Or-opt |
+| `flatbot` | Our robot      | explores, then room by room: along the walls, then lanes                 | frontiers after Yamauchi 1997, the rest is our own                   |
+| `known`   | Knows the flat | the yardstick: our robot's lines in one round trip, planned beforehand   | lanes after Choset and Pignon 1998; nearest neighbour, 2-opt, Or-opt |
 
 `spiral` is **not** Spiral-STC, nor any other published way to fill a floor with spirals, and `snake` is **not** BA\*. Whoever compares his
 own work with a published algorithm should take `ba` and `stc`.
@@ -53,7 +53,7 @@ look clean on that map and leave a strip between them that only the score sees.
 
 ### The yardstick
 
-`known` has a finished map before it starts and is told where it is, whatever the senses of the others. It draws the same lines as flatbot,
+`known` has a finished map before it starts and is told where it is, whatever the senses of the others. It draws the same lines as our robot,
 but the order is worked out once for the whole flat. That is a good round, not a proven best one, so "1.20 x known" means: 1.2 times as long
 as a good plan by somebody who knows the flat, not 1.2 times the shortest possible.
 

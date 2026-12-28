@@ -68,6 +68,13 @@ test('everything that is promised is there', () => {
   const flat = flatbot.expand(flatbot.generate(5)),
     files = flatbot.FORMATS.flatMap((f) => f.files(flat).map((q) => ({ ...q, path: `${f.id}/${q.path}` })))
   assert.ok(flatbot.zip(files).length > 1000)
+  // src/plan/ is sealed with the project's first name in it. No file that leaves the house may carry it but for the mark of the plan format.
+  for (const lang of ['en', 'pl'])
+    for (const f of flatbot.FORMATS)
+      for (const { path, data } of f.files(flat, undefined, lang))
+        if (typeof data === 'string')
+          assert.doesNotMatch(data.replace('"flatbot": 1', ''), /flatbot/i, `${f.id}/${path}`)
+  for (const { name } of flatbot.FORMATS) assert.doesNotMatch(JSON.stringify(name), /flatbot/i)
 })
 
 test('the example and the list of furniture in docs/plan-format.md are true', () => {

@@ -216,7 +216,7 @@ test('a ray without an answer is neither a wall nor free floor', () => {
   assert.ok(Math.abs(out[RAYS - 90] - 2) < 1e-6)
 })
 
-test('flatbot cleans a flat it is not told about, with its body at the other end', () => {
+test('our robot cleans a flat it is not told about, with its body at the other end', () => {
   const world = flat('studio'),
     body = new Elsewhere(world, { start: null }),
     job = new Mission({ spec: ROBOT, sense: 'ideal' }),
@@ -400,7 +400,7 @@ test('the Python files are Python', { skip: !python && 'there is no python3 here
 })
 
 test(
-  'MuJoCo sees and moves like flatbot',
+  'MuJoCo sees and moves like our own simulation',
   { skip: !mujoco && 'no MuJoCo here: pip install mujoco, or FLATBOT_PYTHON=...' },
   () => {
     const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'flatbot-')), 'out.json'),

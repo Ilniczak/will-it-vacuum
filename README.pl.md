@@ -1,13 +1,15 @@
-# flatbot
+# Will it vacuum?
+
+_Po polsku: czy to odkurzy?_
 
 **Narysuj mieszkanie. Zobacz, jak poradzi sobie robot sprzątający.**
 
-[<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/flatbot.png"><img src="docs/media/flatbot.webp" width="100%" alt="Z rysunku wyrasta papierowy model mieszkania. Robot wyjeżdża ze stacji, poznaje pokoje, sprząta podłogę i wraca."></picture>][demo]
+[<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/film.png"><img src="docs/media/film.webp" width="100%" alt="Z rysunku wyrasta papierowy model mieszkania. Robot wyjeżdża ze stacji, poznaje pokoje, sprząta podłogę i wraca."></picture>][demo]
 
 [<img src="docs/media/try.pl.png" height="44" alt="Wypróbuj w przeglądarce">][demo]
 
 - **Zaczyna z pustą mapą** i laserem. Sam poznaje mieszkanie, sprząta i wraca do stacji. Film pokazuje jeden taki przejazd w przyspieszeniu.
-- **Mówi, czy Twój robot się zmieści**, a jeśli nie, to co przesunąć i o ile.
+- **Strona mówi, czy Twój robot się zmieści**, a jeśli nie, to co przesunąć i o ile.
 - **Bez konta i bez instalowania.** Wszystko to symulacja, a rysunek mieszkania zostaje w Twojej przeglądarce.
 
 Reszta jest po angielsku: [README.md](README.md).
@@ -24,7 +26,7 @@ Nie chce Ci się rysować? [Weź wylosowane mieszkanie][random].
 
 ## Czy Twój robot się zmieści?
 
-Podaj wymiary robota, którego masz albo chcesz kupić, a flatbot zaznaczy przejścia, przez które się nie przeciśnie. Oto regał z planu powyżej:
+Podaj wymiary robota, którego masz albo chcesz kupić, a strona zaznaczy przejścia, przez które robot się nie przeciśnie. Oto regał z planu powyżej:
 
 ![Przy regale jest tylko 28 cm. Po przesunięciu o 12 cm robot dostanie się do kolejnych 3,2 m² podłogi. Mniej niż 9 cm nie wystarczy.](docs/media/advice.pl.png)
 
@@ -38,7 +40,7 @@ Podaj wymiary robota, którego masz albo chcesz kupić, a flatbot zaznaczy przej
 
 Na [arenie][arena] to samo mieszkanie sprzątają cztery roboty, każdy po swojemu. Odbijanie skręca na chybił trafił, Zachłanny jedzie zawsze do najbliższego brudu.
 
-![Cztery roboty w tym samym mieszkaniu. Posprzątane: Odbijanie 26%, Spirala 35%, Zachłanny 62%, flatbot 64%.](docs/media/arena.pl.png)
+![Cztery roboty w tym samym mieszkaniu. Posprzątane: Odbijanie 26%, Spirala 35%, Zachłanny 62%, nasz robot 64%.](docs/media/arena.pl.png)
 
 <!-- numbers in the picture and its description: node tools/film.mjs --stills arena.pl -->
 
@@ -59,17 +61,17 @@ Zna mieszkanie, ale nie wie, gdzie co leży. To eksperyment: sama geometria, bez
 Potrzebny jest git i Node 20.12<!-- number: package.json, "engines" --> albo nowszy, nic więcej. Zmieniasz plik, odświeżasz stronę i już.
 
 ```sh
-git clone https://github.com/ilniczak/flatbot-simm && cd flatbot-simm && npm start
+git clone https://github.com/ilniczak/will-it-vacuum && cd will-it-vacuum && npm start
 ```
 
 Potem otwórz http://localhost:4173. Gdy ten port jest zajęty: `PORT=4174 npm start`.
 
-## Co jeszcze potrafi
+## Co jeszcze potrafi ten program
 
 O tym opowiada [angielskie README](README.md):
 
 - [porównuje mózgi z wiersza poleceń](README.md#on-your-own-computer) i daje się użyć jako biblioteka,
-- [eksportuje mieszkanie](README.md#in-other-simulators) do Gazebo, ROS 2 i MuJoCo i tam też umie jeździć,
+- [eksportuje mieszkanie](README.md#in-other-simulators) do Gazebo, ROS 2 i MuJoCo, a nasz robot umie tam też jeździć,
 - służy do [badania](#badanie).
 
 Jest tam też tabela: [co jest symulowane, a co uproszczone](README.md#what-is-simulated-and-what-is-simplified). Żaden prawdziwy robot jeszcze z tym mózgiem nie jeździł.
@@ -96,9 +98,9 @@ Kod jest na [licencji MIT](LICENSE).
 
 <!-- The address follows REPO in src/shell.js. Only the lines below and the one with "git clone" name it. -->
 
-[demo]: https://ilniczak.github.io/flatbot-simm/?lang=pl
-[random]: https://ilniczak.github.io/flatbot-simm/?lang=pl&flat=random&seed=12
-[draw]: https://ilniczak.github.io/flatbot-simm/draw.html?lang=pl
-[arena]: https://ilniczak.github.io/flatbot-simm/arena.html?lang=pl
-[brain]: https://ilniczak.github.io/flatbot-simm/arena.html?lang=pl#brain=ZcpBDoJADEbhfU_xL1sW3sBbeAGlBSdO6GQowYnh7gZ0pcuX79mzeA2oDdclB4Zl6iP51GGsZtq4-s1D8CIgW2AuHgSs95QNzHvijGM6aarRWORzAy1Z1u6Lo1_82OXf5tWs8A4b_ZB6_2Chjd4
-[humanoid]: https://ilniczak.github.io/flatbot-simm/humanoid.html?lang=pl
+[demo]: https://ilniczak.github.io/will-it-vacuum/?lang=pl
+[random]: https://ilniczak.github.io/will-it-vacuum/?lang=pl&flat=random&seed=12
+[draw]: https://ilniczak.github.io/will-it-vacuum/draw.html?lang=pl
+[arena]: https://ilniczak.github.io/will-it-vacuum/arena.html?lang=pl
+[brain]: https://ilniczak.github.io/will-it-vacuum/arena.html?lang=pl#brain=ZcpBDoJADEbhfU_xL1sW3sBbeAGlBSdO6GQowYnh7gZ0pcuX79mzeA2oDdclB4Zl6iP51GGsZtq4-s1D8CIgW2AuHgSs95QNzHvijGM6aarRWORzAy1Z1u6Lo1_82OXf5tWs8A4b_ZB6_2Chjd4
+[humanoid]: https://ilniczak.github.io/will-it-vacuum/humanoid.html?lang=pl

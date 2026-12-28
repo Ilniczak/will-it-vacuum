@@ -1,7 +1,7 @@
 // Makes the pictures of the README: the film, in which a drawing becomes a model and a robot gets to know it and cleans it, and the
 // stills below it. Every frame is worked out on its own, however long that takes, so the film is smooth on every computer.
 //   npm install --no-save playwright && npx playwright install chromium    (and ffmpeg has to be there)
-//   node tools/film.mjs                          docs/media/flatbot.webp and .png; that takes some ten minutes
+//   node tools/film.mjs                          docs/media/film.webp and .png; that takes some ten minutes
 //   node tools/film.mjs --mp4 film.mp4           the same and a video, for places that want one: half an hour, as it has all 60 frames a second
 //   node tools/film.mjs --stills                 the others in docs/media/, and docs/social.png; or --stills why,advice for some
 //   node tools/film.mjs --sheet sheet.png        only a few frames, side by side; --from 3 --to 5 --count 12 says which
@@ -1036,7 +1036,7 @@ async function album() {
         make(
           'div',
           { className: 'words' },
-          make('p', {}, make('img', { src: 'icon.svg' }), 'flatbot'),
+          make('p', {}, make('img', { src: 'icon.svg' }), 'Will it vacuum?'),
           make(
             'h1',
             {},
@@ -1141,7 +1141,7 @@ async function shoot() {
       }
       if (video) mp4(folder, video)
       webp(Array.from({ length: Math.round((length * FPS) / WEBP.step) }, (_, i) => path.resolve(name(i * WEBP.step))))
-      squeeze(fs.readFileSync(name(Math.round(POSTER * FPS))), path.join(media, 'flatbot.png'))
+      squeeze(fs.readFileSync(name(Math.round(POSTER * FPS))), path.join(media, 'film.png'))
     }
   } finally {
     await close()
@@ -1166,7 +1166,7 @@ function mp4(folder, to) {
  * see only the first frame, and the film itself begins with an empty mat.
  */
 function webp(names) {
-  const to = path.join(media, 'flatbot.webp'),
+  const to = path.join(media, 'film.webp'),
     folder = fs.mkdtempSync(path.join(os.tmpdir(), 'flatbot-')), // only the frames it needs, whatever else lies beside them
     parts = fs.mkdtempSync(path.join(os.tmpdir(), 'flatbot-')),
     look = `scale=${WEBP.width}:-2:flags=lanczos`,

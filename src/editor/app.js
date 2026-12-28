@@ -424,7 +424,7 @@ async function trace(file) {
 
 let formats = null
 async function listFormats() {
-  formats ||= import('../plan/export.js').then(
+  formats ||= import('../formats.js').then(
     (m) => m.FORMATS || [],
     () => []
   )

@@ -37,7 +37,7 @@ export const TEXT = {
     snake: 'Snake',
     ba: 'BA*',
     stc: 'Spiral-STC',
-    flatbot: 'flatbot',
+    flatbot: 'Our robot',
     known: 'Knows the flat',
     yours: 'Yours',
     place: (n) => `Robot ${n}: who drives`,
@@ -124,7 +124,7 @@ export const TEXT = {
       quick: 'Reach 80% within 20 minutes',
       greedy: 'Reach 90% before Greedy',
       home: 'Clean 90% and get back into the dock',
-      flatbot: 'Reach 95% before flatbot'
+      flatbot: 'Reach 95% before our robot'
     },
 
     source: 'All of it, with comments: pilot.js',
@@ -198,7 +198,7 @@ export const TEXT = {
     snake: 'Wąż',
     ba: 'BA*',
     stc: 'Spiral-STC',
-    flatbot: 'flatbot',
+    flatbot: 'Nasz robot',
     known: 'Zna mieszkanie',
     yours: 'Twój',
     place: (n) => `Robot ${n}: kto jedzie`,
@@ -285,7 +285,7 @@ export const TEXT = {
       quick: 'Dojdź do 80% w 20 minut',
       greedy: 'Dojdź do 90% przed Zachłannym',
       home: 'Posprzątaj 90% i wróć do stacji',
-      flatbot: 'Dojdź do 95% przed flatbotem'
+      flatbot: 'Dojdź do 95% przed naszym robotem'
     },
 
     source: 'Wszystko z komentarzami: pilot.js',

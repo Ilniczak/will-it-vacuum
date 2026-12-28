@@ -1,9 +1,9 @@
-# Homes that were not made for flatbot
+# Homes that were not made for our robot
 
-A robot that is only tried in flats drawn for it proves little. So flatbot can also drive in homes others have made: ProcTHOR houses, made
+A robot that is only tried in flats drawn for it proves little. So our robot can also drive in homes others have made: ProcTHOR houses, made
 up by a program and furnished, and Swiss flats that were built, without furniture. And the generator has a study mode that knows nothing
 about robots. This page says where all that comes from, what is done to it, how close the made-up flats come to built ones, and whether
-flatbot says the same about a house as somebody else's program.
+this program says the same about a house as somebody else's.
 
 ```sh
 node tools/procthor.mjs plan 4 33 --out houses    # houses as plans, for the editor and for `tools/export.mjs`
@@ -129,8 +129,8 @@ is about the other 60 and seeds 2001 to 2200, which had no part in it. The 60 ar
 
 Sokienah, Bouzir and Berkouk (Buildings 16(23), 4842, 2026) asked in how many of the same 787 houses a wheelchair gets from the front door
 to a room of every kind. Their deposit (doi 10.5281/zenodo.24377545, CC BY 4.0) has the answer for every single house, once on squares of 2
-cm and for the two larger sizes also between the exact shapes. `study/homes/lists/published.json` is what we took from it. This asks flatbot
-the same, with every thing as a solid box unless it says otherwise:
+cm and for the two larger sizes also between the exact shapes. `study/homes/lists/published.json` is what we took from it. This asks our
+program the same, with every thing as a solid box unless it says otherwise:
 
 ```sh
 node study/homes/reach.mjs --ways --squares 0.01
@@ -140,21 +140,21 @@ node study/homes/reach.mjs --ways --squares 0.01
 | ---------------------------------------------------- | ----: | -----: | ------: |
 | published, exact shapes                              |       |   87.0 |    75.9 |
 | published, squares of 2 cm                           |  99.4 |   87.0 |    74.7 |
-| flatbot, the disc starts where theirs does           |  99.4 |   87.0 |    75.6 |
-| flatbot, the disc comes in through the open door     |  99.5 |   88.3 |    76.1 |
+| ours, the disc starts where theirs does              |  99.4 |   87.0 |    75.6 |
+| ours, the disc comes in through the open door        |  99.5 |   88.3 |    76.1 |
 | the same on squares of 1 cm                          |  99.5 |   87.4 |    74.7 |
 | through the open door, chairs and tables on legs     |  99.9 |   90.9 |    79.4 |
 | through the open door, walls and doors only          | 100.0 |  100.0 |   100.0 |
 
-- **Like goes with like.** flatbot measures between the shapes, so its rows belong beside the exact row, and the row on squares beside the
+- **Like goes with like.** Our program measures between the shapes, so its rows belong beside the exact row, and the row on squares beside the
   one on squares, though there the disc starts elsewhere.
 - **House by house, 782 of 787 come out the same** at all three sizes when the disc starts where theirs does: inside, at the place nearest
   to the shut front door, no more than 80 cm away, between walls 8 cm thick. Of the other five, two are about a baseball bat: their rule
   counts one that lies on a table as standing on the floor (house 193), and takes one that has fallen over as if it stood (826). In the
   other three our widest way is less than a millimetre too narrow for the disc (354, 506, 829).
-- **We wrote that rule down after reading their paper and their code.** So this is a check of flatbot's geometry, not an answer given
+- **We wrote that rule down after reading their paper and their code.** So this is a check of our geometry, not an answer given
   without knowing theirs. `study/e0.js` repeats it before the study runs, and with more than ten different houses nothing else runs.
-- **Where the disc starts decides some houses.** flatbot lets it come in through the open front door, so that a thing right behind the door
+- **Where the disc starts decides some houses.** Our program lets it come in through the open front door, so that a thing right behind the door
   is in its way. That is another question, and it has another answer in 35 houses. The start was put there with the published shares known,
   after a second program had disagreed with our first count (99.5, 89.3 and 78.4).
 - Squares of 1 cm can take a gap for a centimetre or two narrower than it is, seldom for wider.

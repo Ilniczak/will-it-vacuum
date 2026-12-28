@@ -1,4 +1,4 @@
-// The same brain in another simulator: drives MuJoCo and flatbot side by side and prints how far apart they are. Run it with --help.
+// The same brain in another simulator: drives MuJoCo and our own simulation side by side and prints how far apart they are. Run it with --help.
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import { availableParallelism } from 'node:os'
@@ -17,7 +17,7 @@ import { ROBOT, World, worldFrom } from '../src/world.js'
 
 const HELP = `The brain that runs on the page, with its body in MuJoCo.
 
-  node tools/drive.mjs scans              1,000 looks from random places, ray by ray against flatbot's own
+  node tools/drive.mjs scans              1,000 looks from random places, ray by ray against our own simulation
   node tools/drive.mjs moves              straight lines, turns on the spot, a 4 x 4 m square both ways
   node tools/drive.mjs missions           whole missions: the four drawn flats and ten made-up ones
   node tools/drive.mjs missions studio random:3 --brain snake --seed 2
@@ -126,7 +126,7 @@ async function scans(flats, { python, seed, count = 1000 }) {
   }
   rows.push(sight('all', all))
   console.log(
-    `${count} looks, ${all.rays} rays: MuJoCo against flatbot's 2 cm squares, and against the exact shapes of the plan\n`
+    `${count} looks, ${all.rays} rays: MuJoCo against our 2 cm squares, and against the exact shapes of the plan\n`
   )
   console.log(
     markdown(
@@ -344,16 +344,16 @@ async function missions(flats, options) {
     markdown(
       [
         'Flat',
-        'Cleaned, %: flatbot',
+        'Cleaned, %: ours',
         'MuJoCo',
         'Apart',
-        'Minutes: flatbot',
+        'Minutes: ours',
         'MuJoCo',
-        'Metres: flatbot',
+        'Metres: ours',
         'MuJoCo',
-        'Bumps: flatbot',
+        'Bumps: ours',
         'MuJoCo',
-        'End: flatbot',
+        'End: ours',
         'MuJoCo'
       ],
       results.map((r, k) => [
@@ -370,7 +370,7 @@ async function missions(flats, options) {
   const worst = Math.max(...apart.map(Math.abs))
   console.log(
     `\n${results.length} flats, brain ${options.brain} (${options.sum}), seed ${options.seed}, position ${options.locate}, senses ${options.sense}. ` +
-      `MuJoCo minus flatbot: mean ${pct(mean(apart))} points, on average ${pct(mean(apart.map(Math.abs)))} apart, at most ${pct(worst)}`
+      `MuJoCo minus ours: mean ${pct(mean(apart))} points, on average ${pct(mean(apart.map(Math.abs)))} apart, at most ${pct(worst)}`
   )
   return results
 }

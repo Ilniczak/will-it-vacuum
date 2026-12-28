@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: If you use flatbot or its study, please cite it as below.
+message: If you use this program or its study, please cite it as below.
 type: software
-title: flatbot
+title: 'Will it vacuum?'
 abstract: >-
   Draw your flat and watch a robot vacuum figure it out: lidar, mapping and cleaning in the browser, without a build and without
   dependencies. With a study, all of it simulated, of what position errors cost a robot vacuum in floor left dirty.
@@ -11,7 +11,7 @@ authors:
     alias: ilniczak
 version: 0.1.0
 license: MIT
-repository-code: https://github.com/ilniczak/flatbot-simm
+repository-code: https://github.com/ilniczak/will-it-vacuum
 keywords:
   - robot vacuum
   - coverage path planning

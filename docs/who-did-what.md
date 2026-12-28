@@ -1,7 +1,7 @@
 # Who did what
 
-**Dominik Ilnicki** started flatbot and leads it and its study. He decided what flatbot is for, that it should become a study with an answer of
-its own, and what comes first and what later. He is the only author of [the paper](paper/paper.pdf) and responsible for all of it.
+**Dominik Ilnicki** started the project and leads it and its study. He decided what the project is for, that it should become a study with an
+answer of its own, and what comes first and what later. He is the only author of [the paper](paper/paper.pdf) and responsible for all of it.
 
 **Claude,** an AI system by Anthropic, worked on his instructions. It proposed the question of the study, the plan and the experiments. It wrote
 the code, made the runs, analysed them, looked for the literature and read it, and wrote the texts and drew the pictures.

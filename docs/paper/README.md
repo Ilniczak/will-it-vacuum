@@ -137,7 +137,8 @@ After the added runs were in, and five more such readers, one of them in the par
 - Section II says what the works on planning under error and on errors of equal size do, after nine papers were read in full. It had said that they
   all plan for the error, and had named two of them as unread. Section III-B says that the ProcTHOR houses come from a program too, and what we
   changed in them. Section III-A says what in our matcher is not from the work that it cites.
-- The author's full name, a note on the first page and the section "Who Did What" were added, and the address in Section VIII is the public one.
+- The author's full name, a note on the first page and the section "Who Did What" were added, and the address in Section VIII is the public one. The
+  project has a new name since, so that section says what `flatbot` means in the code and the results.
 
 ## Before it is submitted
 

@@ -62,7 +62,7 @@ export function result({ ui, tell, onClose, onAsk }) {
     button.textContent = t.saving
     try {
       const blob = await picture({ ...now, t, number: ui.number }),
-        file = new File([blob], `flatbot-${now.choice.id}${now.choice.seed || ''}.png`, { type: 'image/png' })
+        file = new File([blob], `will-it-vacuum-${now.choice.id}${now.choice.seed || ''}.png`, { type: 'image/png' })
       await keep(file)
     } catch (e) {
       console.error(e)

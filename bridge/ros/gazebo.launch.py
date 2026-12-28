@@ -3,7 +3,7 @@
     ros2 launch bridge/ros/gazebo.launch.py flat:=plans/studio.json out:=runs/studio
     ros2 launch bridge/ros/gazebo.launch.py flat:=random:3 out:=runs/three amcl:=true
 
-It makes the world with tools/export.mjs, puts the vacuum in its dock, and lets a flatbot brain drive it through flatbot_node.py, over the
+It makes the world with tools/export.mjs, puts the vacuum in its dock, and lets one of our brains drive it through flatbot_node.py, over the
 same topics a real robot has. When the brain has finished everything stops, and out/truth.jsonl says where the robot really was:
 
     node tools/drive.mjs score plans/studio.json runs/studio/truth.jsonl
@@ -11,7 +11,7 @@ same topics a real robot has. When the brain has finished everything stops, and 
 flat    a plan or random:<number>
 out     a folder for the world, the map and truth.jsonl
 brain   flatbot, or another one, or a file
-amcl    true: nav2's AMCL says where the robot is, on the map that was exported with the world. false: flatbot has to find out by itself
+amcl    true: nav2's AMCL says where the robot is, on the map that was exported with the world. false: the brain has to find out by itself
 gui     true opens Gazebo's window
 photos  a camera above the flat takes a picture every so many seconds and puts it in out/photos. 0 for none
 """

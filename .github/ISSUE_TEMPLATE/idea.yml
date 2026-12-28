@@ -1,5 +1,5 @@
 name: An idea
-description: Something you would like flatbot to do
+description: Something you would like this program to do
 labels: [idea]
 body:
   - type: textarea

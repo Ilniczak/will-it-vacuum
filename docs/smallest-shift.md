@@ -3,9 +3,9 @@
 A robot cannot reach a corner of the flat because a gap is too narrow. Which piece of furniture has to move, which way, and how
 far? And how far is certainly not enough, whatever you move?
 
-flatbot answers both: "Move the bookshelf 12 cm to the left. Less than 9 cm cannot work." The first half is a search: it looks at
-a list of moves and takes the first that works. The second half is a proof. This page explains both, says what they do not cover,
-and how we tried to break them.
+This program answers both: "Move the bookshelf 12 cm to the left. Less than 9 cm cannot work." The first half is a search: it
+looks at a list of moves and takes the first that works. The second half is a proof. This page explains both, says what they do
+not cover, and how we tried to break them.
 
 - The code: `src/clearance.js` (how wide is every way), `src/profile.js` (what every size of robot reaches), `src/moves.js` (what
   a piece may do), `src/advice.js` (the search and the check of the condition).
@@ -13,8 +13,8 @@ and how we tried to break them.
 
 ## What we measure
 
-The robot is a disc. It asks for a little air on both sides, 2 cm each in flatbot, so a robot 34 cm across needs a gap of 38 cm.
-Call this width **D**. Standing at a spot is possible when nothing is nearer to it than D/2.
+The robot is a disc. It asks for a little air on both sides, 2 cm each in this program, so a robot 34 cm across needs a gap of 38
+cm. Call this width **D**. Standing at a spot is possible when nothing is nearer to it than D/2.
 
 Everything on the floor is made of convex shapes: walls and boxes are polygons, table legs and plant pots are circles. Things that
 move as one, such as the four legs of a table, belong together.
@@ -34,8 +34,8 @@ _p_.
 The shortest lines between two things are called **gates** in the code. Three things follow:
 
 - The widest way is limited by a gate, or by the room at _s_ and _p_. Its width is the exact distance between two shapes.
-- The grid of flatbot only has to find out which spots hang together: two neighbouring squares are joined unless a shape or a gate
-  runs between them, and a gate lets nobody by who is wider than it is long. How wide a way is does not depend on the size of the
+- Our grid only has to find out which spots hang together: two neighbouring squares are joined unless a shape or a gate runs
+  between them, and a gate lets nobody by who is wider than it is long. How wide a way is does not depend on the size of the
   squares, as long as the ways we care about are wider than a few of them.
 - One look at the flat answers for all sizes of robot. A wider robot can never seem to reach more.
 
@@ -43,7 +43,7 @@ This is not new. It is the widest path problem, and those who solved it are name
 
 `test/clearance.test.js` compares the widths with doors of known size at 20 offsets from the grid, and with a second program:
 `test/voronoi.py` finds the widest way between two spots along the edges of a Voronoi diagram, the textbook way, in 60 random
-rooms with round and turned things. [homes.md](homes.md#against-published-answers) compares flatbot with a published study, house
+rooms with round and turned things. [homes.md](homes.md#against-published-answers) compares the program with a published study, house
 by house.
 
 ## The bound
@@ -77,7 +77,7 @@ something, or because behind the first gap there is a second one. In the loft, a
 
 **The bound is shown only when its condition holds.** Two spots need room to stand _before_ the move:
 
-- _p_, the spot behind the gap. flatbot takes the roomiest one there. By definition of "behind the gap" the robot has room to
+- _p_, the spot behind the gap. The program takes the roomiest one there. By definition of "behind the gap" the robot has room to
   stand there.
 - _s_, in front of the dock. In its dock the robot is nearer to things than D/2, so there it drives straight out under a milder
   rule, up to 67 cm, until it has all its room. Where that happens may be different after a move. So the code asks for a little
@@ -269,7 +269,7 @@ How much of each work we have read stands behind it.
   that gets to every spot. (seen as an extract)
 - Y. Sokienah, T. A. K. Bouzir and D. Berkouk, _Wheelchair-Scale Reachability in Synthetic and Digitized Homes_, Buildings 16(23),
   4842, 2026, doi 10.3390/buildings16234842: a critical diameter for each home, and a search for places where one moved thing
-  opens it. The closest to what flatbot measures. (read in full, with its code; [homes.md](homes.md) compares the answers)
+  opens it. The closest to what we measure. (read in full, with its code; [homes.md](homes.md) compares the answers)
 
 **Homes changed for a robot**
 
@@ -305,6 +305,6 @@ How much of each work we have read stands behind it.
   by. (read as B. T. Fasy and others restate it, _Confidence sets for persistence diagrams_, Annals of Statistics 42(6), 2014,
   pages 7 and 8)
 
-What flatbot adds is small and practical: for a gap you can point at, the smallest move of one piece on a stated list, next to a
+What we add is small and practical: for a gap you can point at, the smallest move of one piece on a stated list, next to a
 bound for every set of moves. The bound follows from elementary geometry. We did not find it stated for furniture or for obstacles
 that are moved. That does not mean that nobody has stated it.

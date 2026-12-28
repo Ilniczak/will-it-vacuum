@@ -16,7 +16,7 @@ const up = (s) => s[0].toUpperCase() + s.slice(1),
 
 const OWN = {
   en: {
-    page: 'flatbot: a robot tidies the flat',
+    page: 'Will it vacuum? A robot tidies the flat',
     title1: 'Things are all over the place.',
     title2: 'Tell the robot to tidy up.',
     lead: 'It knows the flat, but not where you left things. An experiment: geometry, not physics.',
@@ -110,7 +110,7 @@ const OWN = {
     stopped: 'Stopping. It only puts down what it holds.'
   },
   pl: {
-    page: 'flatbot: robot sprząta mieszkanie',
+    page: 'Will it vacuum? Robot sprząta mieszkanie',
     title1: 'Rzeczy leżą byle gdzie.',
     title2: 'Każ robotowi posprzątać.',
     lead: 'Zna mieszkanie, ale nie wie, gdzie co zostało. To eksperyment: geometria, nie fizyka.',

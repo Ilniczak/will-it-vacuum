@@ -65,7 +65,8 @@ y |..sofa..                           |                   |
   and none of them needed. It stays with the plan in the editor, in links and in saved files.
 - **Names** are a text, or `{ "en": "Hall", "pl": "Hol" }`. `height` is floor to ceiling, 2.6 if you say nothing.
 
-Only `flatbot` and `rooms` have to be there. Limits: 60 m each way, 60 rooms, 200 openings, 400 pieces of furniture.
+Only `flatbot` and `rooms` have to be there. `flatbot` is the version of the format, and is called that after the project's former name.
+Limits: 60 m each way, 60 rooms, 200 openings, 400 pieces of furniture.
 
 ## From a photo or a description
 

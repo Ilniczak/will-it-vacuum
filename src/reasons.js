@@ -57,7 +57,7 @@ const given = (text = '') =>
 
 const RULES = [
   [/^This is not a plan$/, () => 'To nie jest plan'],
-  [/^This is not a flatbot plan/, () => 'To nie jest plan flatbota (jego pole „flatbot” powinno mieć wartość 1)'],
+  [/^This is not a flatbot plan/, () => 'To nie jest plan mieszkania (jego pole „flatbot” powinno mieć wartość 1)'],
   [/^This link is damaged/, () => 'Ten link jest uszkodzony i nie da się z niego odczytać planu'],
   [/^A plan needs at least one room$/, () => 'Plan musi mieć co najmniej jeden pokój'],
   [

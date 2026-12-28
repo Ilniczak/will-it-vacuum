@@ -1,5 +1,5 @@
 {
-  "name": "flatbot",
+  "name": "will-it-vacuum",
   "version": "0.1.0",
   "description": "Draw your flat and watch a robot vacuum figure it out. Lidar, mapping and cleaning in the browser, no build, no dependencies.",
   "type": "module",

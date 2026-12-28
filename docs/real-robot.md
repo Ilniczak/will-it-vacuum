@@ -1,8 +1,8 @@
-# flatbot on a real robot
+# Our robot's brain on a real robot
 
-**Nobody has done this yet.** The brain has driven simulated robots, in the browser, in MuJoCo and in Gazebo through ROS 2. It has not run on a
-physical one. This page says what you would need, what is known to work, and what we expect to go wrong. If you try it, please tell us how it
-went, above all if it went badly.
+**Nobody has done this yet.** The brain is the program that steers our robot on the page; in the code it is called `flatbot`. It has driven simulated
+robots, in the browser, in MuJoCo and in Gazebo through ROS 2. It has not run on a physical one. This page says what you would need, what is known to
+work, and what we expect to go wrong. If you try it, please tell us how it went, above all if it went badly.
 
 ## What has been checked and what has not
 
@@ -20,11 +20,11 @@ went, above all if it went badly.
 - Two driven wheels, or anything else that obeys `/cmd_vel` and can turn on the spot.
 - A flat laser scan all the way round, at least five times a second, as `sensor_msgs/LaserScan`.
 - Odometry as `nav_msgs/Odometry`, ten times a second or more, and the transform from the base to the laser.
-- A bumper, strongly advised. flatbot was made for a robot that notices when it touches something.
-- A base that stops by itself when `/cmd_vel` goes quiet, and that watches for steps. flatbot knows nothing about stairs.
+- A bumper, strongly advised. The brain was made for a robot that notices when it touches something.
+- A base that stops by itself when `/cmd_vel` goes quiet, and that watches for steps. The brain knows nothing about stairs.
 - A computer with ROS 2 and Node 20.12 or newer, on the robot. Over Wi-Fi it works until the Wi-Fi does not.
 
-The odometry may be off by a few per cent. flatbot compares every scan with its own map and corrects itself (`src/slam.js`). If you already
+The odometry may be off by a few per cent. The brain compares every scan with its own map and corrects itself (`src/slam.js`). If you already
 run AMCL or slam_toolbox and trust it more, set `map_frame:=map` and it goes by that. Such a place is right only to a few centimetres, so
 where its map does not work out it looks again before it gives up. With `locate:=wheels` it believes the odometry, and a few degrees after
 some minutes are enough to draw every wall twice: only for seeing how bad that is.
@@ -50,11 +50,11 @@ This is a program for playing and learning. It is not a safety system, and none 
   computer, a network and a process that all still work.
 - **Close off stairs, balconies and anything it can fall from.** The laser does not see a step down, and the brain has no idea there is such a
   thing. Cliff sensors belong to the base; do not switch them off.
-- **Reversing is blind.** After a bump and on the way into its dock flatbot drives backwards, up to half a metre. Many bases have no cliff
+- **Reversing is blind.** After a bump and on the way into its dock the robot drives backwards, up to half a metre. Many bases have no cliff
   sensor and no bumper at the back.
 - **Nobody on the floor.** No small children, no pets, nothing that spills, no cables, no candles on low tables. A laser sees a slice a few
   centimetres high: a hand flat on the floor or a head above it is not there for the robot.
-- **Heavy robots are another matter.** What bumps gently at 3 kg breaks a shin at 30. The bump is a normal part of how flatbot works. Do not use
+- **Heavy robots are another matter.** What bumps gently at 3 kg breaks a shin at 30. The bump is a normal part of how this program cleans. Do not use
   it on a robot whose touch can hurt.
 - **Slow.** At 0.3 m/s a robot goes on for a few centimetres after it has noticed something, plus the way it makes while a scan, 0.1 to 0.2 s
   old, is on its way.
@@ -76,12 +76,12 @@ ros2 action send_goal /undock irobot_create_msgs/action/Undock "{}"
 python3 bridge/ros/flatbot_node.py --ros-args --params-file bridge/ros/turtlebot4.yaml
 ```
 
-After `/undock` it stands in front of its dock and looks away from it, which is how flatbot likes to start. What to expect:
+After `/undock` it stands in front of its dock and looks away from it, which is how the brain likes to start. What to expect:
 
 - **It is tall.** The laser sits well above the bumper, so shoes, a low shelf or the foot of a lamp are felt, not seen. And it fits under almost
   nothing.
 - **It has no brush.** `brush` only decides how far apart the lanes are.
-- **Coming home is not docking.** flatbot goes back to where it started, backwards for the last bit. This dock is driven into forwards, by its
+- **Coming home is not docking.** The robot goes back to where it started, backwards for the last bit. This dock is driven into forwards, by its
   own action: `ros2 action send_goal /dock irobot_create_msgs/action/Dock "{}"`.
 - If your robot uses a namespace, add `-r __ns:=/robot1` and remap `/tf`.
 
@@ -90,7 +90,7 @@ After `/undock` it stands in front of its dock and looks away from it, which is 
 The same base, so all of the above, and from its documentation:
 
 - It reverses only a little, and only where it has just come from. After that it refuses until it has driven forward again (`BACKUP_LIMIT`).
-  flatbot takes that for something behind it, tries another way, and gives up if the wheels do not turn five times in a row. `safety_override:
+  The brain takes that for something behind it, tries another way, and gives up if the wheels do not turn five times in a row. `safety_override:
 backup_only` lifts that limit. **Then nothing stops it from backing down a step.** Only for a floor that has none.
 - With its safety features on it goes 0.306 m/s at most. Set `max_speed` below that. Do not use `safety_override: full`, which also ignores
   steps in front.
@@ -103,7 +103,7 @@ backup_only` lifts that limit. **Then nothing stops it from backing down a step.
 ## A household robot with Valetudo
 
 Not with what is here. Valetudo leaves the maker's program in charge, and its interface gives a finished map, the place of the robot and a
-remote control meant for a person with a joystick. There is no laser scan and no odometry in it, and flatbot lives on both.
+remote control meant for a person with a joystick. There is no laser scan and no odometry in it, and the brain lives on both.
 
 People do run programs of their own on such robots after gaining root access. A bridge for one would have to read the laser and the wheels
 itself, which are different on every model, and speak the [lines of the pipe](../bridge/README.md#the-language-of-the-pipe). With the maker's

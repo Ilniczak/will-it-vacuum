@@ -2,7 +2,7 @@
 import { keepMine, mine } from '../flats.js'
 import { check } from '../plan/plan.js'
 
-const EARLIER = 'flatbot-plan-earlier',
+const EARLIER = 'will-it-vacuum-plan-earlier',
   SPARE = 4
 
 /** Returns false when the browser refuses to keep anything, for example in a private window. */
@@ -41,7 +41,7 @@ export const earlier = () => {
 
 const shelf = (mode, work) =>
   new Promise((done, fail) => {
-    const open = indexedDB.open('flatbot', 1)
+    const open = indexedDB.open('will-it-vacuum', 1)
     open.onupgradeneeded = () => open.result.createObjectStore('editor')
     open.onerror = () => fail(open.error)
     open.onsuccess = () => {

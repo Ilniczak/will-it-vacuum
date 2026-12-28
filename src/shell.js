@@ -1,7 +1,7 @@
 // What all pages share: language, links between pages that keep the flat, short messages, and failing in plain words.
 import { address } from './flats.js'
 
-export const REPO = 'https://github.com/ilniczak/flatbot-simm'
+export const REPO = 'https://github.com/ilniczak/will-it-vacuum'
 const PAGES = [
   ['vacuum', './'],
   ['arena', 'arena.html'],
@@ -63,8 +63,8 @@ export const kept = {
 const preferred = () => {
   const here = new URLSearchParams(location.search).get('lang'),
     known = (lang) => ['en', 'pl'].includes(lang),
-    asked = known(here) ? here : kept.get('flatbot-lang')
-  if (known(here)) kept.set('flatbot-lang', here) // the next page is opened without it
+    asked = known(here) ? here : kept.get('will-it-vacuum-lang')
+  if (known(here)) kept.set('will-it-vacuum-lang', here) // the next page is opened without it
   return known(asked) ? asked : (navigator.languages || []).some((l) => l.startsWith('pl')) ? 'pl' : 'en'
 }
 
@@ -204,7 +204,7 @@ export function shell({ page, text, onChange = () => {} }) {
   }
   $('lang').addEventListener('click', () => {
     lang = lang === 'pl' ? 'en' : 'pl'
-    kept.set('flatbot-lang', lang)
+    kept.set('will-it-vacuum-lang', lang)
     write()
     point()
     translate()

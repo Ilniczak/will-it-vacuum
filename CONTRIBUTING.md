@@ -18,7 +18,7 @@ That takes a few minutes.
 
 ### A flat
 
-1. Draw it on the [Draw a flat](draw.html) page, press "Export" and take "flatbot plan".
+1. Draw it on the [Draw a flat](draw.html) page, press "Export" and take "Plan (JSON)".
 2. Put the file in `plans/` and add its name to `FLATS` in `src/flats.js`.
 3. Run `npm test`. It checks that the robot can clean the flat and get home.
 
@@ -45,7 +45,8 @@ node tools/bench.mjs --brain my-brain.js --brains greedy,flatbot --flats studio 
 node tools/bench.mjs --brain my-brain.js                                                    # all brains in all flats, takes minutes
 ```
 
-Everything a brain may use is in `src/brains/pilot.js`. Put the table that `bench` prints into your pull request.
+`flatbot` is the one that the arena calls "Our robot". Everything a brain may use is in `src/brains/pilot.js`. Put the table that `bench` prints into
+your pull request.
 
 ### A piece of furniture
 
@@ -57,8 +58,8 @@ floor plan (`src/editor/symbols.js`) is nice to have.
 ## House rules
 
 - No dependencies and no build step. That is a feature.
-- The robot's brain may use only what the robot could know. It never looks at the plan, with one
-  exception: the numbers of the rooms on its map come from there.
+- The robot's brain may use only what the robot could know. It never looks at the plan, with one exception: the numbers of the rooms on its map come
+  from there.
 - Say what is simplified. If something is a shortcut, write it in the README.
 - Small files, plain names, and comments that explain why.
 - Text on the pages is short and plain, in English and in Polish. If you do not speak one of them, write the other and say so.

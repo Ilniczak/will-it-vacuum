@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import { FORMATS } from '../src/plan/export.js'
+import { FORMATS } from '../src/formats.js'
 import { check, expand, fromLink, label } from '../src/plan/plan.js'
 import { robotOf } from '../src/spec.js'
 import { zip } from '../src/plan/zip.js'

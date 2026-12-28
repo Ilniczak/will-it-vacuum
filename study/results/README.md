@@ -1,6 +1,7 @@
 # What the main run gave
 
 Everything here is simulated. [docs/study.md](../../docs/study.md) says in plain words what came out; this folder is for looking things up.
+In these files our robot is called `flatbot`, the former name of the project: they were written with it, so we left it.
 
 | File                                 |                                                                                                                                                       |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,5 +36,5 @@ Every figure in `results.md` has its title and a description inside the SVG.
 
 The names of the homes: `gen:1001` to `gen:1120` are flats that `study/worlds.js` makes from that number, `procthor-val:0` and so on are houses of
 [ProcTHOR-10K](https://github.com/allenai/procthor-10k) (Copyright Allen Institute for AI, [Apache 2.0](../homes/LICENSE-ProcTHOR.txt)), counted as in
-its validation split. `homes.tgz` and one figure hold simplified floor plans of some of them, drawn by flatbot; [what we changed](../../docs/homes.md)
-stands in the guide to the homes.
+its validation split. `homes.tgz` and one figure hold simplified floor plans of some of them, drawn by our program;
+[what we changed](../../docs/homes.md) stands in the guide to the homes.

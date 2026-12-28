@@ -13,10 +13,10 @@ import { TEXT } from './text.js'
 const OURS = ['bounce', 'spiral', 'greedy', 'flatbot'],
   RACERS = ['bounce', 'spiral', 'greedy', 'snake', 'ba', 'stc', 'flatbot', 'known'],
   EXAMPLES = ['first', 'snake', 'greedy', 'spiral', 'bounce', 'ba', 'stc'],
-  // One for every place on the board, told apart by colour-blind eyes too, on this green. Orange stays with flatbot, wherever it stands.
+  // One for every place on the board, told apart by colour-blind eyes too, on this green. Orange stays with our robot, wherever it stands.
   PLACES = ['#c96bab', '#4f93ff', '#2bccb4', '#edd35c'],
   COLORS = { flatbot: '#ff7d33', yours: '#eef4ee' },
-  KEPT = 'flatbot-brain',
+  KEPT = 'will-it-vacuum-brain',
   LUCK = 7
 const $ = (id) => document.getElementById(id),
   make = (tag, className = '', text = '') =>

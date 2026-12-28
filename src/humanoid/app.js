@@ -407,7 +407,7 @@ main().catch((e) => {
 addEventListener('hashchange', () => location.reload()) // another flat was pasted into the address
 
 if (new URLSearchParams(location.search).has('debug'))
-  window.flatbot = {
+  window.debug = {
     get scene() {
       return scene
     },

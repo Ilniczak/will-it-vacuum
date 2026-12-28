@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// 80 flats that were built, from Swiss Dwellings (Archilyse AG, CC BY 4.0), for flatbot. They have no furniture. Fetches them on first use,
-// 200 kB, checked by checksum.
+// 80 flats that were built, from Swiss Dwellings (Archilyse AG, CC BY 4.0), for our robot. They have no furniture. Fetches them on first
+// use, 200 kB, checked by checksum.
 //
 //   node tools/swiss.mjs flat 3 sd-8e52f9f6f8 --out flats    walls, doors, windows and rooms, for worldOf() in study/homes/flat.js
 //   node tools/swiss.mjs list --out study/homes/lists              which of them can be used, and why the others cannot

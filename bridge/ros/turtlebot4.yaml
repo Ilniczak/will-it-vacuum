@@ -7,7 +7,7 @@ flatbot:
     dry_run: true
 
     radius: 0.19 # its bumper is 0.189 m from the middle
-    height: 0.36 # with the camera on its mast. Measure yours: it must fit under whatever flatbot thinks it fits under
+    height: 0.36 # with the camera on its mast. Measure yours: it must fit under whatever the brain thinks it fits under
     brush: 0.15 # it has no brush, so this only sets how far apart the lanes are
 
     max_speed: 0.15 # m/s. nav2 drives it at 0.26. Start slower than you think

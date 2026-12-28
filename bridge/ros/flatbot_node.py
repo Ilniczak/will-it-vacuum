@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A flatbot brain in the driver's seat of a ROS 2 robot.
+"""One of our brains in the driver's seat of a ROS 2 robot.
 
     python3 bridge/ros/flatbot_node.py --ros-args --params-file bridge/ros/turtlebot4.yaml            looks and thinks, does not drive
     python3 bridge/ros/flatbot_node.py --ros-args --params-file bridge/ros/turtlebot4.yaml -p dry_run:=false
@@ -35,7 +35,7 @@ from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformL
 
 BRAIN = pathlib.Path(__file__).resolve().parent.parent / "brain.mjs"
 OWN = "flatbot_map"  # the frame of its own map, when it finds its place by itself
-REACH = 6.0  # metres: what flatbot's own laser sees. A laser that sees less cannot say that there is nothing up to there.
+REACH = 6.0  # metres: what the laser of our simulated robot sees. A laser that sees less cannot say that there is nothing up to there.
 GRACE = 0.15  # seconds an order may outlive its time while the brain is still thinking about the next one
 JUMP = 0.5  # metres its place may shift from one moment to the next. More, and whoever tells it has taken it for somewhere else
 STUCK = 0.2, 1.5  # metres and radians of orders that have to move it by a tenth of that, or else something holds it

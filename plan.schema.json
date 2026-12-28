@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ilniczak/flatbot-simm/main/plan.schema.json",
-  "title": "flatbot plan",
+  "$id": "https://raw.githubusercontent.com/ilniczak/will-it-vacuum/main/plan.schema.json",
+  "title": "Plan of a flat (Will it vacuum?)",
   "description": "A flat: rooms as rectangles, openings, furniture. Metres, x to the right, y down the page.",
   "$comment": "What this accepts, check() in src/plan/plan.js accepts, apart from three things a schema cannot say: a rectangle is at least 0.3 m each way, a drawn wall is at least 0.05 m long, and the whole flat is at most 60 m each way. check() is kinder: it cuts long names, turns unknown floors into oak and drops fields it does not know.",
   "type": "object",
@@ -13,7 +13,7 @@
     },
     "flatbot": {
       "const": 1,
-      "description": "Version of the format."
+      "description": "Version of the format. The word is the project's former name and marks the format."
     },
     "name": {
       "$ref": "#/$defs/text",

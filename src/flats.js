@@ -12,7 +12,7 @@ import { check, fromLink, label, toLink } from './plan/plan.js'
 import { ROBOT, robotOf, sizeOf } from './spec.js'
 
 export const FLATS = ['two-bedroom', 'studio', 'family', 'loft']
-const MINE = 'flatbot-plan',
+const MINE = 'will-it-vacuum-plan',
   root = new URL('../', import.meta.url)
 
 const read = async (path) => {

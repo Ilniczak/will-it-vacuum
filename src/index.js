@@ -1,4 +1,4 @@
-// flatbot as a library: flats, a robot vacuum and the files for simulators, in Node or in a browser, with nothing to install.
+// Will it vacuum? as a library: flats, a robot vacuum and the files for simulators, in Node or in a browser, with nothing to install.
 //
 //   import { Robot, check, worldFrom } from './src/index.js'
 //   const robot = new Robot(worldFrom(check(plan)))
@@ -52,7 +52,7 @@ export { consult } from './advice.js'
 // ---------- robots: step() is a twentieth of a second ----------
 
 /**
- * new Robot(world, { seed, sense, locate }): flatbot itself. It maps, cleans and comes home; then `phase` is 'done' and `outcome` says how
+ * new Robot(world, { seed, sense, locate }): our own robot. It maps, cleans and comes home; then `phase` is 'done' and `outcome` says how
  * that went. `x`, `y`, `th` are where it believes it is, `believed` is how much it believes to have cleaned.
  *
  * sense   how good its wheels and its laser are: 'ideal' (as they come: exact wheels), 'good', 'vacuum' (a cheap robot) or 'stress'
@@ -64,7 +64,7 @@ export { Robot } from './robot.js'
 export { Contestant } from './brains/pilot.js'
 /** The brains that come with it: { bounce, spiral, ... }, each a module whose default export is the brain. */
 export { BRAINS } from './brains/index.js'
-/** racer(world, name, seed, { sense, locate }): any of RACERS ready to go: one of the brains, 'flatbot', or 'known', which has the map already. */
+/** racer(world, name, seed, { sense, locate }): any of RACERS ready to go: one of the brains, 'flatbot', which is our own robot, or 'known', which has the map already. */
 export { RACERS, racer } from './brains/index.js'
 /** truthOf(robot): { x, y, th }, where it really is. No robot can ask this about itself. */
 export { truthOf } from './vacuum.js'
@@ -74,6 +74,6 @@ export { Judge } from './judge.js'
 // ---------- files for other tools ----------
 
 /** Gazebo, ROS 2, MuJoCo, SVG and JSON: [{ id, name, hint, files }], where files(expand(plan), spec) gives [{ path, data }]. */
-export { FORMATS } from './plan/export.js'
+export { FORMATS } from './formats.js'
 /** zip([{ path, data }]): all of them in one Uint8Array. */
 export { zip } from './plan/zip.js'

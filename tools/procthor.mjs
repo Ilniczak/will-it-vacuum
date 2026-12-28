@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Houses of ProcTHOR-10K (Allen Institute for AI, Apache License 2.0) for flatbot. Fetches them on first use, 7 MB, checked by checksum.
+// Houses of ProcTHOR-10K (Allen Institute for AI, Apache License 2.0) for our robot. Fetches them on first use, 7 MB, checked by checksum.
 //
 //   node tools/procthor.mjs plan 4 33 --out houses     as plans: open them in the editor or export them for a simulator
 //   node tools/procthor.mjs flat 4 --out houses        with the exact measures of the source, for worldOf() in study/homes/flat.js

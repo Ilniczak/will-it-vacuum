@@ -1,7 +1,7 @@
 # Your own 3D model instead of a drawn flat
 
 A drawn flat is enough for most things, and the only thing for the walking robot: this page is about the vacuum on the front page. If you have a real
-3D model of a place, flatbot can drive in that too: add a `model/` folder with a `load.js`, and open the page with `?flat=model`.
+3D model of a place, our robot can drive in that too: add a `model/` folder with a `load.js`, and open the page with `?flat=model`.
 
 ```js
 // model/load.js

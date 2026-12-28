@@ -28,7 +28,7 @@ export async function picture({ choice, name, state, scene, t, number }) {
   mark(x, PAD, PAD, 44)
   x.fillStyle = '#eef4ee'
   heading(32)
-  x.fillText('flatbot', PAD + 58, PAD + 33)
+  x.fillText('Will it vacuum?', PAD + 58, PAD + 33)
 
   let y = 208
   heading(38)

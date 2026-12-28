@@ -1,4 +1,4 @@
-// Compares flatbot with a published study, house by house: does a disc get from the front door to a room of every kind?
+// Compares our answers with those of a published study, house by house: does a disc get from the front door to a room of every kind?
 //
 //   node study/homes/reach.mjs                    all 787 test houses with two rooms or more, by either rule for the start (some minutes)
 //   node study/homes/reach.mjs --houses 193,354   only these

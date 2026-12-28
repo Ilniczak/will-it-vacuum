@@ -24,7 +24,7 @@ const BORDER = 10,
   HITS = 50, // more than the other one
   LAST = /^(09|10|11)-/, // the stages that the plan gives up if time runs out
   // Beside every condition against its yardstick, the pairs that a hypothesis or a step of the report is about. A hypothesis is about
-  // flatbot in generated homes, but for H9, which asks all three brains, and H8h, which is H8 in the houses.
+  // our robot in generated homes, but for H9, which asks all three brains, and H8h, which is H8 in the houses.
   NAMED = [
     ['shuffled', 'own order', 'H8'],
     ['own order, filter', 'shuffled, filter', 'H10'],

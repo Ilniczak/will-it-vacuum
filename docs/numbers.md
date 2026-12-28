@@ -6,7 +6,7 @@ of them.
 
 The first table was made on 27 December 2026, all of it with the same code:
 
-- flatbot's brain and body have the checksum `382363b57301`, which `node tools/drive.mjs missions studio` prints. If yours prints another
+- Our robot's brain and body have the checksum `382363b57301`, which `node tools/drive.mjs missions studio` prints. If yours prints another
   one, the brain has changed since.
 - The rest has no checksum. The history of the public repository begins later than this table, so if in doubt, run the command.
 - Node 22.24.0 on Linux, MuJoCo 4.2.0, Gazebo Harmonic 8.16 with ROS 2 Jazzy.
@@ -22,10 +22,10 @@ one computer.
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
 | [brains.md](brains.md), "They know where they are"                 | eight brains, twelve flats, one hour each; also the shares in the main README | `node tools/bench.mjs --flats studio,two-bedroom,family,loft,random:1-8 --luck 1 --brains bounce,spiral,greedy,snake,ba,stc,flatbot,known`                                                                 | 5 min             |
 | [brains.md](brains.md), "They have to find out"                    | the same with slipping wheels and a noisy laser                               | the same with `--sense vacuum --locate scan`                                                                                                                                                               | 13 min            |
-| the same, how much depends on the robot                            | flatbot and `greedy` with six sets of faults in wheels and laser              | the same with `--luck 1-6 --brains flatbot,greedy --sense vacuum --locate scan`                                                                                                                            | 24 min            |
+| the same, how much depends on the robot                            | our robot and `greedy` with six sets of faults in wheels and laser            | the same with `--luck 1-6 --brains flatbot,greedy --sense vacuum --locate scan`                                                                                                                            | 24 min            |
 | [brains.md](brains.md), "What the free place in a tile is worth"   | `ba` against a stricter copy                                                  | the command there, with the one line changed that the text names                                                                                                                                           | 81 s              |
 | [brains.md](brains.md), "What is checked"                          | the law of the random robot, the bound of Spiral-STC, no tile left out        | `node --test test/baselines.test.js`                                                                                                                                                                       | 35 s              |
-| [bridge/README.md](../bridge/README.md), "What it sees"            | MuJoCo's laser against flatbot's, 360,000 rays                                | `node tools/drive.mjs scans`                                                                                                                                                                               | 10 s              |
+| [bridge/README.md](../bridge/README.md), "What it sees"            | MuJoCo's laser against ours, 360,000 rays                                     | `node tools/drive.mjs scans`                                                                                                                                                                               | 10 s              |
 | the same, "How it moves"                                           | straight lines, turns, squares                                                | `node tools/drive.mjs moves`                                                                                                                                                                               | 17 s              |
 | the same, "What comes of it"                                       | 14 flats in both simulators, told and finding out; also in the main README    | `node tools/drive.mjs missions`, and with `--locate scan --sense vacuum`                                                                                                                                   | 70 min            |
 | the same, table of senses                                          | the four drawn flats with better and worse senses                             | `node tools/drive.mjs missions studio two-bedroom family loft`, with `--locate scan --sense ideal`, `good` and `stress`, and with `--locate wheels --sense vacuum`; the cheap vacuum is from the row above | 45 min            |
@@ -134,7 +134,7 @@ for (const senses of [{}, { sense: 'vacuum', locate: 'scan' }])
 
 ## One flat at a time
 
-What flatbot says about the gaps in a flat, with the numbers before they are rounded. In the main folder:
+What the program says about the gaps in a flat, with the numbers before they are rounded. In the main folder:
 
 ```sh
 node --input-type=module -e "
