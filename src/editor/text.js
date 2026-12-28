@@ -1,6 +1,6 @@
 // Every word on the page, in both languages, and the sentences that say what a robot would run into.
 import { FURNITURE } from '../plan/furniture.js'
-import { polish } from '../reasons.js'
+import { english, polish } from '../reasons.js'
 
 /** Names people give to rooms. The editor offers them, and knows how to put them into a sentence. */
 export const ROOMS = {
@@ -228,9 +228,9 @@ export const TEXT = {
     badPicture: 'This picture cannot be opened.',
     badFile: (why) => `This file did not open. ${why}`,
     notJson: 'It is not a plan of a flat.',
-    wrongPlan: (why) => `${why.replace('a flatbot plan', 'a plan of a flat')}.`,
+    wrongPlan: (why) => `${english(why)}.`,
     badLink: 'This link is damaged, so the flat in it cannot be read.',
-    badPlan: (why) => `The flat in this link cannot be used. ${why}.`,
+    badPlan: (why) => `The flat in this link cannot be used. ${english(why)}.`,
     exportFailed: 'The export did not work out.',
 
     tooSmall: 'A room needs at least 30 cm between its walls.',

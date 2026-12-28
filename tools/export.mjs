@@ -4,6 +4,7 @@ import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { FORMATS } from '../src/formats.js'
 import { check, expand, fromLink, label } from '../src/plan/plan.js'
+import { english } from '../src/reasons.js'
 import { robotOf } from '../src/spec.js'
 import { zip } from '../src/plan/zip.js'
 
@@ -114,6 +115,6 @@ async function main() {
 main().catch((e) => {
   // check() and fromLink() already speak plainly; anything with a system code is about the disk.
   const known = e instanceof Mistake || (e.constructor === Error && !e.code)
-  console.error(e.code ? `Could not write the files: ${e.message}` : known ? e.message : e.stack)
+  console.error(e.code ? `Could not write the files: ${e.message}` : known ? english(e.message) : e.stack)
   process.exitCode = 1
 })

@@ -75,6 +75,12 @@ test('everything that is promised is there', () => {
         if (typeof data === 'string')
           assert.doesNotMatch(data.replace('"flatbot": 1', ''), /flatbot/i, `${f.id}/${path}`)
   for (const { name } of flatbot.FORMATS) assert.doesNotMatch(JSON.stringify(name), /flatbot/i)
+  // But what people have called their own flat stays as they typed it.
+  const theirs = { ...flat, name: 'Made with flatbot' }
+  for (const id of ['json', 'svg']) {
+    const [{ data }] = flatbot.FORMATS.find((f) => f.id === id).files(theirs)
+    assert.ok(data.includes('Made with flatbot'), id)
+  }
 })
 
 test('the example and the list of furniture in docs/plan-format.md are true', () => {

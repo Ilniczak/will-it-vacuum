@@ -123,3 +123,6 @@ export function polish(why) {
   }
   return why
 }
+
+/** And in English: src/plan/ is sealed for the study and still calls a plan of a flat by the project's former name. */
+export const english = (text) => text.replace(/^This is not a flatbot plan/, 'This is not a plan of a flat')

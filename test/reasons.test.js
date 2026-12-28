@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { check, fromLink } from '../src/plan/plan.js'
-import { polish } from '../src/reasons.js'
+import { english, polish } from '../src/reasons.js'
 
 const good = () => ({
   flatbot: 1,
@@ -98,4 +98,12 @@ test('a link that is damaged says so', async () => {
   const said = await fromLink('nonsense').catch((e) => e.message)
   assert.match(polish(said), /uszkodzony/)
   assert.equal(polish('Something new'), 'Something new')
+})
+
+test('nobody is told that a file is not a flatbot plan', () => {
+  assert.equal(
+    english(why((p) => void (p.flatbot = 2))),
+    'This is not a plan of a flat (its "flatbot" field should be 1)'
+  )
+  assert.equal(english('A plan needs at least one room'), 'A plan needs at least one room')
 })

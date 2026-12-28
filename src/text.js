@@ -1,5 +1,5 @@
 // Every word on the front page.
-import { polish } from './reasons.js'
+import { english, polish } from './reasons.js'
 
 const NUMBERS = {
   en: ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'],
@@ -22,7 +22,7 @@ export const TEXT = {
     noWebgl: 'This browser cannot show 3D, so here is the robot’s own map instead. Everything else works.',
     failed: 'The flat did not load. Check your connection and reload the page.',
     damaged: 'This link is damaged, so the flat in it cannot be read. Ask for it again, or start from another flat.',
-    wrong: (why) => `The flat in this link cannot be used.${why ? ` ${why}.` : ''}`,
+    wrong: (why) => `The flat in this link cannot be used.${why ? ` ${english(why)}.` : ''}`,
     noDock:
       'There is no place for the robot’s dock in this flat. It needs a free stretch of wall and some floor in front of it. A smaller robot may still find one.',
 
@@ -114,7 +114,7 @@ export const TEXT = {
     onwardExportHint: 'The Export menu of the editor',
     onwardHumanoid: 'Make a mess for a humanoid',
     onwardHumanoidHint: 'It finds your things and puts them away',
-    source: 'This page is open source.',
+    source: '“Will it vacuum?” is open source.',
     sourceLink: 'See the code on GitHub',
     scene: '3D model of the flat with the robot at work. Arrow keys turn the view, the space bar pauses.',
 
@@ -261,7 +261,7 @@ export const TEXT = {
     onwardExportHint: 'Menu Eksport w edytorze',
     onwardHumanoid: 'Bałagan dla humanoida',
     onwardHumanoidHint: 'Znajdzie rzeczy i odłoży je na miejsce',
-    source: 'Ta strona ma otwarty kod.',
+    source: '„Will it vacuum?” ma otwarty kod.',
     sourceLink: 'Zobacz go na GitHubie',
     scene: 'Model 3D mieszkania z pracującym robotem. Strzałki obracają widok, spacja zatrzymuje.',
 

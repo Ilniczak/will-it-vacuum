@@ -1,5 +1,5 @@
 // Everything the arena says. `api` is the cheat sheet: how to write it, and what it does.
-import { polish } from '../reasons.js'
+import { english, polish } from '../reasons.js'
 
 export const TEXT = {
   en: {
@@ -14,7 +14,7 @@ export const TEXT = {
     failed: 'The race could not start. Reload the page to try again.',
     noDock: 'This flat has no place for the dock, so nobody can start here. Pick another one.',
     badLink: 'This link is damaged, so here is the usual flat instead.',
-    badPlan: (why) => `The flat in this link cannot be used, so here is the usual one. ${why}.`,
+    badPlan: (why) => `The flat in this link cannot be used, so here is the usual one. ${english(why)}.`,
     noModel: 'The arena runs in drawn flats, so here is the usual one.',
     noFlat: 'This flat could not be opened. The race stays where it was.',
 
