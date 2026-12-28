@@ -1,0 +1,643 @@
+{
+  "about": "What the study will test, on which homes, by which rule and in which order, fixed before the main run. `node study/run.mjs --freeze` seals it together with every file of code the numbers depend on; from then on any change shows. H8 and the wording of H1, H3, H9 and H10 were settled after looking at the ten development homes gen:1-10. So were what is written when a hypothesis fails, the conditions 'own order, later', 'own order, known' and 'shuffled, known', and the rule for the order in H7, which used to ask for the same order without a margin.",
+  "hypotheses": [
+    {
+      "id": "H8",
+      "role": "primary",
+      "says": "For a robot that takes the told position as it comes and whose map does not know how wrong it is, the errors of its own scan matcher cost more floor when their order is shuffled than in their own order, both put in from outside.",
+      "holds": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is above 0. Also said: whether it is above 1 point. Always said beside it: the same difference behind a filter (H10) and with a map that is told how big the errors are.",
+      "fails": "The main claim is withdrawn, in the title and the abstract too: at equal size, shuffled errors did not cost more. We give the difference with its interval, whichever way it points."
+    },
+    {
+      "id": "H8h",
+      "role": "secondary",
+      "says": "The same in ProcTHOR houses.",
+      "holds": "As H8, in ProcTHOR houses.",
+      "fails": "Not confirmed in houses that others made. This is said wherever H8 is said, with the interval."
+    },
+    {
+      "id": "H1",
+      "role": "secondary",
+      "says": "White noise of 3 cm for x and y costs at least 5 points more floor than finding one's place by laser.",
+      "holds": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is at least `edge`.",
+      "fails": "Not confirmed. We give the interval and make no headline of it."
+    },
+    {
+      "id": "H3",
+      "role": "secondary",
+      "says": "A constant offset of 4.2 cm costs more floor when the map is true than when the map shares it.",
+      "holds": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is above 0. The offset is there from the start. Slow noise is described, not tested.",
+      "fails": "Our simulator did not show the known harm of lasting errors."
+    },
+    {
+      "id": "H4",
+      "role": "secondary",
+      "says": "Finding its place by laser costs a robot less than 1 point.",
+      "holds": "flatbot, generated homes, senses 'vacuum': the 90 % interval of the mean loss lies within plus and minus `same`.",
+      "fails": "Not confirmed. We say what finding its place may cost at most by the interval."
+    },
+    {
+      "id": "H9",
+      "role": "secondary",
+      "says": "A plain filter with the wheels removes at least half of what white noise of 3 cm costs, for each of three brains.",
+      "holds": "Generated homes: for flatbot, the snake and BA* alike, the lower end of the 95 % interval of (`left` x loss without the filter - loss with it) is above 0. All three have to pass, so this needs no correction of its own.",
+      "fails": "Not confirmed as it stands. We name the brains for which it holds and those for which it does not."
+    },
+    {
+      "id": "H10",
+      "role": "secondary",
+      "says": "Behind a filter, too, the order of the errors makes a difference, in one direction or the other.",
+      "holds": "flatbot, generated homes: the 95 % interval of the mean paired difference, own order minus shuffled, leaves out 0.",
+      "fails": "Not decided: behind a filter we could not show that the order matters. That there is no effect worth a point is said only if the 90 % interval lies within `same`."
+    },
+    {
+      "id": "H7",
+      "role": "secondary",
+      "says": "In MuJoCo clean floor differs by less than 2 points, and no two conditions clearly change places.",
+      "holds": "The 90 % interval of the mean paired difference lies within plus and minus `body` for every condition, and no two conditions come the other way round unless they lie within `same` of each other in both simulators.",
+      "fails": "We print the difference as the error of our simulator."
+    },
+    {
+      "id": "H6",
+      "role": "count",
+      "says": "No set of shifts opens a way unless the two largest add up to at least the width of the robot less the width of the way.",
+      "holds": "Not one case under the bound by more than `slack`.",
+      "fails": "We withdraw the claim everywhere and print the case."
+    },
+    {
+      "id": "H2",
+      "role": "description",
+      "says": "Which measure of the position error ranks the loss best within a home: absolute, aligned, per metre or from pass to pass?",
+      "holds": "Not a test: the answer depends on the conditions we picked."
+    },
+    {
+      "id": "H5",
+      "role": "description",
+      "says": "How far is the shortest single move that opens a pocket from the least possible?",
+      "holds": "Not a test any more: the median distance with its interval, and the share within 3 cm. The old H5 asked for half of the pockets within 3 cm; 22 % (10 to 33) at 50 cm had been seen when it was dropped."
+    }
+  ],
+  "margins": {
+    "edge": 5,
+    "same": 1,
+    "left": 0.5,
+    "size": 0.1,
+    "bond": 0.5,
+    "near": 0.03,
+    "slack": 0.002,
+    "body": 2
+  },
+  "statistics": "The home is the unit; seeds are averaged within a home first. 10,000 draws of whole homes: bootstrap-t for a mean, where every draw counts in its own standard errors, but in none smaller than a quarter of the real one; percentiles for a median and a share. H8 is tested alone at 5 %. The secondary hypotheses share another 5 % by Holm's method, also when a run cannot test all of them. H6 is a count, H2 and H5 are descriptions. Two things are called equal when the 90 % interval of their difference lies within 1 point of 0; an interval that merely holds 0 is called \"not decided\". Under six homes there is no verdict. What is tested is the mean, so the mean leads; wherever it is given, the median stands beside it, and where the two part by more than 1 point that is said in the same sentence.",
+  "rules": {
+    "look": "After 20 homes of stage 1 the program prints how far the H8 difference spreads from home to home and nothing else, not even the sign. If the standard deviation is above 3.9 points, the number of homes becomes (2 x SD)^2, from the reserve and at most 120; never fewer than 60.",
+    "knownAnswers": "If more than 10 of the 787 houses of E0 disagree with the published answers under the published start rule, nothing else runs until every one is explained.",
+    "unequalSize": "If the two errors of H8 come out more than 10 % apart in more than a quarter of the homes, H8 is still reported, and called \"not at equal size\".",
+    "crash": "A home whose runs crash is done once more. If it crashes again it leaves all conditions and is named.",
+    "bug": "If a bug is found after freezing, the run stops, the repair is described and all stages run again. Both results are published. A bug that touches nothing but the report is repaired, the protocol is sealed again and `--report` writes the report anew from the same files; results.md then names both codes.",
+    "looks": "No stage is stopped because of how its result looks. If time runs out, stages fall away in this order: 11, 10, 9."
+  },
+  "homes": {
+    "generator": {
+      "main": "gen:1001-1060",
+      "reserve": "gen:1061-1120",
+      "development": "gen:1-10"
+    },
+    "procthor": {
+      "main": "procthor-val",
+      "development": "procthor"
+    },
+    "seenBefore": "Generator 1-10 in all planning, and before that while the robot itself was changed: its last round of changes was judged on 1-10, seeds 1 and 2, under white noise, white noise with a filter, no error and its own errors. 11, 21-28 and 31-42 in the pilot. The generator was adjusted by hand on its homes 1-300 and on Swiss flats set aside for that, and compared with others on 2001-2200. An early test of the robot drove in flats 1000 and up of the generator's other mode, the one of the pages; the same number gives another flat there. ProcTHOR: the whole test split in E0 and E3, with the published answers for every house and the 47 published repairs, and robots drove in test houses 100-124, 414, 421, 428, 435, 442, 449 and 477 and in the first ones of the quick version. Of the validation split one published figure was read: a disc of 91.5 cm gets into every kind of room in 29.1 points fewer houses than one of 40 cm. The public deposit of Sokienah et al. (doi 10.5281/zenodo.24377545) was opened for the test split. It also holds dstar02_val.csv, critical_diameter_val.csv and val_houses.csv, which may give away answers for the validation houses. The three were unpacked, and a search for a phrase in all papers once ran through them and printed names of files; no line of them is in any output we kept. All three, and the archive they came in, were deleted before this plan was sealed."
+  },
+  "plans": {
+    "smoke": [
+      {
+        "stage": 0,
+        "name": "known answers",
+        "step": "e0",
+        "rooms": ["3x3"],
+        "seeds": 2,
+        "lanes": 40,
+        "houses": 0
+      },
+      {
+        "stage": 1,
+        "name": "order",
+        "step": "e2",
+        "homes": {
+          "generator": 1
+        },
+        "brains": ["flatbot"],
+        "seeds": 1,
+        "conditions": ["perfect", "scan", "by place", "own order", "shuffled"],
+        "picture": ["perfect", "scan", "own order", "shuffled"],
+        "minutes": 90
+      },
+      {
+        "stage": 6,
+        "name": "smallest shift",
+        "step": "e3",
+        "houses": 0,
+        "sizes": [0.5],
+        "tries": 0,
+        "cases": 200
+      },
+      {
+        "stage": 8,
+        "name": "noise of the papers",
+        "step": "e5",
+        "homes": {
+          "generator": 1
+        },
+        "brains": ["flatbot"],
+        "rows": [
+          {
+            "name": "as C* and TRACE write it",
+            "laser": 0.015,
+            "levels": [0, 4],
+            "runs": 1
+          }
+        ],
+        "minutes": 90
+      },
+      {
+        "stage": 11,
+        "name": "offsets",
+        "step": "e1",
+        "homes": {
+          "generator": 1
+        },
+        "brains": ["flatbot"],
+        "sizes": [0.03],
+        "widths": [0],
+        "minutes": 90
+      }
+    ],
+    "quick": [
+      {
+        "stage": 0,
+        "name": "known answers",
+        "step": "e0",
+        "rooms": ["3x3", "4x5", "8x8"],
+        "seeds": 20,
+        "lanes": 100,
+        "houses": 787
+      },
+      {
+        "stage": 1,
+        "name": "order",
+        "step": "e2",
+        "homes": {
+          "generator": 10
+        },
+        "brains": ["flatbot"],
+        "seeds": 2,
+        "conditions": [
+          "perfect",
+          "scan",
+          "by place",
+          "own order",
+          "own order, later",
+          "blocks 20",
+          "blocks 5",
+          "blocks 5 soft",
+          "blocks 1",
+          "shuffled",
+          "own order, filter",
+          "shuffled, filter",
+          "own order, known",
+          "shuffled, known"
+        ],
+        "picture": ["perfect", "scan", "own order", "shuffled"],
+        "minutes": 90
+      },
+      {
+        "stage": 2,
+        "name": "order in houses",
+        "step": "e2",
+        "homes": {
+          "procthor": 10
+        },
+        "brains": ["flatbot"],
+        "seeds": 1,
+        "conditions": [
+          "perfect",
+          "scan",
+          "by place",
+          "own order",
+          "blocks 20",
+          "blocks 5",
+          "blocks 5 soft",
+          "blocks 1",
+          "shuffled",
+          "own order, filter",
+          "shuffled, filter"
+        ],
+        "minutes": 90
+      },
+      {
+        "stage": 3,
+        "name": "other brains",
+        "step": "e2",
+        "homes": {
+          "generator": 10
+        },
+        "brains": ["snake", "ba"],
+        "seeds": 1,
+        "conditions": ["perfect", "scan", "by place", "own order", "shuffled"],
+        "minutes": 90
+      },
+      {
+        "stage": 4,
+        "name": "white noise",
+        "step": "e2",
+        "homes": {
+          "generator": 10
+        },
+        "brains": ["flatbot", "snake", "ba"],
+        "seeds": 1,
+        "conditions": ["white", "white, filter"],
+        "minutes": 90
+      },
+      {
+        "stage": 5,
+        "name": "lasting errors",
+        "step": "e2",
+        "homes": {
+          "generator": 10
+        },
+        "brains": ["flatbot"],
+        "seeds": 1,
+        "conditions": ["offset", "offset steering", "slow", "slow steering", "white steering"],
+        "minutes": 90
+      },
+      {
+        "stage": 6,
+        "name": "smallest shift",
+        "step": "e3",
+        "houses": 120,
+        "sizes": [0.5, 0.76],
+        "tries": 20,
+        "cases": 1000
+      },
+      {
+        "stage": 7,
+        "name": "second simulator",
+        "step": "e4",
+        "homes": {
+          "generator": 2
+        },
+        "conditions": ["perfect", "white", "scan"],
+        "minutes": 90
+      },
+      {
+        "stage": 8,
+        "name": "noise of the papers",
+        "step": "e5",
+        "homes": {
+          "generator": 2
+        },
+        "brains": ["flatbot"],
+        "rows": [
+          {
+            "name": "as C* and TRACE write it",
+            "laser": 0.015,
+            "levels": [0, 2, 4, 6, 8, 10, 12],
+            "runs": 3
+          },
+          {
+            "name": "as CARE writes it",
+            "laser": 0.016,
+            "levels": [5, 10, 15],
+            "runs": 3
+          },
+          {
+            "name": "scaled to our brush",
+            "laser": 0.0045,
+            "levels": [0, 0.6, 1.2, 1.8, 2.4, 3, 3.6],
+            "runs": 3
+          }
+        ],
+        "minutes": 90
+      },
+      {
+        "stage": 9,
+        "name": "planner only and rates",
+        "step": "e2",
+        "homes": {
+          "generator": 10
+        },
+        "brains": ["flatbot"],
+        "seeds": 1,
+        "conditions": ["planner 1", "planner 2", "planner 5", "white 0.5 s", "white 1 s", "white metre"],
+        "minutes": 90
+      },
+      {
+        "stage": 10,
+        "name": "other senses",
+        "step": "e2",
+        "homes": {
+          "generator": 10
+        },
+        "brains": ["flatbot"],
+        "seeds": 1,
+        "conditions": ["good perfect", "good", "stress perfect", "stress", "scan even", "wheels", "white known"],
+        "minutes": 90
+      },
+      {
+        "stage": 11,
+        "name": "offsets",
+        "step": "e1",
+        "homes": {
+          "generator": 10
+        },
+        "brains": ["flatbot", "snake"],
+        "sizes": [0.03, 0.05],
+        "widths": [0],
+        "minutes": 90
+      }
+    ],
+    "full": [
+      {
+        "stage": 0,
+        "name": "known answers",
+        "step": "e0",
+        "rooms": ["3x3", "4x5", "8x8"],
+        "seeds": 20,
+        "lanes": 400,
+        "houses": 787
+      },
+      {
+        "stage": 1,
+        "name": "order",
+        "step": "e2",
+        "homes": {
+          "generator": 60
+        },
+        "brains": ["flatbot"],
+        "seeds": 2,
+        "conditions": [
+          "perfect",
+          "scan",
+          "by place",
+          "own order",
+          "own order, later",
+          "blocks 20",
+          "blocks 5",
+          "blocks 5 soft",
+          "blocks 1",
+          "shuffled",
+          "own order, filter",
+          "shuffled, filter",
+          "own order, known",
+          "shuffled, known"
+        ],
+        "picture": ["perfect", "scan", "own order", "shuffled"],
+        "minutes": 90,
+        "look": {
+          "after": 20,
+          "spread": 3.9,
+          "atMost": 120
+        }
+      },
+      {
+        "stage": 2,
+        "name": "order in houses",
+        "step": "e2",
+        "homes": {
+          "procthor": 60
+        },
+        "brains": ["flatbot"],
+        "seeds": 2,
+        "conditions": [
+          "perfect",
+          "scan",
+          "by place",
+          "own order",
+          "blocks 20",
+          "blocks 5",
+          "blocks 5 soft",
+          "blocks 1",
+          "shuffled",
+          "own order, filter",
+          "shuffled, filter"
+        ],
+        "minutes": 90
+      },
+      {
+        "stage": 3,
+        "name": "other brains",
+        "step": "e2",
+        "homes": {
+          "generator": 60,
+          "procthor": 60
+        },
+        "brains": ["snake", "ba"],
+        "seeds": 1,
+        "conditions": ["perfect", "scan", "by place", "own order", "shuffled"],
+        "minutes": 90
+      },
+      {
+        "stage": 4,
+        "name": "white noise",
+        "step": "e2",
+        "homes": {
+          "generator": 60,
+          "procthor": 60
+        },
+        "brains": ["flatbot", "snake", "ba"],
+        "seeds": 1,
+        "conditions": ["white", "white, filter"],
+        "minutes": 90
+      },
+      {
+        "stage": 5,
+        "name": "lasting errors",
+        "step": "e2",
+        "homes": {
+          "generator": 60
+        },
+        "brains": ["flatbot"],
+        "seeds": 1,
+        "conditions": ["offset", "offset steering", "slow", "slow steering", "white steering"],
+        "minutes": 90
+      },
+      {
+        "stage": 6,
+        "name": "smallest shift",
+        "step": "e3",
+        "houses": 1000,
+        "sizes": [0.35, 0.5, 0.6, 0.76],
+        "shapes": ["legs", "boxes"],
+        "tries": 100,
+        "squares": true,
+        "cases": 10000
+      },
+      {
+        "stage": 7,
+        "name": "second simulator",
+        "step": "e4",
+        "homes": {
+          "generator": 12
+        },
+        "conditions": ["perfect", "white", "scan"],
+        "minutes": 90
+      },
+      {
+        "stage": 8,
+        "name": "noise of the papers",
+        "step": "e5",
+        "homes": {
+          "generator": 2,
+          "procthor": 2
+        },
+        "brains": ["flatbot", "snake", "ba"],
+        "rows": [
+          {
+            "name": "as C* and TRACE write it",
+            "laser": 0.015,
+            "levels": [0, 2, 4, 6, 8, 10, 12],
+            "runs": 10
+          },
+          {
+            "name": "as CARE writes it",
+            "laser": 0.016,
+            "levels": [5, 10, 15],
+            "runs": 5
+          },
+          {
+            "name": "scaled to our brush",
+            "laser": 0.0045,
+            "levels": [0, 0.6, 1.2, 1.8, 2.4, 3, 3.6],
+            "runs": 10
+          }
+        ],
+        "minutes": 90
+      },
+      {
+        "stage": 9,
+        "name": "planner only and rates",
+        "step": "e2",
+        "homes": {
+          "generator": 60
+        },
+        "brains": ["flatbot"],
+        "seeds": 1,
+        "conditions": ["planner 1", "planner 2", "planner 5", "white 0.5 s", "white 1 s", "white metre"],
+        "minutes": 90
+      },
+      {
+        "stage": 10,
+        "name": "other senses",
+        "step": "e2",
+        "homes": {
+          "generator": 60
+        },
+        "brains": ["flatbot"],
+        "seeds": 1,
+        "conditions": ["good perfect", "good", "stress perfect", "stress", "scan even", "wheels", "white known"],
+        "minutes": 90
+      },
+      {
+        "stage": 11,
+        "name": "offsets",
+        "step": "e1",
+        "homes": {
+          "generator": 60
+        },
+        "brains": ["flatbot", "snake"],
+        "sizes": [0.03, 0.05],
+        "widths": [0, 0.02, 0.05],
+        "minutes": 90
+      }
+    ]
+  },
+  "frozen": {
+    "study/protocol.json": "93ee524c8ea46461bc8fcce7de8a96f3c5599da15ffd53f75d673f4a82244b0c",
+    "bridge/far.js": "d0521ee6c8987821e5ce324a7ea8f1cf46edd83df63b212eaa9a1ada77c33d1b",
+    "bridge/mujoco/body.py": "1a6786df11efabec1c9df654bc21c85b2eae19dde3903c74714963089f05eafc",
+    "bridge/mujoco/lab.js": "9676d5bf925a83ea0004aa56dde3cc50baf12ca171e645eb2afd4bc19d3c2765",
+    "bridge/scan.js": "c651ff1cf77473901655a265233e9c7d8b293a6ca5e8bef362b118df37e1a15f",
+    "src/advice.js": "2b74f1d587928cdbac6412d53639c2e3a21ef0d44e0a1b4ee2af13edc34c459e",
+    "src/brains/ba.js": "e452bef6467ef1987135df2d642c8bc19a2bbbdc16d53626b7d94070017ffcb6",
+    "src/brains/bounce.js": "0edd69ac87bee6caecb5f1d11db6d01b9c6d527a5625e30cbbc1ab8f168c558d",
+    "src/brains/first.js": "f83d00c17537388f66b33a8efe1cf5c4caab9e9fa4e49bc8cd3511620bd9cd4f",
+    "src/brains/greedy.js": "633237612658b64e1c987b40a20c6415475ff39e1d95b5d68fc4c543e0654459",
+    "src/brains/index.js": "c389c6d519b6dd0c2ab43825e99955956ad200c40005d43557095d75ef39c23c",
+    "src/brains/known.js": "31ba79f644c2779727a373eb81482e2c4932483ea65726978b9a3641da5b7374",
+    "src/brains/pilot.js": "47d17656b9d98902b4c5fd2c656e317aa515581009293bff2be47204a9129820",
+    "src/brains/snake.js": "546ce5140d1ca1db792610126bd976e6c02567c97d38fe79d8ec773a8460fb62",
+    "src/brains/spiral.js": "7e6e407de576ad2c97605dad6c803de71b68703c36f31a3ae3e930a5122f42c2",
+    "src/brains/stc.js": "f79235bbcffec6c7039254235219be0dbe19a96673754b9e09b2dfc217779a5f",
+    "src/brains/ways.js": "5d46758d87af8a6f46ae21d8f765430b6477c81c1f5a35729c8ccd7916df7dc8",
+    "src/chores.js": "19a71848f69afacb9245dfceb0906066a190b34327aec9208948dca3fde0eaf1",
+    "src/clearance.js": "43a851eaa3c7e4b9d7bdf26aa7c9aab591240db517a24b76aec538b315057608",
+    "src/finemap.js": "c494647b2980b5b215686b722d940f38f07549ceb50cd40146ea78c274a2279f",
+    "src/fit.js": "dfbfe8d62551111e4494885d7e8e6d0bb638f701c46eb9edf46197c053d65815",
+    "src/grid.js": "8727044689cb9a5e481760ab18e9b22fe9fa1f54028b2f9954beb11069641f3f",
+    "src/judge.js": "120859977af68eed148ec2307484aa160e3f5b1541fba0119a6f1c3aed06ec41",
+    "src/map.js": "27f0f3e598b4c993a22e1300cacbc86f0a93bd17621d65a7b30c9c9f11aa2681",
+    "src/moves.js": "e7d70387fa5155f41fc079f9ef01402dfb2a1a92cd3982c59f5402e149353ef5",
+    "src/noise.js": "464dac838ea549fe1dd9a8d317bbb58f7c0c9f36364f24ba3ac213118c47c4e2",
+    "src/plan/compile.js": "4d15bb40fa5f5e916a47f86fb24dfc6661c5a207e042c392adbeaccbe6083607",
+    "src/plan/export.js": "c88b5e84f9995df807d3fcace3e918233317536db85aad5d290e311802702c66",
+    "src/plan/export/build.js": "9feb338ebfd2e434d22a47bbfb4616879c91102414e30593311a0b3c2356aebb",
+    "src/plan/export/map.js": "082e204977d37439f911cd4b1f8cbd20a3baa75ea129354e25fe214c5a97e473",
+    "src/plan/export/mjcf.js": "ca5c3f8de4af8044c9634aeb42fe9b3683bd51b9dadc74214ee0a4c37c589086",
+    "src/plan/export/plan.js": "4f9d1f812f96f01f95418c5cad3c3eee76a588d84124c57f0183b9d29760f57e",
+    "src/plan/export/readme.js": "22f65bed33fd7485a1ac8a2d93212ead132fe20180a55106f261a51a1a67ce39",
+    "src/plan/export/sdf.js": "b2ffa0bc1fffefe6277bb624dde56112012b7d3e6437185a358e6c04f9505592",
+    "src/plan/export/shapes.js": "2a7c7e1e45fd92231b08e6dd649d60b8f47a2deec3aeed8dac760023318f9a25",
+    "src/plan/export/svg.js": "4efd87870043460b6debafd3db06e9b8de583701c6695072a70c8abfbc82474d",
+    "src/plan/export/vacuum.js": "822d36e8a8cd4a17ebe8c93c8ba742f647952693df1eda0d4db395d3da18062c",
+    "src/plan/export/xml.js": "f9395eabd954459fb99b99f48ba9cbbcf802e72eca94a59ac235d13825425286",
+    "src/plan/furnish.js": "27ffcad375eaac99917310f05b6f21fae6ddb24492f75c653b6a3de96d4befd9",
+    "src/plan/furniture.js": "4807915e4b9b72aa3a8642dba80d5f52898488ac6cebc3b126bc08dce84486c0",
+    "src/plan/generate.js": "02a976a7b14e131b02701ee9d817c4afc2561885013f80f245afcd581c97107c",
+    "src/plan/plan.js": "1d22c74db7196733df78ff8127c007863133b521b27afa6736c53525d4335b93",
+    "src/plan/solids.js": "455666a15b751206bf24dcb09fd53dc5aec316cd322b949a7a9078b4b2fffb1a",
+    "src/plan/walls.js": "9812e2a01db3f2d0590952dafd9cb2a9cbba17ee85bf6e9868b4099472edb052",
+    "src/profile.js": "62564a06016fe839dbbc8fc45cad45a04a58c3eca7711b353bc4a93b248fa6d4",
+    "src/robot.js": "f06ae84b65df7348a19ae657ed30afbd3bc80e5c9b89615d0b081b7f00a9a7d3",
+    "src/score.js": "d067867d9bd51675063207ec5d6c315d1a0c0afc6c1129a3f71a52b6e50271a4",
+    "src/slam.js": "cc3797ded203a82987f275b675f8e8eba4220ff32f950275a79b22c9124bdb6f",
+    "src/spec.js": "233a402a8db3b7f6865d6cf97d0b755f42bf2eec00042fd17f32469f7554a060",
+    "src/steady.js": "3766297f743ebef66b482168f7f2e54157267fd2e05fc54ca281069eede0ae5c",
+    "src/vacuum.js": "6eb7ef70d1be9bf09092e01f6b7c1a392d680d3ba76bce872cfff0797a00d6c6",
+    "src/world.js": "61f38f92c79f3807dbc2f70e8bc59228b11d71bfe10da41b8ec128a8f371139f",
+    "study/bound.js": "8ecaa8f68ecfccf56200a7729305359f3c89a9423a4f529720564c6ed5a2cbbc",
+    "study/conditions.js": "19c3e8745f8fb1d64f5bd9945185af33a1eec57ebccd62664928605194531d0d",
+    "study/drive.js": "d2f3311724fc65b82e60d59f67adcc61a60ed0a838a147111e3376ee21c9400c",
+    "study/e0.js": "8b3e097bfdb63e89ad49af05c801d24e4e86e5c6e8c1281ed2f2e276ce988516",
+    "study/e1.js": "9371ae84669b857d999a408930a032b1fc111656d5f40f36e0f9397d1acbaf31",
+    "study/e2-errors.js": "f2c3d6539507365a4018ba58c7a5f7e10e64dc74c7e9d74f5e8d2cde9e205aac",
+    "study/e2-noise.js": "6e727692c7fbc9db2402f591ad986ad7e2217e7fd6b31c05c4f4b2beb250fb1a",
+    "study/e2-order.js": "ea3dde8a947cc81d1df7f38d038ed32f94d06cd9fc49374d37b3e08819ea57be",
+    "study/e2.js": "56bb5b2a308ad982359af90b49bd303492a7086151b80fc9a71ecd84d4e5e981",
+    "study/e3.js": "574997bd06288323cc546a8c0e5e5053e990128af20507d41ceebf4e6d76cb42",
+    "study/e4.js": "94e11216aa4bdf2ca0577f4424d5192ba9896196eac1dcf8646181a5e37b0e7d",
+    "study/e5.js": "90d37cb62ae9599b2edb203265091879fd1c955d1aad7872e63630ae8ff41e7c",
+    "study/errors.js": "d650698950a4a254257d517b8a3c3685f4070f4602de43331895f2e2a26a9ba1",
+    "study/figures.js": "3168f9d955c924b1cfc816f5460712e0dd327de84861922b9a8fe0f99db9e56c",
+    "study/homes/fetch.js": "f63d3eddbe651ed8e35b6f35175c0f825c4fb1a2780754d29798ca58ccabe079",
+    "study/homes/flat.js": "283be4d55135fd2c4443a0694dc7ea7fa2cc4c979aea8c0241c2d154f27e20ee",
+    "study/homes/index.js": "f027a7a269c26bad6a8347d78532647a27ceb6865f5c018f96177b5be3df7eac",
+    "study/homes/lists/published.json": "623a480c6ad62737abb4522c8b7ce838472a1eb448976497e731fc56d1af958a",
+    "study/homes/procthor.js": "0726d61c4bc8ea4601299e8dc5f34496c32c9a42d2913be86aa4323bac1b4a4a",
+    "study/homes/reach.js": "1c946c268007ff10fbad28f5982f00214517f123ceb6c1e66e71609046b3215b",
+    "study/homes/swiss.js": "ba2c4723babf477d3238271dbc057ec3912f1a450df42f4a09c7489ca27150b0",
+    "study/metrics.js": "9b6cb9fe41eeb9f4952b84dbd6ee0c139e33e1c2111681f7b058424278e92f0e",
+    "study/pool.js": "a5bef7b8f4d89c9e77c378343d7b7e733e932d3c4f040fc5e4cbd233b18f2f55",
+    "study/protocol.js": "3d847164246fb9223da3c05d079e55ebddc5b18aaacd10f10cd92ad51e647be5",
+    "study/real.json": "47ae29923c8ed973ac312b2dac487a226488ccc8d9c5de9d1bd4736292f80b94",
+    "study/repairs.js": "93ed7981e14d0e0381853e725f090e30a8aba6435552b3bcd2981cc0653d9007",
+    "study/replay.js": "5c861d311ce623e7adbb1c027f1da2191fc3379b395e0a714f8eb6bce11e5473",
+    "study/report.js": "cb19934f596822c5bae711d0c4af21419d4732ffda63f0f2c85b6cd585b672b4",
+    "study/run.mjs": "5904b857f616445ea890d63f5d5ed11c9cf702e4ef0fcac3db66d8b11e09cfb7",
+    "study/runs.js": "1b443a4d4182380221eb44ab0bdc0f0315226a9dcd7d5526df781e1e47db3954",
+    "study/stats.js": "8e5159c272c9f164401956d2d8062d0d9927ee6179f27e6d4174dc15035a39f7",
+    "study/svg.js": "5c6cf61ef52e5cc9c9abf18002a79b2fa45ed8a92008eee422277526a70e8f3b",
+    "study/tables.js": "a77508b915a46c5075d8aa0526811887c49f80422f9d1df4af6822e5d711d10d",
+    "study/theory.js": "2d282d6cab185eacd1695227c402c95134143e568dee7f62abc7abaaa1d54c4c",
+    "study/worlds.js": "5d0936b540c04017cfdd18a26b118000edfd599dce46aa78a9979388e77588ff"
+  }
+}

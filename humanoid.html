@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>flatbot: a robot tidies the flat</title>
+    <meta
+      name="description"
+      content="A walking robot in a drawn flat: type what it should do, and it looks for things, plans the shortest way and puts them away. An experiment with geometry, not physics, in the browser."
+    />
+    <meta name="theme-color" content="#1d5746" />
+    <meta property="og:title" content="flatbot: a robot tidies the flat" />
+    <meta property="og:image" content="https://ilniczak.github.io/flatbot-simm/docs/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/barlow-semi-condensed-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="src/front/front.css" />
+    <link rel="stylesheet" href="src/humanoid/humanoid.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+    </script>
+  </head>
+  <body class="front humanoid">
+    <svg width="0" height="0" class="sheet" aria-hidden="true">
+      <symbol id="i-dice" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path
+          d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-draw" viewBox="0 0 24 24">
+        <path
+          d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19 4 20zM14 6.5l3.5 3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8.5 6v12M15.5 6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-open" viewBox="0 0 24 24">
+        <path
+          d="M7 10l5 5 5-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-mess" viewBox="0 0 24 24">
+        <path
+          d="M4 7h11l-3-3M20 17H9l3 3M15 7c4 0 1 10 5 10M9 17c-4 0-1-10-5-10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <main class="stage waiting" id="stage" data-look="first">
+      <nav class="group kinds" id="pages"></nav>
+      <button class="lang" id="lang" type="button"></button>
+      <header class="hero">
+        <h1>
+          <span data-t="title1">Things are all over the place.</span>
+          <span data-t="title2">Tell the robot to tidy up.</span>
+        </h1>
+        <p class="lead" data-t="lead">
+          It knows the flat, but not where you left things. An experiment: geometry, not physics.
+        </p>
+        <div class="start" id="start"></div>
+      </header>
+      <div class="views" id="views"><canvas id="scene" tabindex="0" role="img" data-label="scene"></canvas></div>
+      <p class="caption" id="caption" aria-hidden="true"></p>
+      <p class="note" id="note" role="status"></p>
+      <div class="loading">
+        <p id="loadingText" data-t="loading">Loading the flat</p>
+        <i><b id="bar"></b></i>
+        <noscript><p>This page is a simulation, so it needs JavaScript.</p></noscript>
+      </div>
+      <div class="controls" id="controls">
+        <div class="group views-of" role="group" data-label="view">
+          <button type="button" data-view="whole" aria-pressed="true">
+            <span class="long" data-t="whole">Whole flat</span
+            ><span class="short" data-t="wholeShort">Whole</span></button
+          ><button type="button" data-view="follow" data-t="follow" aria-pressed="false">Follow</button
+          ><button type="button" data-view="eye" aria-pressed="false">
+            <span class="long" data-t="eye">Robot’s eyes</span><span class="short" data-t="eyeShort">Eyes</span>
+          </button>
+        </div>
+        <div class="group speeds" role="group" data-label="speed">
+          <button type="button" data-speed="1" aria-pressed="false">1×</button
+          ><button type="button" data-speed="2" aria-pressed="true">2×</button
+          ><button type="button" data-speed="6" aria-pressed="false">6×</button>
+        </div>
+        <button type="button" class="solo" id="pause" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-pause" /></svg><span data-t="pause">Pause</span></button
+        ><button type="button" class="solo" id="mess">
+          <svg class="icon" aria-hidden="true"><use href="#i-mess" /></svg><span data-t="mess">Make a mess</span>
+        </button>
+      </div>
+    </main>
+    <aside class="panel" data-label="panel">
+      <div class="head-of">
+        <button type="button" class="which" id="which" popovertarget="flats">
+          <span class="picture" id="thumb"></span
+          ><span class="name"><b id="flatName"></b><small id="flatHint">&nbsp;</small></span
+          ><svg class="icon" aria-hidden="true"><use href="#i-open" /></svg></button
+        ><button type="button" class="dice" id="dice" data-label="dice">
+          <svg class="icon" aria-hidden="true"><use href="#i-dice" /></svg>
+        </button>
+      </div>
+      <section class="flats" id="flats" popover data-label="choose">
+        <ul id="tiles"></ul>
+      </section>
+
+      <section class="orders">
+        <div class="tasks" id="tasks"></div>
+        <form id="command" autocomplete="off">
+          <label for="say" data-t="ask"></label>
+          <div>
+            <input id="say" type="text" enterkeyhint="send" maxlength="160" /><button
+              type="submit"
+              id="send"
+              data-t="send"
+              disabled
+            ></button>
+          </div>
+        </form>
+        <p class="reply" id="reply" role="status"></p>
+        <p class="try" id="try" data-t="examples" hidden></p>
+        <ul class="examples" id="examples"></ul>
+      </section>
+
+      <section class="job">
+        <div class="head">
+          <h2><span data-t="todo"></span> <small id="count" aria-live="polite"></small></h2>
+          <button type="button" id="stop" data-t="stop" disabled></button>
+        </div>
+        <p class="status" id="status"></p>
+        <ol id="todo"></ol>
+      </section>
+
+      <section>
+        <canvas id="map" role="img" data-label="map"></canvas>
+        <p class="hint" id="hint"></p>
+      </section>
+      <section id="known">
+        <h2><span data-t="knows"></span> <small data-t="knowsNote"></small></h2>
+        <ul id="things"></ul>
+      </section>
+      <p class="fine" data-t="fine"></p>
+    </aside>
+    <script type="module" src="src/humanoid/app.js"></script>
+  </body>
+</html>

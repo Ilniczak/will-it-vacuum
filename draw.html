@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Draw your flat: will a robot vacuum fit?</title>
+    <meta
+      name="description"
+      content="Draw your flat in the browser and see which gaps a robot vacuum of your size will not fit through."
+    />
+    <meta name="theme-color" content="#1d5746" />
+    <meta property="og:title" content="Draw your flat: will a robot vacuum fit?" />
+    <meta property="og:image" content="https://ilniczak.github.io/flatbot-simm/docs/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/barlow-semi-condensed-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="draw.css" />
+  </head>
+  <body>
+    <main class="stage editor" id="stage">
+      <h1 class="unseen" data-t="title"></h1>
+      <nav class="group kinds" id="pages"></nav>
+      <button class="lang" id="lang" type="button"></button>
+      <div class="shelf" id="tools" role="group" data-label="tools">
+        <div class="kit" id="drawing"></div>
+        <button type="button" class="tool" id="more">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 18v-6a2 2 0 0 1 4 0v3h8v-3a2 2 0 0 1 4 0v6zM6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" /></svg
+          ><span data-t="furniture"></span>
+        </button>
+        <div class="goods">
+          <h2>
+            <span data-t="furniture"></span>
+            <button type="button" id="shelfClose" data-label="close">×</button>
+          </h2>
+          <div id="things"></div>
+        </div>
+        <button type="button" class="tool wide" id="trace">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16.5 9a1 1 0 1 0 0-.01" /></svg
+          ><span data-t="picture"></span>
+        </button>
+      </div>
+      <a class="skip" href="#name" data-t="skip"></a>
+      <svg class="board" id="board" tabindex="0" role="group" data-label="board">
+        <defs>
+          <pattern id="hatch" width="0.2" height="0.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <path d="M0 0.1H0.2" />
+          </pattern>
+          <pattern id="planks" width="1.8" height="0.36" patternUnits="userSpaceOnUse">
+            <path d="M0 0H1.8M0 0.18H1.8M0.5 0V0.18M1.4 0.18V0.36" />
+          </pattern>
+          <pattern id="tiles" width="0.4" height="0.4" patternUnits="userSpaceOnUse">
+            <path d="M0 0H0.4M0 0V0.4" />
+          </pattern>
+          <pattern id="slabs" width="1.2" height="1.2" patternUnits="userSpaceOnUse">
+            <path d="M0 0H1.2M0 0.6H1.2M0 0V0.6M0.6 0.6V1.2" />
+          </pattern>
+          <pattern id="weave" width="0.12" height="0.12" patternUnits="userSpaceOnUse">
+            <path d="M0.02 0.03H0.05M0.08 0.09H0.11" />
+          </pattern>
+        </defs>
+      </svg>
+      <p class="note" id="note" role="status"></p>
+      <p class="unseen" id="said" aria-live="polite"></p>
+      <div class="loading"><p id="loadingText" data-t="loading"></p></div>
+      <div class="views">
+        <div class="group">
+          <button type="button" id="undo" data-label="undo">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 8h8a4 4 0 0 1 0 8H8M7.5 4.5L4 8l3.5 3.5" />
+            </svg></button
+          ><button type="button" id="redo" data-label="redo">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M16 8H8a4 4 0 0 0 0 8h4M12.5 4.5L16 8l-3.5 3.5" />
+            </svg>
+          </button>
+        </div>
+        <div class="group">
+          <button type="button" id="zoomOut" data-label="zoomOut">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg></button
+          ><button type="button" id="whole" data-label="whole">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" />
+            </svg></button
+          ><button type="button" id="zoomIn" data-label="zoomIn">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12" /></svg>
+          </button>
+        </div>
+        <button type="button" class="solo" id="help" data-label="keys">?</button>
+      </div>
+      <div class="bench" id="bench"></div>
+    </main>
+
+    <aside class="panel" data-label="fits">
+      <label class="title"
+        ><span class="unseen" data-t="name"></span
+        ><input type="text" id="name" maxlength="80" autocomplete="off" spellcheck="false"
+      /></label>
+      <p id="total"></p>
+      <p class="fine" id="saved"></p>
+
+      <h2 data-t="fits"></h2>
+      <div class="sizes" id="sizes" role="group" data-label="robot"></div>
+      <div class="robot">
+        <label
+          ><span data-t="diameter"></span
+          ><span class="with"><input class="number" type="text" id="across" /><i>cm</i></span></label
+        >
+        <label
+          ><span data-t="height"></span
+          ><span class="with"><input class="number" type="text" id="high" /><i>cm</i></span></label
+        >
+      </div>
+      <p class="status" id="verdict" aria-live="polite"></p>
+      <p class="hint" id="cleans"></p>
+      <ul id="findings"></ul>
+
+      <div class="actions">
+        <a class="main" id="watch" data-t="watch"></a>
+        <a class="second" id="race" data-t="arena"></a>
+        <div class="files">
+          <button type="button" id="link" data-t="link"></button>
+          <button type="button" id="export" data-t="export" aria-expanded="false" aria-controls="formats"></button>
+          <button type="button" id="open" data-t="importing"></button>
+          <button type="button" id="fresh" data-t="fresh"></button>
+        </div>
+        <ul id="formats" hidden></ul>
+      </div>
+      <input type="file" id="file" accept=".json,application/json" hidden />
+      <input type="file" id="photo" accept="image/*" hidden />
+    </aside>
+
+    <dialog id="start" class="start" aria-labelledby="startTitle">
+      <h2 id="startTitle" data-t="start" tabindex="-1" autofocus></h2>
+      <p id="startLead"></p>
+      <div id="cards"></div>
+      <button type="button" id="startFile" data-t="importing"></button>
+      <button type="button" class="shut" data-label="close">×</button>
+    </dialog>
+    <dialog id="keys" aria-labelledby="keysTitle">
+      <h2 id="keysTitle" data-t="keys"></h2>
+      <dl id="shortcuts"></dl>
+      <button type="button" class="shut" data-label="close">×</button>
+    </dialog>
+    <dialog id="linkbox" aria-labelledby="linkTitle">
+      <h2 id="linkTitle" data-t="linkTitle"></h2>
+      <p data-t="linkText"></p>
+      <input type="text" class="text" id="linkText" aria-labelledby="linkTitle" readonly />
+      <button type="button" class="shut" data-label="close">×</button>
+    </dialog>
+    <script type="module" src="src/editor/app.js"></script>
+  </body>
+</html>

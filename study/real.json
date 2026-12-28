@@ -1,0 +1,304 @@
+{
+ "about": "Position errors of real systems, measured by study/real.mjs from public files: the results published with rpg_trajectory_evaluation (Zhang and Scaramuzza, IROS 2018; University of Zurich, MIT License) on the EuRoC data set (Burri et al. 2016), and the test files of evo (Michael Grupp) with the KITTI (Geiger et al. 2012) and TUM RGB-D (Sturm et al. 2012) data sets. Runs of drones, cars and hands with cameras, not of a vacuum with a laser.",
+ "lags": [0.2, 1, 5, 10, 30, 60],
+ "groups": [
+  {
+   "group": "camera and gyroscope",
+   "runs": 6,
+   "memory": [0.9933436, 0.9444955, 0.710089, 0.5771688, 0.1108253, -0.3512428],
+   "repeats": 1.086018
+  },
+  {
+   "group": "two cameras and gyroscope",
+   "runs": 6,
+   "memory": [0.9910794, 0.9504501, 0.7657563, 0.5601756, 0.1463118, -0.27246],
+   "repeats": 1.129314
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "runs": 11,
+   "memory": [0.973592, 0.8368495, 0.4628159, 0.1881075, -0.05847494, -0.398501],
+   "repeats": 0.9851742
+  },
+  {
+   "group": "car, ORB-SLAM",
+   "runs": 1,
+   "memory": [0.997882, 0.9863815, 0.9240807, 0.811627, 0.2096885, -0.2936627],
+   "repeats": 0.4347277
+  },
+  {
+   "group": "car, S-PTAM",
+   "runs": 1,
+   "memory": [0.9991332, 0.9944812, 0.9598137, 0.9055467, 0.6908247, 0.4290903],
+   "repeats": 1.424539
+  },
+  {
+   "group": "handheld, ORB-SLAM",
+   "runs": 1,
+   "memory": [0.8825847, 0.761013, 0.5042482, 0.2983479, -0.1637975, null],
+   "repeats": 0.5027785
+  }
+ ],
+ "runs": [
+  {
+   "group": "camera and gyroscope",
+   "run": "EuRoC MH_01",
+   "near": 0.3,
+   "seconds": 181.85,
+   "ate": 0.2040944,
+   "memory": [0.9987069, 0.9908711, 0.9323174, 0.8295773, 0.4036155, -0.2817914],
+   "repeats": 0.6180516,
+   "pairs": 10967
+  },
+  {
+   "group": "camera and gyroscope",
+   "run": "EuRoC MH_03",
+   "near": 0.3,
+   "seconds": 128.2,
+   "ate": 0.1440203,
+   "memory": [0.984758, 0.9198317, 0.6971078, 0.6358309, 0.2913053, -0.4206943],
+   "repeats": 1.4661,
+   "pairs": 1391
+  },
+  {
+   "group": "camera and gyroscope",
+   "run": "EuRoC MH_05",
+   "near": 0.3,
+   "seconds": 110.75,
+   "ate": 0.2072749,
+   "memory": [0.9941646, 0.9560203, 0.7230702, 0.5185066, 0.05581888, null],
+   "repeats": 1.05116,
+   "pairs": 2198
+  },
+  {
+   "group": "camera and gyroscope",
+   "run": "EuRoC V2_01",
+   "near": 0.3,
+   "seconds": 108.2,
+   "ate": 0.08479191,
+   "memory": [0.9793988, 0.871521, 0.3895219, 0.1081913, -0.04231271, null],
+   "repeats": 0.5476547,
+   "pairs": 284
+  },
+  {
+   "group": "camera and gyroscope",
+   "run": "EuRoC V2_02",
+   "near": 0.3,
+   "seconds": 111.2,
+   "ate": 0.1024557,
+   "memory": [0.9925226, 0.9329708, 0.5304556, 0.1141711, -0.05949254, null],
+   "repeats": 1.120876,
+   "pairs": 692
+  },
+  {
+   "group": "camera and gyroscope",
+   "run": "EuRoC V2_03",
+   "near": 0.3,
+   "seconds": 113.8,
+   "ate": 0.6258067,
+   "memory": [0.9990501, 0.9866454, 0.8906415, 0.7800702, 0.1658317, null],
+   "repeats": 1.313973,
+   "pairs": 484
+  },
+  {
+   "group": "two cameras and gyroscope",
+   "run": "EuRoC MH_01",
+   "near": 0.3,
+   "seconds": 181.85,
+   "ate": 0.08133617,
+   "memory": [0.9915855, 0.9574781, 0.8236562, 0.7217661, 0.442376, -0.02928419],
+   "repeats": 1.21614,
+   "pairs": 10967
+  },
+  {
+   "group": "two cameras and gyroscope",
+   "run": "EuRoC MH_03",
+   "near": 0.3,
+   "seconds": 131.5,
+   "ate": 0.1110924,
+   "memory": [0.9867505, 0.9485435, 0.8103076, 0.6609532, 0.1497856, -0.5156359],
+   "repeats": 1.118332,
+   "pairs": 2421
+  },
+  {
+   "group": "two cameras and gyroscope",
+   "run": "EuRoC MH_05",
+   "near": 0.3,
+   "seconds": 111,
+   "ate": 0.1706848,
+   "memory": [0.9914149, 0.9523567, 0.7316551, 0.4826542, -0.09475506, null],
+   "repeats": 0.8238736,
+   "pairs": 2379
+  },
+  {
+   "group": "two cameras and gyroscope",
+   "run": "EuRoC V2_01",
+   "near": 0.3,
+   "seconds": 111.95,
+   "ate": 0.05359062,
+   "memory": [0.9877155, 0.9324994, 0.6767835, 0.3279085, -0.1368078, null],
+   "repeats": 0.5496805,
+   "pairs": 284
+  },
+  {
+   "group": "two cameras and gyroscope",
+   "run": "EuRoC V2_02",
+   "near": 0.3,
+   "seconds": 113.4,
+   "ate": 0.1319071,
+   "memory": [0.9907439, 0.9275848, 0.6707131, 0.4850226, 0.1953544, null],
+   "repeats": 1.140295,
+   "pairs": 692
+  },
+  {
+   "group": "two cameras and gyroscope",
+   "run": "EuRoC V2_03",
+   "near": 0.3,
+   "seconds": 114.8,
+   "ate": 0.245133,
+   "memory": [0.9977014, 0.9725326, 0.7998575, 0.6353286, 0.1428379, null],
+   "repeats": 1.156395,
+   "pairs": 484
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC MH_01",
+   "near": 0.3,
+   "seconds": 132.95,
+   "ate": 0.1941638,
+   "memory": [0.9897431, 0.9464539, 0.7693882, 0.5968005, 0.1448736, -0.2848814],
+   "repeats": 1.411706,
+   "pairs": 196
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC MH_02",
+   "near": 0.3,
+   "seconds": 131.8,
+   "ate": 0.09301668,
+   "memory": [0.9866237, 0.9208975, 0.7363247, 0.5915607, -0.05847494, -0.5121206],
+   "repeats": 0.3408591,
+   "pairs": 2958
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC MH_03",
+   "near": 0.3,
+   "seconds": 100.4,
+   "ate": 0.13684,
+   "memory": [0.9770126, 0.85732, 0.2235198, 0.1016206, -0.06300846, null],
+   "repeats": 0.8708788,
+   "pairs": 95
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC MH_04",
+   "near": 0.3,
+   "seconds": 67.3,
+   "ate": 0.168355,
+   "memory": [0.9877592, 0.9052759, 0.5396955, 0.1881075, -0.3785856, null],
+   "repeats": null,
+   "pairs": 13
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC MH_05",
+   "near": 0.3,
+   "seconds": 67.95,
+   "ate": 0.1411627,
+   "memory": [0.9689428, 0.8169149, 0.2614258, -0.06483623, 0.3135429, null],
+   "repeats": null,
+   "pairs": 7
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC V1_01",
+   "near": 0.3,
+   "seconds": 101.9,
+   "ate": 0.0625511,
+   "memory": [0.9752257, 0.8598943, 0.48986, 0.2025094, -0.09248603, null],
+   "repeats": 1.04748,
+   "pairs": 257
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC V1_02",
+   "near": 0.3,
+   "seconds": 67.7,
+   "ate": 0.06491964,
+   "memory": [0.9522758, 0.4874963, -0.02175426, 0.03239897, -0.1581738, null],
+   "repeats": 0.9782095,
+   "pairs": 179
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC V1_03",
+   "near": 0.3,
+   "seconds": 87.2,
+   "ate": 0.1583745,
+   "memory": [0.9636985, 0.7787776, 0.5722444, 0.2850868, 0.008653348, null],
+   "repeats": 0.9851742,
+   "pairs": 584
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC V2_01",
+   "near": 0.3,
+   "seconds": 89.05,
+   "ate": 0.05854473,
+   "memory": [0.944377, 0.7257973, 0.2126686, -0.06143149, -0.01591992, null],
+   "repeats": 1.316926,
+   "pairs": 253
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC V2_02",
+   "near": 0.3,
+   "seconds": 95.15,
+   "ate": 0.1042007,
+   "memory": [0.973592, 0.7849462, 0.2614382, -0.05063558, -0.09522142, null],
+   "repeats": 0.9178003,
+   "pairs": 463
+  },
+  {
+   "group": "camera, gyroscope and map",
+   "run": "EuRoC V2_03",
+   "near": 0.3,
+   "seconds": 101.05,
+   "ate": 0.1789898,
+   "memory": [0.9666996, 0.8368495, 0.4628159, 0.3651069, 0.04509632, null],
+   "repeats": 1.02851,
+   "pairs": 370
+  },
+  {
+   "group": "car, ORB-SLAM",
+   "run": "KITTI 00",
+   "near": 3,
+   "seconds": 470.5816,
+   "ate": 1.30345,
+   "memory": [0.997882, 0.9863815, 0.9240807, 0.811627, 0.2096885, -0.2936627],
+   "repeats": 0.4347277,
+   "pairs": 1989
+  },
+  {
+   "group": "car, S-PTAM",
+   "run": "KITTI 00",
+   "near": 3,
+   "seconds": 470.5816,
+   "ate": 3.738488,
+   "memory": [0.9991332, 0.9944812, 0.9598137, 0.9055467, 0.6908247, 0.4290903],
+   "repeats": 1.424539,
+   "pairs": 1989
+  },
+  {
+   "group": "handheld, ORB-SLAM",
+   "run": "TUM fr2 desk",
+   "near": 0.3,
+   "seconds": 98.82235,
+   "ate": 0.008182729,
+   "memory": [0.8825847, 0.761013, 0.5042482, 0.2983479, -0.1637975, null],
+   "repeats": 0.5027785,
+   "pairs": 377
+  }
+ ]
+}

@@ -1,0 +1,458 @@
+{
+ "stamp": {
+  "kind": "added before the results were opened",
+  "size": "full",
+  "homes": null,
+  "code": "4d74cfc746e30b50",
+  "node": "v22.24.0"
+ },
+ "verdicts": [
+  {
+   "id": "H8",
+   "role": "primary",
+   "says": "For a robot that takes the told position as it comes and whose map does not know how wrong it is, the errors of its own scan matcher cost more floor when their order is shuffled than in their own order, both put in from outside.",
+   "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is above 0. Also said: whether it is above 1 point. Always said beside it: the same difference behind a filter (H10) and with a map that is told how big the errors are.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H8h",
+   "role": "secondary",
+   "says": "The same in ProcTHOR houses.",
+   "rule": "As H8, in ProcTHOR houses.",
+   "value": 13.13253,
+   "interval": [9.459549, 18.64531],
+   "chance": 0.00019998,
+   "holds": true,
+   "n": 60,
+   "note": "Median 5.8, above 0 in 60 of 60 homes. Without the runs that gave up: 4.0 (3.2 to 4.9), median 3.1, 46 homes.",
+   "corrected": 0.00139986,
+   "verdict": "holds"
+  },
+  {
+   "id": "H1",
+   "role": "secondary",
+   "says": "White noise of 3 cm for x and y costs at least 5 points more floor than finding one's place by laser.",
+   "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is at least `edge`.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H3",
+   "role": "secondary",
+   "says": "A constant offset of 4.2 cm costs more floor when the map is true than when the map shares it.",
+   "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is above 0. The offset is there from the start. Slow noise is described, not tested.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H4",
+   "role": "secondary",
+   "says": "Finding its place by laser costs a robot less than 1 point.",
+   "rule": "flatbot, generated homes, senses 'vacuum': the 90 % interval of the mean loss lies within plus and minus `same`.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H9",
+   "role": "secondary",
+   "says": "A plain filter with the wheels removes at least half of what white noise of 3 cm costs, for each of three brains.",
+   "rule": "Generated homes: for flatbot, the snake and BA* alike, the lower end of the 95 % interval of (`left` x loss without the filter - loss with it) is above 0. All three have to pass, so this needs no correction of its own.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H10",
+   "role": "secondary",
+   "says": "Behind a filter, too, the order of the errors makes a difference, in one direction or the other.",
+   "rule": "flatbot, generated homes: the 95 % interval of the mean paired difference, own order minus shuffled, leaves out 0.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H7",
+   "role": "secondary",
+   "says": "In MuJoCo clean floor differs by less than 2 points, and no two conditions clearly change places.",
+   "rule": "The 90 % interval of the mean paired difference lies within plus and minus `body` for every condition, and no two conditions come the other way round unless they lie within `same` of each other in both simulators.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H6",
+   "role": "count",
+   "says": "No set of shifts opens a way unless the two largest add up to at least the width of the robot less the width of the way.",
+   "rule": "Not one case under the bound by more than `slack`.",
+   "verdict": "not tested in this run"
+  }
+ ],
+ "steps": {
+  "e0": {
+   "rooms": [
+    {
+     "room": "3x3",
+     "runs": 20,
+     "k": 1.162448,
+     "spread": 0.1154169,
+     "r2": 0.9892995
+    },
+    {
+     "room": "4x5",
+     "runs": 20,
+     "k": 1.115299,
+     "spread": 0.09595959,
+     "r2": 0.9947708
+    },
+    {
+     "room": "8x8",
+     "runs": 20,
+     "k": 1.069311,
+     "spread": 0.04021843,
+     "r2": 0.9983186
+    }
+   ],
+   "lanes": [
+    {
+     "what": "lanes",
+     "overlap": 0,
+     "sd": 0.02,
+     "rounds": 400,
+     "missed": 0.03887373,
+     "said": 0.038501,
+     "lanesSay": 0.03645515,
+     "edgesSay": 0.002045858
+    },
+    {
+     "what": "lanes",
+     "overlap": 0,
+     "sd": 0.03,
+     "rounds": 400,
+     "missed": 0.05691998,
+     "said": 0.05633013,
+     "lanesSay": 0.05326134,
+     "edgesSay": 0.003068787
+    },
+    {
+     "what": "lanes",
+     "overlap": 0,
+     "sd": 0.05,
+     "rounds": 400,
+     "missed": 0.09731003,
+     "said": 0.09720388,
+     "lanesSay": 0.09208923,
+     "edgesSay": 0.005114645
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.03,
+     "sd": 0.02,
+     "rounds": 400,
+     "missed": 0.009910934,
+     "said": 0.009679604,
+     "lanesSay": 0.007649363,
+     "edgesSay": 0.002030241
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.03,
+     "sd": 0.03,
+     "rounds": 400,
+     "missed": 0.02435207,
+     "said": 0.02424283,
+     "lanesSay": 0.02119747,
+     "edgesSay": 0.003045361
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.03,
+     "sd": 0.05,
+     "rounds": 400,
+     "missed": 0.06247328,
+     "said": 0.06227339,
+     "lanesSay": 0.05719779,
+     "edgesSay": 0.005075602
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.06,
+     "sd": 0.02,
+     "rounds": 400,
+     "missed": 0.002747771,
+     "said": 0.002728036,
+     "lanesSay": 0.0006663192,
+     "edgesSay": 0.002061717
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.06,
+     "sd": 0.03,
+     "rounds": 400,
+     "missed": 0.009549201,
+     "said": 0.009146397,
+     "lanesSay": 0.006053821,
+     "edgesSay": 0.003092576
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.06,
+     "sd": 0.05,
+     "rounds": 400,
+     "missed": 0.03677059,
+     "said": 0.03649497,
+     "lanesSay": 0.03134068,
+     "edgesSay": 0.005154293
+    }
+   ],
+   "houses": 787,
+   "reach": [
+    {
+     "width": 0.4,
+     "squares": 99.4,
+     "published": 0.9936468,
+     "squaresHere": 0.9936468,
+     "ours": {
+      "share": 0.9949174,
+      "only": [
+       [371],
+       []
+      ]
+     },
+     "theirs": {
+      "share": 0.9936468,
+      "only": [
+       [],
+       []
+      ]
+     }
+    },
+    {
+     "width": 0.76,
+     "squares": 87,
+     "exact": 87,
+     "published": 0.8703939,
+     "squaresHere": 0.8576874,
+     "ours": {
+      "share": 0.8831004,
+      "only": [
+       [20, 118, 139, 161, 193, 317, 379, 527, 545, 627, 685, 686, 743, 746, 865, 869, 956],
+       [25, 56, 79, 134, 389, 695, 750]
+      ]
+     },
+     "theirs": {
+      "share": 0.8703939,
+      "only": [
+       [193],
+       [506]
+      ]
+     }
+    },
+    {
+     "width": 0.915,
+     "squares": 74.7,
+     "exact": 75.9,
+     "published": 0.7585769,
+     "squaresHere": 0.7318933,
+     "ours": {
+      "share": 0.7611182,
+      "only": [
+       [12, 193, 453, 519, 627, 676, 784, 843],
+       [2, 79, 354, 389, 652, 826]
+      ]
+     },
+     "theirs": {
+      "share": 0.7560356,
+      "only": [
+       [193],
+       [354, 826, 829]
+      ]
+     }
+    }
+   ],
+   "different": 5,
+   "apart": [
+    {
+     "house": 193,
+     "width": 0.76,
+     "open": true,
+     "way": 0.965,
+     "why": "the same as theirs once things are counted by their rule"
+    },
+    {
+     "house": 193,
+     "width": 0.915,
+     "open": true,
+     "way": 0.965,
+     "why": "the same as theirs once things are counted by their rule"
+    },
+    {
+     "house": 354,
+     "width": 0.915,
+     "open": false,
+     "way": 0.9143,
+     "why": "its widest way is 0.7 mm too narrow"
+    },
+    {
+     "house": 506,
+     "width": 0.76,
+     "open": false,
+     "way": 0.7596,
+     "why": "its widest way is 0.4 mm too narrow"
+    },
+    {
+     "house": 826,
+     "width": 0.915,
+     "open": false,
+     "way": 0.7817,
+     "why": "the same as theirs once things are counted by their rule"
+    },
+    {
+     "house": 829,
+     "width": 0.915,
+     "open": false,
+     "way": 0.9149,
+     "why": "its widest way is 0.1 mm too narrow"
+    }
+   ],
+   "checks": [
+    {
+     "what": "random robot, 3x3 m",
+     "fine": true
+    },
+    {
+     "what": "random robot, 4x5 m",
+     "fine": true
+    },
+    {
+     "what": "random robot, 8x8 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0 m, 0.02 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0 m, 0.03 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0 m, 0.05 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.03 m, 0.02 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.03 m, 0.03 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.03 m, 0.05 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.06 m, 0.02 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.06 m, 0.03 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.06 m, 0.05 m",
+     "fine": true
+    },
+    {
+     "what": "houses, 5 of 787 differ",
+     "fine": true
+    }
+   ],
+   "fine": true
+  },
+  "e2": {
+   "others": [
+    {
+     "label": "flatbot, ProcTHOR houses",
+     "kind": "b",
+     "n": 60,
+     "mean": 13.13253,
+     "interval": [9.459549, 18.64531],
+     "narrow": [9.9686, 17.5976],
+     "median": 5.841782,
+     "spread": 16.68837,
+     "least": 0.348325,
+     "most": 72.05038
+    }
+   ],
+   "conditions": [
+    {
+     "brain": "flatbot",
+     "kind": "ProcTHOR houses",
+     "condition": "scan",
+     "n": 60,
+     "mean": 0.3735742,
+     "interval": [0.2196367, 0.7183916],
+     "narrow": [0.2413746, 0.6743015],
+     "median": 0.2843425,
+     "spread": 0.7745222,
+     "least": -0.968075,
+     "most": 4.60102
+    },
+    {
+     "brain": "flatbot",
+     "kind": "ProcTHOR houses",
+     "condition": "own order",
+     "n": 60,
+     "mean": 2.571409,
+     "interval": [1.839871, 4.083963],
+     "narrow": [1.953709, 3.688708],
+     "median": 1.58495,
+     "spread": 3.555016,
+     "least": -0.084735,
+     "most": 18.17499
+    },
+    {
+     "brain": "flatbot",
+     "kind": "ProcTHOR houses",
+     "condition": "shuffled",
+     "n": 60,
+     "mean": 15.70394,
+     "interval": [11.38227, 22.38016],
+     "narrow": [12.01567, 21.11754],
+     "median": 7.5903,
+     "spread": 19.73066,
+     "least": 0.85792,
+     "most": 90.22537
+    },
+    {
+     "brain": "flatbot",
+     "kind": "ProcTHOR houses",
+     "condition": "own order, known",
+     "n": 60,
+     "mean": 2.891443,
+     "interval": [1.63536, 6.117521],
+     "narrow": [1.819422, 5.287175],
+     "median": 0.98396,
+     "spread": 6.408845,
+     "least": -1.163745,
+     "most": 38.30022
+    },
+    {
+     "brain": "flatbot",
+     "kind": "ProcTHOR houses",
+     "condition": "shuffled, known",
+     "n": 60,
+     "mean": 13.87732,
+     "interval": [9.508538, 20.69439],
+     "narrow": [10.18402, 19.34162],
+     "median": 4.864225,
+     "spread": 19.96019,
+     "least": -0.154665,
+     "most": 91.51749
+    }
+   ],
+   "hypotheses": {
+    "H8h": {
+     "value": 13.13253,
+     "interval": [9.459549, 18.64531],
+     "chance": 0.00019998,
+     "holds": true,
+     "n": 60,
+     "note": "Median 5.8, above 0 in 60 of 60 homes. Without the runs that gave up: 4.0 (3.2 to 4.9), median 3.1, 46 homes."
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Brains written by visitors run in a worker, which inherits this: nothing may be loaded from, or sent to, another address. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Arena: robot vacuum algorithms race</title>
+    <meta
+      name="description"
+      content="Cleaning algorithms race in the same flat, side by side. Write your own robot brain in ten lines and send it in."
+    />
+    <meta name="theme-color" content="#1d5746" />
+    <meta property="og:title" content="Arena: robot vacuum algorithms race" />
+    <meta property="og:image" content="https://ilniczak.github.io/flatbot-simm/docs/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/barlow-semi-condensed-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="arena.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <section class="race" aria-labelledby="title">
+        <nav class="group kinds" id="pages"></nav>
+        <button class="lang" id="lang" type="button"></button>
+        <div class="intro">
+          <h1 id="title" data-t="title"></h1>
+          <p id="lead"></p>
+        </div>
+        <div class="group place" role="group" aria-labelledby="placeLabel">
+          <span id="placeLabel" data-t="position"></span>
+          <button type="button" data-position="perfect" data-t="perfect"></button>
+          <button type="button" data-position="own" data-t="own"></button>
+        </div>
+        <form class="controls" id="controls">
+          <div class="pick">
+            <label for="flat" data-t="flat"></label>
+            <select id="flat"></select>
+            <input id="number" type="number" min="1" max="999999" inputmode="numeric" data-label="number" hidden />
+          </div>
+          <label class="pick"
+            ><span data-t="luck"></span> <input id="luck" type="number" min="1" max="9999" inputmode="numeric"
+          /></label>
+          <div class="group" role="group" data-label="speed">
+            <button type="button" data-speed="10" aria-pressed="false">10×</button
+            ><button type="button" data-speed="30" aria-pressed="true">30×</button
+            ><button type="button" data-speed="100" aria-pressed="false">100×</button>
+          </div>
+          <button type="button" class="solo" id="pause" data-t="pause"></button>
+          <button type="button" class="solo" id="again" data-t="again"></button>
+          <button type="button" class="solo" id="skip" data-t="skip"></button>
+        </form>
+        <div class="board" id="board">
+          <section class="card" id="invite">
+            <h2 data-t="inviteTitle"></h2>
+            <p data-t="inviteText"></p>
+            <pre id="sample"></pre>
+            <a class="solo go" href="#brain" id="write" data-t="write"></a>
+          </section>
+          <section class="card chart" aria-labelledby="chartTitle">
+            <div class="bar">
+              <h2 id="chartTitle" data-t="chart"></h2>
+              <b id="clock">0:00</b>
+            </div>
+            <div class="plot" id="plot" tabindex="0" role="img" data-label="chartHelp"></div>
+          </section>
+        </div>
+        <p class="note" id="note" role="status"></p>
+        <p class="wait" id="loadingText" data-t="loading"></p>
+      </section>
+
+      <section class="results" aria-labelledby="resultsTitle">
+        <h2 id="resultsTitle" data-t="results"></h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-t="robot"></th>
+                <th scope="col" data-t="cleaned"></th>
+                <th scope="col" class="guess" data-t="thinks" hidden></th>
+                <th scope="col" class="guess" data-t="off" hidden></th>
+                <th scope="col" data-t="time"></th>
+                <th scope="col" data-t="way"></th>
+                <th scope="col" data-t="bumps"></th>
+                <th scope="col" data-t="dock"></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="hint" data-t="fine"></p>
+        <p class="hint guess" data-t="fineOwn" hidden></p>
+        <p class="hint"><span data-t="proof"></span> <code id="proof"></code></p>
+      </section>
+
+      <section class="brain" id="brain" aria-labelledby="brainTitle">
+        <div class="about">
+          <h2 id="brainTitle" data-t="brainTitle"></h2>
+          <p data-t="brainText"></p>
+          <p class="foreign" id="foreign" hidden>
+            <span data-t="foreign"></span> <button type="button" id="mine" data-t="backToMine"></button>
+          </p>
+        </div>
+        <div class="write">
+          <div class="editor" id="editor">
+            <div class="lines" aria-hidden="true"></div>
+            <pre aria-hidden="true"></pre>
+            <textarea
+              id="code"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              wrap="off"
+              data-label="code"
+              aria-describedby="keys trouble"
+            ></textarea>
+          </div>
+          <p class="trouble" id="trouble" role="alert" hidden></p>
+          <div class="acts">
+            <button type="button" class="run" id="run" data-t="run"></button>
+            <button type="button" class="solo" id="leave" data-t="leave" hidden></button>
+            <label class="pick"
+              ><span data-t="examples"></span>
+              <select id="examples"></select
+            ></label>
+            <button type="button" class="solo" id="link" data-t="link"></button>
+          </div>
+          <p class="hint" id="keys" data-t="keys"></p>
+        </div>
+        <div class="live">
+          <div class="bar">
+            <h3 data-t="yours"></h3>
+            <p class="how" id="liveHow"></p>
+            <b id="liveShare"></b>
+          </div>
+          <canvas id="live" aria-hidden="true"></canvas>
+          <h3 data-t="goals"></h3>
+          <ul class="goals" id="goals"></ul>
+        </div>
+        <div class="sheet">
+          <h3 data-t="api"></h3>
+          <p class="hint" data-t="apiText"></p>
+          <dl id="api"></dl>
+          <a href="src/brains/pilot.js" data-t="source"></a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="src/arena/app.js"></script>
+  </body>
+</html>

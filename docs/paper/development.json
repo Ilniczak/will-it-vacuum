@@ -1,0 +1,885 @@
+{
+  "stamp": {
+    "kind": "exploratory",
+    "size": "quick",
+    "homes": null,
+    "code": "0a0637f8ea28658e",
+    "node": "v22.24.0"
+  },
+  "verdicts": [
+    {
+      "id": "H8",
+      "role": "primary",
+      "says": "For a robot that takes the told position as it comes and whose map does not know how wrong it is, the errors of its own scan matcher cost more floor when their order is shuffled than in their own order, both put in from outside.",
+      "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is above 0. Also said: whether it is above 1 point. Always said beside it: the same difference behind a filter (H10) and with a map that is told how big the errors are.",
+      "value": 3.99017,
+      "interval": [2.342772, 5.791175],
+      "chance": 0.00119988,
+      "holds": true,
+      "n": 10,
+      "note": "Median 3.6, above 0 in 10 of 10 homes. The whole interval is above 1 point. With a map that is told how big the errors are: 2.2 (1.1 to 4.1).",
+      "corrected": null,
+      "verdict": "holds"
+    },
+    {
+      "id": "H8h",
+      "role": "secondary",
+      "says": "The same in ProcTHOR houses.",
+      "rule": "As H8, in ProcTHOR houses.",
+      "value": 5.986124,
+      "interval": [1.478204, 21.81924],
+      "chance": 0.00979902,
+      "holds": true,
+      "n": 10,
+      "note": "Median 1.6, above 0 in 9 of 10 homes. Without the runs that gave up: 2.8 (0.3 to 12.0), median 0.8, 8 homes.",
+      "corrected": 0.0489951,
+      "verdict": "holds"
+    },
+    {
+      "id": "H1",
+      "role": "secondary",
+      "says": "White noise of 3 cm for x and y costs at least 5 points more floor than finding one's place by laser.",
+      "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is at least `edge`.",
+      "verdict": "not tested in this run"
+    },
+    {
+      "id": "H3",
+      "role": "secondary",
+      "says": "A constant offset of 4.2 cm costs more floor when the map is true than when the map shares it.",
+      "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is above 0. The offset is there from the start. Slow noise is described, not tested.",
+      "verdict": "not tested in this run"
+    },
+    {
+      "id": "H4",
+      "role": "secondary",
+      "says": "Finding its place by laser costs a robot less than 1 point.",
+      "rule": "flatbot, generated homes, senses 'vacuum': the 90 % interval of the mean loss lies within plus and minus `same`.",
+      "value": 0.1769345,
+      "interval": [-0.03673028, 0.350401],
+      "share": 0.9,
+      "chance": 0.00009999,
+      "holds": true,
+      "n": 10,
+      "corrected": 0.00069993,
+      "verdict": "holds"
+    },
+    {
+      "id": "H9",
+      "role": "secondary",
+      "says": "A plain filter with the wheels removes at least half of what white noise of 3 cm costs, for each of three brains.",
+      "rule": "Generated homes: for flatbot, the snake and BA* alike, the lower end of the 95 % interval of (`left` x loss without the filter - loss with it) is above 0. All three have to pass, so this needs no correction of its own.",
+      "verdict": "not tested in this run"
+    },
+    {
+      "id": "H10",
+      "role": "secondary",
+      "says": "Behind a filter, too, the order of the errors makes a difference, in one direction or the other.",
+      "rule": "flatbot, generated homes: the 95 % interval of the mean paired difference, own order minus shuffled, leaves out 0.",
+      "value": 0.608597,
+      "interval": [0.2988368, 0.8448667],
+      "chance": 0.00319968,
+      "holds": true,
+      "n": 10,
+      "note": "Above 0: behind a filter the errors in their own order cost more than shuffled ones.",
+      "corrected": 0.01919808,
+      "verdict": "holds"
+    },
+    {
+      "id": "H7",
+      "role": "secondary",
+      "says": "In MuJoCo clean floor differs by less than 2 points, and no two conditions clearly change places.",
+      "rule": "The 90 % interval of the mean paired difference lies within plus and minus `body` for every condition, and no two conditions come the other way round unless they lie within `same` of each other in both simulators.",
+      "verdict": "not tested in this run"
+    },
+    {
+      "id": "H6",
+      "role": "count",
+      "says": "No set of shifts opens a way unless the two largest add up to at least the width of the robot less the width of the way.",
+      "rule": "Not one case under the bound by more than `slack`.",
+      "verdict": "not tested in this run"
+    }
+  ],
+  "steps": {
+    "e2": {
+      "order": {
+        "homes": [
+          {
+            "home": "gen:1",
+            "value": 3.81798,
+            "recorded": 0.04288445,
+            "own": 0.04174375,
+            "shuffled": 0.0428603,
+            "bond": 0.97432
+          },
+          {
+            "home": "gen:2",
+            "value": 2.823105,
+            "recorded": 0.03086537,
+            "own": 0.03112435,
+            "shuffled": 0.03089553,
+            "bond": 0.9442423
+          },
+          {
+            "home": "gen:3",
+            "value": 0.554185,
+            "recorded": 0.02392618,
+            "own": 0.02385494,
+            "shuffled": 0.02393585,
+            "bond": 0.9586879
+          },
+          {
+            "home": "gen:4",
+            "value": 6.76234,
+            "recorded": 0.0541434,
+            "own": 0.05069195,
+            "shuffled": 0.05411315,
+            "bond": 0.9163101
+          },
+          {
+            "home": "gen:5",
+            "value": 1.4131,
+            "recorded": 0.0224087,
+            "own": 0.02266374,
+            "shuffled": 0.02241639,
+            "bond": 1.001557
+          },
+          {
+            "home": "gen:6",
+            "value": 5.61785,
+            "recorded": 0.05019385,
+            "own": 0.05019097,
+            "shuffled": 0.05025587,
+            "bond": 0.938398
+          },
+          {
+            "home": "gen:7",
+            "value": 2.410765,
+            "recorded": 0.04795772,
+            "own": 0.04931051,
+            "shuffled": 0.04801015,
+            "bond": 0.9635309
+          },
+          {
+            "home": "gen:8",
+            "value": 7.469765,
+            "recorded": 0.04326283,
+            "own": 0.04340697,
+            "shuffled": 0.04327016,
+            "bond": 0.8190591
+          },
+          {
+            "home": "gen:9",
+            "value": 3.3114,
+            "recorded": 0.03189551,
+            "own": 0.03017529,
+            "shuffled": 0.03197091,
+            "bond": 0.7921073
+          },
+          {
+            "home": "gen:10",
+            "value": 5.721215,
+            "recorded": 0.05083237,
+            "own": 0.04732552,
+            "shuffled": 0.05088761,
+            "bond": 0.928894
+          }
+        ],
+        "steps": [
+          {
+            "a": "shuffled",
+            "b": "own order",
+            "what": "the order of the errors (H8)",
+            "n": 10,
+            "mean": 3.99017,
+            "interval": [2.342772, 5.791175],
+            "narrow": [2.706695, 5.394372],
+            "median": 3.56469,
+            "spread": 2.31499,
+            "least": 0.554185,
+            "most": 7.469765,
+            "sign": 1,
+            "equal": false,
+            "says": "more"
+          },
+          {
+            "a": "own order",
+            "b": "by place",
+            "what": "whether an error stays where it was made",
+            "n": 10,
+            "mean": 1.052647,
+            "interval": [0.776054, 1.401055],
+            "narrow": [0.8288071, 1.328183],
+            "median": 1.051653,
+            "spread": 0.4190551,
+            "least": 0.43568,
+            "most": 1.84299,
+            "sign": 1,
+            "equal": false,
+            "says": "more"
+          },
+          {
+            "a": "by place",
+            "b": "scan",
+            "what": "what only the live robot does: it learns the habits of its wheels, refuses looks that do not fit, and reacts to its own map",
+            "n": 10,
+            "mean": -0.095912,
+            "interval": [-0.2667739, 0.1232831],
+            "narrow": [-0.2339161, 0.07588648],
+            "median": -0.135895,
+            "spread": 0.260744,
+            "least": -0.450565,
+            "most": 0.355295,
+            "sign": 0,
+            "equal": true,
+            "says": "equal within a point"
+          },
+          {
+            "a": "blocks 5",
+            "b": "blocks 5 soft",
+            "what": "the jumps between two blocks",
+            "n": 10,
+            "mean": 0.205303,
+            "interval": [-0.07537737, 0.5446582],
+            "narrow": [-0.02315193, 0.4697989],
+            "median": 0.1572325,
+            "spread": 0.4121847,
+            "least": -0.26014,
+            "most": 0.876835,
+            "sign": 0,
+            "equal": true,
+            "says": "equal within a point"
+          },
+          {
+            "a": "own order, filter",
+            "b": "shuffled, filter",
+            "what": "the order of the errors behind a filter (H10)",
+            "n": 10,
+            "mean": 0.608597,
+            "interval": [0.2988368, 0.8448667],
+            "narrow": [0.3616805, 0.797801],
+            "median": 0.637945,
+            "spread": 0.3589833,
+            "least": -0.069295,
+            "most": 1.079905,
+            "sign": 1,
+            "equal": true,
+            "says": "more, by less than a point"
+          },
+          {
+            "a": "shuffled, known",
+            "b": "own order, known",
+            "what": "the order of the errors, if the map is told how big they are",
+            "n": 10,
+            "mean": 2.15046,
+            "interval": [1.134272, 4.127425],
+            "narrow": [1.334765, 3.514849],
+            "median": 1.673022,
+            "spread": 1.674993,
+            "least": 0.512935,
+            "most": 4.999245,
+            "sign": 1,
+            "equal": false,
+            "says": "more"
+          }
+        ],
+        "strict": [
+          {
+            "what": "All homes",
+            "n": 10,
+            "mean": 3.99017,
+            "interval": [2.342772, 5.791175],
+            "narrow": [2.706695, 5.394372],
+            "median": 3.56469,
+            "spread": 2.31499,
+            "least": 0.554185,
+            "most": 7.469765
+          },
+          {
+            "what": "Without runs that gave up",
+            "n": 10,
+            "mean": 3.99017,
+            "interval": [2.342772, 5.791175],
+            "narrow": [2.706695, 5.394372],
+            "median": 3.56469,
+            "spread": 2.31499,
+            "least": 0.554185,
+            "most": 7.469765
+          },
+          {
+            "what": "Only homes where the two errors came out within 10 % of each other",
+            "n": 10,
+            "mean": 3.99017,
+            "interval": [2.342772, 5.791175],
+            "narrow": [2.706695, 5.394372],
+            "median": 3.56469,
+            "spread": 2.31499,
+            "least": 0.554185,
+            "most": 7.469765
+          },
+          {
+            "what": "Only homes where the error in its own order had nothing left to do with the place",
+            "n": 10,
+            "mean": 3.99017,
+            "interval": [2.342772, 5.791175],
+            "narrow": [2.706695, 5.394372],
+            "median": 3.56469,
+            "spread": 2.31499,
+            "least": 0.554185,
+            "most": 7.469765
+          },
+          {
+            "what": "Counted on all bare floor of the home, also behind ways that count as too narrow",
+            "n": 10,
+            "mean": 4.163216,
+            "interval": [2.379015, 5.786249],
+            "narrow": [2.804746, 5.463995],
+            "median": 4.199447,
+            "spread": 2.284883,
+            "least": 0.658095,
+            "most": 6.81909
+          },
+          {
+            "what": "Against own order begun in the middle: neither starts without an error",
+            "n": 10,
+            "mean": 3.946325,
+            "interval": [2.267675, 5.65412],
+            "narrow": [2.627627, 5.299956],
+            "median": 3.536288,
+            "spread": 2.296658,
+            "least": 0.55518,
+            "most": 7.384115
+          },
+          {
+            "what": "Floor clean after 20 minutes",
+            "n": 10,
+            "mean": 12.77642,
+            "interval": [6.674791, 19.72078],
+            "narrow": [7.780911, 18.20556],
+            "median": 11.91971,
+            "spread": 8.808406,
+            "least": 2.034585,
+            "most": 26.92306
+          },
+          {
+            "what": "Floor clean after 30 minutes",
+            "n": 10,
+            "mean": 9.146649,
+            "interval": [4.878147, 18.90668],
+            "narrow": [5.548461, 16.70771],
+            "median": 7.438647,
+            "spread": 7.687584,
+            "least": 0.562155,
+            "most": 24.73977
+          }
+        ],
+        "sized": 0.8352979
+      },
+      "others": [
+        {
+          "label": "flatbot, generated homes",
+          "kind": "b",
+          "n": 10,
+          "mean": 3.99017,
+          "interval": [2.342772, 5.791175],
+          "narrow": [2.706695, 5.394372],
+          "median": 3.56469,
+          "spread": 2.31499,
+          "least": 0.554185,
+          "most": 7.469765
+        },
+        {
+          "label": "flatbot, ProcTHOR houses",
+          "kind": "b",
+          "n": 10,
+          "mean": 5.986124,
+          "interval": [1.478204, 21.81924],
+          "narrow": [2.235057, 17.8695],
+          "median": 1.649775,
+          "spread": 9.217275,
+          "least": -0.00443,
+          "most": 29.98074
+        },
+        {
+          "label": "flatbot, generated homes, filter",
+          "kind": "c",
+          "n": 10,
+          "mean": -0.608597,
+          "interval": [-0.8448667, -0.2988368],
+          "narrow": [-0.797801, -0.3616805],
+          "median": -0.637945,
+          "spread": 0.3589833,
+          "least": -1.079905,
+          "most": 0.069295
+        },
+        {
+          "label": "flatbot, ProcTHOR houses, filter",
+          "kind": "c",
+          "n": 10,
+          "mean": -0.52661,
+          "interval": [-0.7297231, -0.2472732],
+          "narrow": [-0.6934675, -0.3176565],
+          "median": -0.6021,
+          "spread": 0.3092964,
+          "least": -0.94105,
+          "most": 0.02944
+        }
+      ],
+      "ranks": [
+        {
+          "key": "ate",
+          "name": "absolute",
+          "n": 10,
+          "mean": 0.1990909,
+          "interval": [-0.06027133, 0.314933],
+          "narrow": [0.003319615, 0.2951114],
+          "median": 0.2590909,
+          "spread": 0.2150213,
+          "least": -0.2909091,
+          "most": 0.3909091
+        },
+        {
+          "key": "aligned",
+          "name": "after the best shift and turn",
+          "n": 10,
+          "mean": 0.6890909,
+          "interval": [0.5234465, 0.8091814],
+          "narrow": [0.5596274, 0.7872694],
+          "median": 0.7318182,
+          "spread": 0.1876734,
+          "least": 0.3363636,
+          "most": 0.9090909
+        },
+        {
+          "key": "perMetre",
+          "name": "per metre",
+          "n": 10,
+          "mean": 0.9327273,
+          "interval": [0.9159071, 0.9573325],
+          "narrow": [0.9193224, 0.9508362],
+          "median": 0.9272727,
+          "spread": 0.02613801,
+          "least": 0.9090909,
+          "most": 0.9727273
+        },
+        {
+          "key": "passToPass",
+          "name": "from pass to pass",
+          "n": 10,
+          "mean": 0.8227273,
+          "interval": [0.6999598, 0.8892661],
+          "narrow": [0.7256805, 0.877259],
+          "median": 0.8636364,
+          "spread": 0.1156488,
+          "least": 0.5727273,
+          "most": 0.9636364
+        }
+      ],
+      "strips": [
+        {
+          "condition": "scan",
+          "found": 0.08372876,
+          "said": 0.03667018,
+          "nearer": 0.01842729
+        },
+        {
+          "condition": "by place",
+          "found": 0.07344631,
+          "said": 0.001361979,
+          "nearer": 0.0008218312
+        },
+        {
+          "condition": "own order",
+          "found": 1.038503,
+          "said": 1.104238,
+          "nearer": 0.5585012
+        },
+        {
+          "condition": "own order, later",
+          "found": 1.023462,
+          "said": 1.101835,
+          "nearer": 0.5552678
+        },
+        {
+          "condition": "blocks 20",
+          "found": 1.829286,
+          "said": 1.781016,
+          "nearer": 0.9025119
+        },
+        {
+          "condition": "blocks 5",
+          "found": 2.30709,
+          "said": 2.463332,
+          "nearer": 1.245382
+        },
+        {
+          "condition": "blocks 5 soft",
+          "found": 2.09823,
+          "said": 2.136305,
+          "nearer": 1.07984
+        },
+        {
+          "condition": "blocks 1",
+          "found": 3.535284,
+          "said": 4.122189,
+          "nearer": 2.08582
+        },
+        {
+          "condition": "shuffled",
+          "found": 4.468818,
+          "said": 4.455366,
+          "nearer": 2.258783
+        },
+        {
+          "condition": "own order, filter",
+          "found": 0.9883908,
+          "said": 0.9848862,
+          "nearer": 0.4971111
+        },
+        {
+          "condition": "shuffled, filter",
+          "found": 0.3269478,
+          "said": 0.1953999,
+          "nearer": 0.0971895
+        }
+      ],
+      "conditions": [
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "scan",
+          "n": 10,
+          "mean": 0.1769345,
+          "interval": [-0.09080473, 0.3905197],
+          "narrow": [-0.03673028, 0.350401],
+          "median": 0.26069,
+          "spread": 0.3232982,
+          "least": -0.327435,
+          "most": 0.739435
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "by place",
+          "n": 10,
+          "mean": 0.0810225,
+          "interval": [-0.2869434, 0.2497726],
+          "narrow": [-0.2235675, 0.2233003],
+          "median": 0.124795,
+          "spread": 0.3137868,
+          "least": -0.65487,
+          "most": 0.4063
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "own order",
+          "n": 10,
+          "mean": 1.133669,
+          "interval": [0.8793394, 1.584733],
+          "narrow": [0.9208123, 1.479575],
+          "median": 1.020348,
+          "spread": 0.4354281,
+          "least": 0.655465,
+          "most": 2.060335
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "own order, later",
+          "n": 10,
+          "mean": 1.177514,
+          "interval": [0.9013084, 1.595162],
+          "narrow": [0.953676, 1.501521],
+          "median": 0.9743625,
+          "spread": 0.4437863,
+          "least": 0.588965,
+          "most": 2.011275
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "blocks 20",
+          "n": 10,
+          "mean": 2.033241,
+          "interval": [1.480572, 2.94706],
+          "narrow": [1.589856, 2.679816],
+          "median": 1.764797,
+          "spread": 0.8745239,
+          "least": 0.929655,
+          "most": 3.413905
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "blocks 5",
+          "n": 10,
+          "mean": 2.592906,
+          "interval": [1.938656, 3.542103],
+          "narrow": [2.062097, 3.294029],
+          "median": 2.36251,
+          "spread": 1.005388,
+          "least": 1.247045,
+          "most": 4.236385
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "blocks 5 soft",
+          "n": 10,
+          "mean": 2.387603,
+          "interval": [1.940452, 2.97846],
+          "narrow": [2.015817, 2.838069],
+          "median": 2.238837,
+          "spread": 0.6867058,
+          "least": 1.43102,
+          "most": 3.61348
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "blocks 1",
+          "n": 10,
+          "mean": 4.054925,
+          "interval": [2.902772, 5.375493],
+          "narrow": [3.127744, 5.09335],
+          "median": 3.947755,
+          "spread": 1.646047,
+          "least": 1.750605,
+          "most": 7.041385
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "shuffled",
+          "n": 10,
+          "mean": 5.12384,
+          "interval": [3.454434, 6.951784],
+          "narrow": [3.792047, 6.541624],
+          "median": 4.34994,
+          "spread": 2.337924,
+          "least": 1.826685,
+          "most": 8.31602
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "own order, filter",
+          "n": 10,
+          "mean": 1.07271,
+          "interval": [0.782995, 1.53326],
+          "narrow": [0.829644, 1.421483],
+          "median": 0.9933,
+          "spread": 0.4756911,
+          "least": 0.525365,
+          "most": 1.9575
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "shuffled, filter",
+          "n": 10,
+          "mean": 0.464113,
+          "interval": [0.1803712, 0.6626418],
+          "narrow": [0.2351595, 0.6280651],
+          "median": 0.5240675,
+          "spread": 0.324652,
+          "least": -0.192405,
+          "most": 0.877595
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "own order, known",
+          "n": 10,
+          "mean": 0.409673,
+          "interval": [0.1651587, 0.719436],
+          "narrow": [0.2085681, 0.6604292],
+          "median": 0.4226175,
+          "spread": 0.379836,
+          "least": -0.085395,
+          "most": 1.17539
+        },
+        {
+          "brain": "flatbot",
+          "kind": "generated homes",
+          "condition": "shuffled, known",
+          "n": 10,
+          "mean": 2.560133,
+          "interval": [1.433589, 4.097836],
+          "narrow": [1.664201, 3.739742],
+          "median": 2.059272,
+          "spread": 1.721695,
+          "least": 0.467745,
+          "most": 5.14944
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "scan",
+          "n": 10,
+          "mean": 0.445897,
+          "interval": [0.2670009, 0.6450737],
+          "narrow": [0.2988425, 0.6041715],
+          "median": 0.42919,
+          "spread": 0.2625057,
+          "least": 0.06061,
+          "most": 0.86547
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "by place",
+          "n": 10,
+          "mean": 0.38986,
+          "interval": [0.1721956, 0.5834061],
+          "narrow": [0.2168018, 0.5472606],
+          "median": 0.38065,
+          "spread": 0.2833963,
+          "least": -0.02867,
+          "most": 0.75157
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "own order",
+          "n": 10,
+          "mean": 1.540101,
+          "interval": [1.102825, 2.041781],
+          "narrow": [1.192554, 1.937482],
+          "median": 1.521335,
+          "spread": 0.6272612,
+          "least": 0.72614,
+          "most": 2.68488
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "blocks 20",
+          "n": 10,
+          "mean": 2.757941,
+          "interval": [1.581587, 4.085975],
+          "narrow": [1.836156, 3.731073],
+          "median": 2.325585,
+          "spread": 1.61789,
+          "least": 0.64891,
+          "most": 4.74763
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "blocks 5",
+          "n": 10,
+          "mean": 3.296595,
+          "interval": [1.830569, 5.374865],
+          "narrow": [2.132389, 4.853455],
+          "median": 2.43333,
+          "spread": 2.221659,
+          "least": 0.81138,
+          "most": 6.9856
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "blocks 5 soft",
+          "n": 10,
+          "mean": 2.9463,
+          "interval": [1.636465, 4.744543],
+          "narrow": [1.927274, 4.317708],
+          "median": 2.090025,
+          "spread": 1.962588,
+          "least": 0.82152,
+          "most": 5.55808
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "blocks 1",
+          "n": 10,
+          "mean": 5.679473,
+          "interval": [2.206793, 18.40369],
+          "narrow": [2.783391, 16.69474],
+          "median": 2.516215,
+          "spread": 7.30562,
+          "least": 0.80631,
+          "most": 25.11149
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "shuffled",
+          "n": 10,
+          "mean": 7.526225,
+          "interval": [2.772463, 23.30055],
+          "narrow": [3.57365, 19.20094],
+          "median": 2.985745,
+          "spread": 9.580776,
+          "least": 0.99472,
+          "most": 31.94706
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "own order, filter",
+          "n": 10,
+          "mean": 1.282811,
+          "interval": [0.824838, 1.780978],
+          "narrow": [0.9036278, 1.694704],
+          "median": 1.238565,
+          "spread": 0.6728197,
+          "least": 0.20948,
+          "most": 2.63313
+        },
+        {
+          "brain": "flatbot",
+          "kind": "ProcTHOR houses",
+          "condition": "shuffled, filter",
+          "n": 10,
+          "mean": 0.756201,
+          "interval": [0.4072373, 1.215536],
+          "narrow": [0.4695219, 1.127623],
+          "median": 0.748055,
+          "spread": 0.5478188,
+          "least": -0.0511,
+          "most": 1.86639
+        }
+      ],
+      "hypotheses": {
+        "H8": {
+          "value": 3.99017,
+          "interval": [2.342772, 5.791175],
+          "chance": 0.00119988,
+          "holds": true,
+          "n": 10,
+          "note": "Median 3.6, above 0 in 10 of 10 homes. The whole interval is above 1 point. With a map that is told how big the errors are: 2.2 (1.1 to 4.1)."
+        },
+        "H4": {
+          "value": 0.1769345,
+          "interval": [-0.03673028, 0.350401],
+          "share": 0.9,
+          "chance": 0.00009999,
+          "holds": true,
+          "n": 10
+        },
+        "H10": {
+          "value": 0.608597,
+          "interval": [0.2988368, 0.8448667],
+          "chance": 0.00319968,
+          "holds": true,
+          "n": 10,
+          "note": "Above 0: behind a filter the errors in their own order cost more than shuffled ones."
+        },
+        "H8h": {
+          "value": 5.986124,
+          "interval": [1.478204, 21.81924],
+          "chance": 0.00979902,
+          "holds": true,
+          "n": 10,
+          "note": "Median 1.6, above 0 in 9 of 10 homes. Without the runs that gave up: 2.8 (0.3 to 12.0), median 0.8, 8 homes."
+        }
+      }
+    },
+    "e4": {
+      "missing": "python3 has no MuJoCo. Install it with \"pip install mujoco\", or name another Python in FLATBOT_PYTHON."
+    }
+  }
+}

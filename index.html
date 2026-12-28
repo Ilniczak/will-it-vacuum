@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>flatbot: draw your flat, watch a robot vacuum figure it out</title>
+    <meta
+      name="description"
+      content="Draw your flat, or roll the dice for one, and watch a robot vacuum map it, clean it and drive home. It shows which gaps are too tight for your robot. Free, in the browser, no account."
+    />
+    <meta name="theme-color" content="#1d5746" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="flatbot" />
+    <meta property="og:title" content="Draw your flat. Watch a robot vacuum figure it out." />
+    <meta
+      property="og:description"
+      content="A robot vacuum with a laser maps your flat, cleans it and docks. See which gaps are too tight before you buy one."
+    />
+    <!-- Chats and search engines want this address in full. It follows REPO in src/shell.js. -->
+    <meta property="og:image" content="https://ilniczak.github.io/flatbot-simm/docs/social.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="A flat seen from above as a paper model, with a robot vacuum drawing its map"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/barlow-semi-condensed-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="src/front/front.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+    </script>
+    <!-- The page first needs the plan, then the 3D view; both would otherwise be found only step by step. -->
+    <link rel="modulepreload" href="src/app.js" />
+    <link rel="modulepreload" href="src/plan/compile.js" />
+    <link rel="modulepreload" href="src/plan/plan.js" />
+    <link rel="modulepreload" href="src/front/view.js" />
+    <link rel="modulepreload" href="src/view/scene.js" />
+    <link rel="modulepreload" href="src/view/flat.js" />
+    <link rel="modulepreload" href="vendor/three/three.core.js" fetchpriority="low" />
+    <link rel="modulepreload" href="vendor/three/three.module.js" fetchpriority="low" />
+    <link rel="modulepreload" href="vendor/three/addons/controls/OrbitControls.js" fetchpriority="low" />
+  </head>
+  <body class="front">
+    <svg width="0" height="0" class="sheet" aria-hidden="true">
+      <symbol id="i-dice" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path
+          d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-draw" viewBox="0 0 24 24">
+        <path
+          d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19 4 20zM14 6.5l3.5 3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-shift" viewBox="0 0 24 24">
+        <path
+          d="M4 12h15M13.5 6l6 6-6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8.5 6v12M15.5 6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-again" viewBox="0 0 24 24">
+        <path
+          d="M6 8a7.5 7.5 0 1 1-1.4 5M6 3.6V8h4.4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24">
+        <path
+          d="M5 6.5l6 5.5-6 5.5zM12 6.5l6 5.5-6 5.5z"
+          fill="currentColor"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+        <path d="M20 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-open" viewBox="0 0 24 24">
+        <path
+          d="M7 10l5 5 5-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <main class="stage waiting" id="stage" data-look="first">
+      <nav class="group kinds" id="pages" aria-label="Pages">
+        <a href="./" aria-current="page">Vacuum</a><a href="arena.html">Arena</a><a href="humanoid.html">Humanoid</a
+        ><a href="draw.html">Draw a flat</a><a href="https://github.com/ilniczak/flatbot-simm" class="source">GitHub</a>
+      </nav>
+      <button class="lang" id="lang" type="button" aria-label="Przełącz na polski">PL</button>
+      <header class="hero">
+        <h1>
+          <span data-t="title1">Draw your flat.</span> <span data-t="title2">Watch a robot vacuum figure it out.</span>
+        </h1>
+        <p class="lead" data-t="lead">It starts with an empty map and a laser. Before it moves, you know if it fits.</p>
+        <div class="start">
+          <a class="do" href="draw.html" data-t="drawOwn">Draw your own flat</a
+          ><button class="also" type="button" popovertarget="flats" data-t="another">Try another flat</button>
+        </div>
+      </header>
+      <div class="drawing" id="drawing" aria-hidden="true"></div>
+      <div class="views" id="views"><canvas id="scene" tabindex="0" role="img" data-label="scene"></canvas></div>
+      <p class="now" id="now" aria-hidden="true"></p>
+      <p class="note" id="note" role="status"></p>
+      <div class="loading">
+        <p id="loadingText">Loading the flat</p>
+        <i><b id="bar"></b></i>
+        <noscript
+          ><p>This page is a simulation, so it needs JavaScript. The code is on GitHub, linked above.</p></noscript
+        >
+      </div>
+      <section class="result" id="result" aria-labelledby="resultTitle" hidden>
+        <h2 id="resultTitle" tabindex="-1"></h2>
+        <p id="resultText"></p>
+        <div class="why">
+          <button type="button" id="ask" aria-expanded="false" aria-controls="causes">
+            <span data-t="ask">Why is some floor still dirty?</span
+            ><svg class="icon" aria-hidden="true"><use href="#i-open" /></svg>
+          </button>
+          <div id="causes" hidden>
+            <ul id="causeList"></ul>
+            <p><span data-t="causeText"></span> <a id="study" data-t="study">Read the study</a></p>
+          </div>
+        </div>
+        <div class="next">
+          <button type="button" id="copy" data-t="copy">Copy link</button
+          ><button type="button" id="save" data-t="save">Save picture</button
+          ><a href="arena.html" data-to="arena.html" data-t="race">Race algorithms here</a
+          ><a class="do" id="own" href="draw.html" data-t="drawOwn">Draw your own flat</a>
+        </div>
+        <button type="button" class="close" id="closeResult" data-label="close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </section>
+      <div class="controls" id="controls">
+        <div class="group views-of" role="group" data-label="view">
+          <button type="button" data-view="whole" aria-pressed="true">
+            <span class="long" data-t="whole">Whole flat</span
+            ><span class="short" data-t="wholeShort">Whole</span></button
+          ><button type="button" data-view="follow" aria-pressed="false">
+            <span class="long" data-t="follow">Follow</span
+            ><span class="short" data-t="followShort">Follow</span></button
+          ><button type="button" data-view="eye" aria-pressed="false">
+            <span class="long" data-t="eye">Robot’s eyes</span><span class="short" data-t="eyeShort">Eyes</span>
+          </button>
+        </div>
+        <div class="group speeds" role="group" data-label="speed">
+          <button type="button" data-speed="1" aria-pressed="false">1×</button
+          ><button type="button" data-speed="4" aria-pressed="true">4×</button
+          ><button type="button" data-speed="16" aria-pressed="false">16×</button
+          ><button type="button" data-speed="64" aria-pressed="false">64×</button>
+        </div>
+        <button type="button" class="solo" id="pause" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-pause" /></svg><span data-t="pause">Pause</span></button
+        ><button type="button" class="solo" id="again">
+          <svg class="icon" aria-hidden="true"><use href="#i-again" /></svg
+          ><span data-t="again">Start over</span></button
+        ><button type="button" class="solo" id="skip" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-skip" /></svg><span id="skipText">Skip to the end</span>
+        </button>
+      </div>
+      <p class="sr" id="say" aria-live="polite"></p>
+    </main>
+    <aside class="panel" data-label="run">
+      <div class="head-of">
+        <button type="button" class="which" id="which" popovertarget="flats">
+          <span class="picture" id="thumb"></span
+          ><span class="name"><b id="flatName">Two-bedroom flat</b><small id="flatHint">&nbsp;</small></span
+          ><svg class="icon" aria-hidden="true"><use href="#i-open" /></svg></button
+        ><button type="button" class="dice" id="dice" data-label="dice">
+          <svg class="icon" aria-hidden="true"><use href="#i-dice" /></svg>
+        </button>
+      </div>
+      <section class="flats" id="flats" popover data-label="choose">
+        <ul id="tiles"></ul>
+      </section>
+
+      <section class="fit">
+        <h2><span data-t="fits">Will it fit?</span> <b id="answer"></b></h2>
+        <div class="group sizes" id="presets" role="group" data-label="size"></div>
+        <p class="verdict" id="verdict">Measuring every gap</p>
+        <div class="moved" id="moved" hidden></div>
+        <ul class="places" id="places"></ul>
+        <details class="fold" id="exact">
+          <summary><span data-t="sizes">What size fits here</span><output id="sizeRead"></output></summary>
+          <div class="fields">
+            <label
+              ><span data-t="diameter">Diameter</span
+              ><input id="diameter" type="number" inputmode="decimal" min="20" max="60" step="0.5" value="34" /><i
+                >cm</i
+              ></label
+            ><label
+              ><span data-t="height">Height</span
+              ><input id="height" type="number" inputmode="decimal" min="4" max="30" step="0.5" value="9.5" /><i
+                >cm</i
+              ></label
+            >
+          </div>
+          <div class="chart old" id="sizes">
+            <div class="plot" id="plot">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <button
+                type="button"
+                id="sizeDot"
+                role="slider"
+                aria-valuemin="20"
+                aria-valuemax="60"
+                aria-valuenow="34"
+                data-label="sizeSlider"
+              ></button>
+            </div>
+            <p class="axis" id="sizeAxis" aria-hidden="true"></p>
+          </div>
+        </details>
+        <details class="fold" id="under" style="visibility: hidden">
+          <summary id="underTitle">&nbsp;</summary>
+          <p id="underNote"></p>
+          <ul class="places" id="underList"></ul>
+        </details>
+      </section>
+
+      <section class="run">
+        <h2 id="status">Loading the flat</h2>
+        <canvas id="map" role="img"></canvas>
+        <p class="hint" id="hint">Its own map. Click anywhere to send it there.</p>
+        <div class="progress">
+          <p class="big"><b id="cleaned">0%</b><span data-t="ofFloor">of the floor it can reach is clean</span></p>
+          <div class="curve" id="curve" role="img" data-label="curve">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="line" /></svg>
+            <span class="dot"></span><output></output>
+          </div>
+        </div>
+        <dl>
+          <div>
+            <dt data-t="time">Time</dt>
+            <dd id="time">0:00</dd>
+          </div>
+          <div>
+            <dt data-t="way">Distance</dt>
+            <dd id="way">0 m</dd>
+          </div>
+          <div>
+            <dt data-t="bumps">Bumps</dt>
+            <dd id="bumps">0</dd>
+          </div>
+        </dl>
+        <div class="place">
+          <h3 id="placeTitle" data-t="placeTitle">Where am I?</h3>
+          <div class="group" role="group" aria-labelledby="placeTitle" aria-describedby="placeText">
+            <button type="button" data-position="own" aria-pressed="true" data-t="worksOut">Works it out</button
+            ><button type="button" data-position="perfect" aria-pressed="false" data-t="knows">Always knows</button>
+          </div>
+          <p id="placeText">&nbsp;</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-t="roomList">Rooms</h2>
+        <ul id="rooms"></ul>
+      </section>
+      <section class="onward">
+        <h2 data-t="onward">More to do in this flat</h2>
+        <ul>
+          <li id="furnish">
+            <a href="draw.html" data-to="draw.html"
+              ><span data-t="furnish">Move the furniture</span
+              ><small data-t="furnishHint">Or the walls: the editor opens with this flat</small></a
+            >
+          </li>
+          <li>
+            <a href="arena.html" data-to="arena.html"
+              ><span data-t="onwardRace">Race cleaning algorithms</span
+              ><small data-t="onwardRaceHint">Or write your own robot brain in a few lines</small></a
+            >
+          </li>
+          <li>
+            <a href="draw.html" data-to="draw.html"
+              ><span data-t="onwardExport">Take it to Gazebo, ROS 2 or MuJoCo</span
+              ><small data-t="onwardExportHint">The Export menu of the editor</small></a
+            >
+          </li>
+          <li>
+            <a href="humanoid.html" data-to="humanoid.html"
+              ><span data-t="onwardHumanoid">Make a mess for a humanoid</span
+              ><small data-t="onwardHumanoidHint">It finds your things and puts them away</small></a
+            >
+          </li>
+        </ul>
+      </section>
+      <p class="fine" data-t="fine">
+        This is a simulation, wheels and laser included. What is clean is counted in squares of 1 cm. A square on the
+        mat is 1 m, and room names come from the drawing.
+      </p>
+      <p class="fine code">
+        <span data-t="source">flatbot is open source.</span>
+        <a href="https://github.com/ilniczak/flatbot-simm" data-t="sourceLink">See the code on GitHub</a>
+      </p>
+    </aside>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

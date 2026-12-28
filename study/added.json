@@ -1,0 +1,155 @@
+{
+  "written": "27 December 2026, while the main run was going and before anybody had opened a result of it. The commit that brings this file is the witness.",
+  "about": "Runs that are not part of the sealed plan in protocol.json. They decide none of its hypotheses. What will be calculated, and what we will write for either answer, is fixed here first. `node study/added.mjs <name>` makes them from the sealed code, with the changes named here and no others.",
+  "decision": {
+    "found": "On homes that do not belong to the main run, while looking for reasons why single runs lose much floor: a robot with shuffled errors can use up its pushes beside its dock and go home after five minutes with 97 % of the floor left. A push is the attempt to get through a gap that is too narrow on its map. src/robot.js counts one when it is planned, not when the robot has moved, and allows 8 in a run. Seen in 1 of 12 further homes, which were picked because they are tight; not at natural size of the errors in the ten development homes.",
+    "bug": "The protocol says that the main run stops if a bug is found after freezing. We do not call this a bug. The limit does what its comment says, it is the same under all conditions, the score does not depend on it, and a real robot has limits like it. It is a poor choice in our robot. So the main run goes on, and H8 is decided by it and nothing else.",
+    "but": "The mean of H8 can be carried by a few such runs, and then its size depends on that limit. So the same homes are driven once more without it, and whoever reads the one number gets the other."
+  },
+  "runs": {
+    "push-limit": {
+      "asks": "How much of what shuffling costs is there only because our robot gives up after 8 pushes?",
+      "changes": [
+        {
+          "file": "src/robot.js",
+          "from": "PUSHES = 8,",
+          "to": "PUSHES = Infinity,"
+        }
+      ],
+      "why": "The limit is lifted and not set to another number, so that there is no number to choose.",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "order",
+          "step": "e2",
+          "homes": {
+            "generator": 120
+          },
+          "brains": ["flatbot"],
+          "seeds": 2,
+          "conditions": [
+            "perfect",
+            "scan",
+            "own order",
+            "shuffled",
+            "own order, filter",
+            "shuffled, filter",
+            "own order, known",
+            "shuffled, known"
+          ],
+          "picture": ["perfect", "scan", "own order", "shuffled"],
+          "minutes": 90
+        },
+        {
+          "stage": 2,
+          "name": "order in houses",
+          "step": "e2",
+          "homes": {
+            "procthor": 60
+          },
+          "brains": ["flatbot"],
+          "seeds": 2,
+          "conditions": [
+            "perfect",
+            "scan",
+            "own order",
+            "shuffled",
+            "own order, filter",
+            "shuffled, filter",
+            "own order, known",
+            "shuffled, known"
+          ],
+          "minutes": 90
+        }
+      ],
+      "reads": [
+        "The number asked for is shuffled minus own order in the generated homes, mean over homes with its 95 % interval, for the robot without the limit; beside it the same number of the main run, and the difference of the two, home by home.",
+        "If the interval without the limit lies above 0, we write that the direction does not hang on the limit. If it does not, we write in the abstract that the main claim was seen only in a robot that gives up after 8 pushes.",
+        "If the two means part by more than 1 point, both stand wherever the size of H8 is given, in the abstract too.",
+        "The same is said of the ProcTHOR houses, of the pairs behind a filter and of those with a map that is told how big the errors are, as descriptions."
+      ]
+    },
+    "patient": {
+      "asks": "And how much is there only because our robot gives up, after 8 pushes or after 10 looks around?",
+      "changes": [
+        {
+          "file": "src/robot.js",
+          "from": "PUSHES = 8,",
+          "to": "PUSHES = Infinity,"
+        },
+        {
+          "file": "src/robot.js",
+          "from": "persist ?? (this.lost ? 10 : 0)",
+          "to": "persist ?? (this.lost ? 40 : 0)"
+        }
+      ],
+      "why": "Looks around cannot be without a limit: such a robot would never go home. 40 is four times as many, and is what was tried in gen:409 before this was written.",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "order",
+          "step": "e2",
+          "homes": {
+            "generator": 120
+          },
+          "brains": ["flatbot"],
+          "seeds": 2,
+          "conditions": ["perfect", "scan", "own order", "shuffled"],
+          "picture": ["perfect", "scan", "own order", "shuffled"],
+          "minutes": 90
+        }
+      ],
+      "reads": [
+        "As for push-limit, in the generated homes only: the interval above 0 or not, and both numbers wherever they part by more than 1 point.",
+        "If the direction holds in the main run and is gone here, we write in the abstract that shuffled errors cost more only in a robot that gives up.",
+        "A patient robot may also do worse, by running out of time. Then that is said."
+      ]
+    },
+    "houses-known": {
+      "asks": "Does a map that is told how big the errors are take away the difference in the ProcTHOR houses as well? The sealed plan tries that map in the generated homes only.",
+      "changes": [],
+      "stages": [
+        {
+          "stage": 2,
+          "name": "order in houses",
+          "step": "e2",
+          "homes": {
+            "procthor": 60
+          },
+          "brains": ["flatbot"],
+          "seeds": 2,
+          "conditions": ["perfect", "scan", "own order", "shuffled", "own order, known", "shuffled, known"],
+          "minutes": 90
+        }
+      ],
+      "reads": [
+        "A description, no test: shuffled minus own order with and without that map, and the difference of the two, each with its 95 % interval, and how often the robots run into things.",
+        "The first four conditions are in the main run too and must come out the same to the last digit. If they do not, that is said and explained before anything else is."
+      ]
+    }
+  },
+  "later": [
+    {
+      "written": "27 December 2026, within the hour after the first version of this file; the main run in its second stage, still nothing opened",
+      "seen": [
+        "When the first find was checked, twenty more homes were driven, gen:401-420, named in writing before they were driven, with the sealed code and two seeds. Shuffled minus own order: 13.4 points on average (6.8 to 39.3), 6.1 in the middle, from 1.3 to 90.9, above 0 in all twenty. 5 of 40 robots with shuffled errors gave up, none in own order. So the ten development homes (4.0 on average) were mild ones, and the average of the main run may well be carried by a few homes.",
+        "Without the limit on pushes the average of these twenty is 12.6: it carries little. In gen:409, where 95 % of the floor is left, lifting it does nothing, and neither do more looks around; only both together do (75.8 and 69.0 % clean). With both, in the five runs that lost most, the average falls to 9.1; the other runs were not driven again."
+      ],
+      "corrected": "That a push is counted when it is planned is true, but it is not the reason for what happened in the first home: the robot had moved in most of its pushes, and counting only those would not have helped. The limit itself ends such a run.",
+      "therefore": "A third run is added, `patient`, with both limits raised. The decision above stands for the limit on looks as well, for the same reasons.",
+      "if H8 fails": "The claim is withdrawn, as the plan says. We then also say how wide the interval is, and that a wide one which reaches 0 does not show that the order makes no difference.",
+      "if it is close": "study/recheck.py calculates every verdict a second time, with other draws. If a verdict changes with the luck of the draws, the one by the plan stays, and we say beside it that it is too close to call.",
+      "report": "Faults of the sealed report that touch no result, found before anything was opened and to be repaired after the run by the plan's rule for such bugs: the notes under five figures give the number of homes of stage 1 where 60 homes are meant; the lines of H4, H7, H9 and H10 do not give the median beside the mean; and if H9 fails, the brains are not named for which it does."
+    },
+    {
+      "written": "27 December 2026, 21:34 UTC; the main run at the end of its second stage, still nothing opened. Written after the paper had been attacked by two readers; it narrows what we may write and widens nothing",
+      "known": "When the first version of this file was written, one figure of the main run was known: its one look had printed the spread of shuffled minus own order over the first 20 homes, 13.6 points, about six times the 2.3 of the development homes. That says that some homes stand far out, not on which side. It was a reason why we looked in other homes for runs that lose much. The main run was in its second stage, so the runs that decide H8 were made. Nobody had opened them.",
+      "order": "What push-limit asks had an exploratory answer on disk when its reads were first committed (19:59 UTC): the runs in gen:401-420 without the limit had ended at 19:57, with 12.6 points on average instead of 13.4. They were read at 20:09. `patient` was written after that, knowing them and the 9.1. So neither is a blind guess, and what they say of the 120 homes of the main run nobody knows.",
+      "missing": "No version of the paper without push-limit and patient is submitted. If one of them cannot be finished, the abstract says that not all added runs are reported, and the text says which one and why. A run without an answer counts as missing. As long as one is missing, the main claim does not stand without a restriction.",
+      "if they disagree": "If the interval does not lie above 0 without the limit on pushes, but does for the patient robot, the sentence promised for push-limit stands in the abstract all the same, and right after it that the difference was seen again in a robot that has no such limit and looks around longer, so that we cannot say what it hangs on. If H8 fails and an added interval lies above 0, the abstract says that this does not bring the claim back.",
+      "words": "\"Gone\" means that the 95 % interval does not lie above 0. A verdict \"changes with the luck of the draws\" if one of the forty draws of study/recheck.py says otherwise. \"The same is said of the ProcTHOR houses\" means in the abstract, the text and the table of the plan, and the main claim then has a restriction. The pairs behind a filter and with the map that knows are named in the section on the added runs, with both numbers.",
+      "corrected": "Two of the reasons for not calling the limit a bug were wrong as written. \"The score does not depend on it\": the share of clean floor does depend on it; what was meant is that the limit is no part of how floor is counted. \"A real robot has limits like it\": we have no source for that and take it back. The other two stay, that it does what its comment says and that it is the same under all conditions. That it is no bug is a judgement. And the notes of the sealed report are wrong under four figures, not five.",
+      "also": "In push-limit and patient the robot that makes the recording is changed, too, so in some homes the errors themselves are others than in the main run. The 40 looks were taken because they had helped in gen:409; no other number was tried."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# A starting point for a TurtleBot 4 on ROS 2 Jazzy, taken from its own packages (turtlebot4_description, turtlebot4_navigation).
+# Nobody has driven one with it yet. Measure your robot and check the names with `ros2 topic list` first.
+#
+#   python3 bridge/ros/flatbot_node.py --ros-args --params-file bridge/ros/turtlebot4.yaml
+flatbot:
+  ros__parameters:
+    dry_run: true
+
+    radius: 0.19 # its bumper is 0.189 m from the middle
+    height: 0.36 # with the camera on its mast. Measure yours: it must fit under whatever flatbot thinks it fits under
+    brush: 0.15 # it has no brush, so this only sets how far apart the lanes are
+
+    max_speed: 0.15 # m/s. nav2 drives it at 0.26. Start slower than you think
+    max_turn: 0.8 # rad/s. nav2 turns it at 1.0
+
+    scan_topic: scan
+    odom_topic: odom
+    cmd_topic: cmd_vel
+    stamped: true # on Jazzy its packages send TwistStamped
+    bumper_topic: hazard_detection
+    base_frame: base_link
+    map_frame: '' # it finds its place by itself. `map` if you would rather trust slam_toolbox or AMCL
+
+    inf_is_free: false
+    patience: 0.6

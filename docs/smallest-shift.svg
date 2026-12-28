@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d" font-family="Barlow, 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Why a gap grows by no more than what is moved</title>
+  <desc id="d">Two plans of the same room. On the left a bed and a bookshelf leave a gap that is narrower than the robot needs. A closed line through the walls, the bed, the gap and the bookshelf runs around the spot p. On the right the bookshelf has moved a little. The line has moved with it, still runs around p, and its piece in the gap is longer by the way of the bookshelf at most, so the robot still cannot cross it.</desc>
+  <defs>
+    <pattern id="mat" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2f7560" stroke-opacity=".35" /></pattern>
+  </defs>
+  <rect width="880" height="400" rx="10" fill="#1d5746" />
+  <rect width="880" height="400" rx="10" fill="url(#mat)" />
+
+  <g transform="translate(40 40)">
+    <rect width="360" height="250" fill="#f4f2ec" />
+    <path d="M-5 -5H365V255H-5Z" fill="none" stroke="#dcd7cb" stroke-width="10" />
+    <rect x="215" y="0" width="60" height="96" rx="4" fill="#9db9ad" stroke="#5e8474" />
+    <rect x="205" y="140" width="80" height="110" rx="4" fill="#d5ab72" stroke="#9c7440" />
+    <path d="M245 -5V96M245 140V255H365V-5H245" fill="none" stroke="#c2551a" stroke-width="3" stroke-linejoin="round" />
+    <path d="M245 96V140" stroke="#c2551a" stroke-width="3" stroke-dasharray="6 4" />
+    <circle cx="70" cy="118" r="32" fill="none" stroke="#0a271f" stroke-width="2" />
+    <path d="M38 118H102" stroke="#0a271f" stroke-width="1.2" />
+    <circle cx="70" cy="118" r="4" fill="#0a271f" /><circle cx="318" cy="118" r="4" fill="#0a271f" />
+    <circle cx="318" cy="118" r="32" fill="none" stroke="#0a271f" stroke-width="1.2" stroke-dasharray="4 4" />
+    <g font-size="17" fill="#0a271f">
+      <text x="64" y="108" text-anchor="end" font-style="italic">s</text>
+      <text x="325" y="109" font-style="italic">p</text>
+      <text x="70" y="138" text-anchor="middle" font-style="italic">D</text>
+      <text x="236" y="124" text-anchor="end" font-style="italic">w</text>
+    </g>
+    <g font-size="14" fill="#0a271f"><text x="207" y="52" text-anchor="end">bed</text><text x="197" y="212" text-anchor="end">bookshelf</text></g>
+  </g>
+
+  <g transform="translate(480 40)">
+    <rect width="360" height="250" fill="#f4f2ec" />
+    <path d="M-5 -5H365V255H-5Z" fill="none" stroke="#dcd7cb" stroke-width="10" />
+    <rect x="215" y="0" width="60" height="96" rx="4" fill="#9db9ad" stroke="#5e8474" />
+    <rect x="205" y="140" width="80" height="110" rx="4" fill="none" stroke="#9c7440" stroke-dasharray="4 4" />
+    <rect x="193" y="150" width="80" height="100" rx="4" fill="#d5ab72" stroke="#9c7440" />
+    <path d="M245 -5V96M233 150V255H365V-5H245" fill="none" stroke="#c2551a" stroke-width="3" stroke-linejoin="round" />
+    <path d="M245 96L233 150" stroke="#c2551a" stroke-width="3" stroke-dasharray="6 4" />
+    <path d="M285 140L274.500 148.700M280.500 148.300L274.500 148.700L275.900 142.800" fill="none" stroke="#0a271f" stroke-width="1.5" />
+    <circle cx="112" cy="118" r="32" fill="none" stroke="#0a271f" stroke-width="2" />
+    <circle cx="40" cy="118" r="4" fill="#0a271f" /><path d="M40 118H112" stroke="#0a271f" stroke-width="1.2" stroke-dasharray="3 4" />
+    <circle cx="318" cy="118" r="4" fill="#0a271f" />
+    <g font-size="17" fill="#0a271f">
+      <text x="34" y="108" text-anchor="end" font-style="italic">s</text>
+      <text x="325" y="109" font-style="italic">p</text>
+      <text x="226" y="129" text-anchor="end">≤ <tspan font-style="italic">w + t</tspan></text>
+      <text x="291" y="152" font-style="italic">t</text>
+    </g>
+  </g>
+  <g font-size="16" fill="#eef4ee">
+    <text x="35" y="332">Before. The orange line separates s from p.</text>
+    <text x="35" y="356">In the gap it is w long. That is less than D,</text>
+    <text x="35" y="380">so the robot cannot cross it.</text>
+    <text x="475" y="332">After. The bookshelf went t and took the line along.</text>
+    <text x="475" y="356">In the gap it is w + t long at most. While that is</text>
+    <text x="475" y="380">less than D, the robot still cannot cross it.</text>
+  </g>
+</svg>

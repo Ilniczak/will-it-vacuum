@@ -1,0 +1,17 @@
+name: The robot did something silly
+description: It got stuck, missed a room, bumped into things or never came home
+labels: [robot]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the flat
+      description: Press "Copy link" on the page. The link holds the whole flat, so we can see exactly what you saw. Issues are public, so everybody can open it. If it is your own home, change the plan first.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what should have happened?
+    validations:
+      required: true

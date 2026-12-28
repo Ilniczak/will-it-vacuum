@@ -1,0 +1,15 @@
+name: Something else is broken
+description: A page, the editor, an export, the library
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and system
+      placeholder: Firefox 140 on Windows 11

@@ -1,0 +1,862 @@
+% The paper. No measured number stands in this file: \val, \when and \rows take them from build/, which numbers.mjs writes from the
+% results of the study. All answers a \when can give are written here, and were before the main run was over. To build it, see README.md.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts % or the note under the first page is left out
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,array,booktabs,graphicx,xcolor}
+\usepackage[hidelinks,pdfauthor={Dominik Ilnicki},pdftitle={Does the Order of a Robot Vacuum's Position Errors Matter for the Floor It Leaves Dirty?}]{hyperref}
+\usepackage{url}
+\graphicspath{{build/}}
+
+\makeatletter
+\newcommand\setval[2]{\@namedef{val@#1}{#2}}
+\newcommand\fact[1]{\@namedef{fact@#1}{}}
+% \input itself may not stand before a rule in a table.
+\newcommand\rows[1]{\@@input build/#1.tex }
+\DeclareRobustCommand\val[1]{\ifcsname val@#1\endcsname\@nameuse{val@#1}\else\PackageError{paper}{There is no number "#1"}{}\fi}
+\DeclareRobustCommand\when[2]{\ifcsname fact@#1\endcsname#2\else\ignorespaces\fi}
+\makeatother
+\newif\ifexploratory
+\input{build/numbers}
+% What the claim, or its opposite, may not be told without. It stands in the abstract and in the discussion.
+\newcommand\riders{%
+\when{point=under}{The difference is under a point.}
+\when{middle=few}{Fewer than two homes in three go the way of the mean: \val{main.along}.}
+\when{middle=thin}{Some homes make most of the mean: the median is less than half of it.}
+\when{strict=some}{This result does not stand in every stricter look that we had planned.}
+\when{H8=holds}{\when{jumps=most}{More than half of what shuffled blocks cost comes from the jumps between them.}}
+\when{H8=holds}{\when{jumps=maybe}{How much of what shuffled blocks cost comes from the jumps between them is not decided.}}
+\when{limit=with}{The main claim was seen only in a robot that gives up after 8 pushes through narrow places.}
+\when{riddle=yes}{Yet it was seen again in one that has no such limit and looks around longer, so we cannot say what it hangs on.}
+\when{limit small=yes}{Without the limit on pushes that our robot has, the difference is under a point.}
+\when{patience=with}{Shuffled errors cost more only in a robot that gives up.}
+\when{patience small=yes}{In a robot that gives up late, the difference is under a point.}
+\when{awaited=yes}{Whether the result hangs on our robot giving up, after 8 pushes through narrow places and 10 looks around, is asked by added runs that are not all reported here.}
+\when{back=yes}{In an added run, with a robot that gives up later, shuffled errors did cost more. That does not bring the claim back: the main run alone decides.}
+\when{H8 close=yes}{The verdict on the first robot is too close to call: it changes with the luck of the draws.}
+\when{size=unequal}{In more than a quarter of the homes the two errors did not come out equally big.}
+\when{two=there}{\when{reach=ours}{Houses that others made do not confirm it.}}
+\ignorespaces}
+
+\newcommand\addedtable{%
+\begin{table}[t]
+\caption{Added runs beside the main run, in the homes that both have: shuffled minus own order.}
+\label{tab:added}
+\centering\scriptsize\setlength\tabcolsep{1.9pt}
+\begin{tabular}{@{}lrrrcrrcr@{}}
+\toprule
+ & \multicolumn{2}{c}{Main} & \multicolumn{3}{c}{Added run} & \multicolumn{3}{c@{}}{Main minus added} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-9}
+ & Mean & Med. & Mean & 95\pct{} interval & Med. & Mean & 95\pct{} interval & Med. \\
+\midrule
+\rows{added}
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\footnotesize \when{parting=yes}{$^{a}$ The means part by more than a point.} \when{turning=yes}{$^{b}$ The two intervals do not lie on the same side of 0,
+or only one of them holds 0.} $^{c}$ Here the mean and its median part by more than a point. \when{knowing=missing}{\when{lifted=there}{--: not driven with the limit.}}
+\when{knowing=there}{\when{lifted=there}{$^{d}$ Not from the main run, which does not try this map there, but from the added run~(iii) with the same robot.}}}
+\end{table}}
+
+% A try with the development homes must not be taken for the paper: every page says what it is.
+\ifexploratory
+  \AddToHook{shipout/background}{\put(0.5\paperwidth,-0.5\paperheight){\makebox(0,0){\rotatebox{55}{\textcolor{black!7}{%
+    \fontsize{66}{72}\selectfont\sffamily\bfseries exploratory}}}}}
+  \AddToHook{shipout/foreground}{\put(0.5\paperwidth,-26pt){\makebox(0,0){\colorbox{black}{\textcolor{white}{%
+    \small\sffamily\bfseries Development homes, exploratory. Not the results of the study.}}}}}
+\fi
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand\cm{\,cm}
+\newcommand\pct{\,\%}
+\hyphenation{Proc-THOR flat-bot}
+\setlength\textfloatsep{9pt plus 2pt minus 3pt}
+\setlength\floatsep{8pt plus 2pt minus 2pt}
+\setlength\dbltextfloatsep{12pt plus 2pt minus 4pt}
+\setlength\abovecaptionskip{3pt}
+\setlength\defaultaddspace{2pt}
+
+\begin{document}
+\bstctlcite{names}
+\title{Does the Order of a Robot Vacuum's Position\\ Errors Matter for the Floor It Leaves Dirty?}
+\author{\IEEEauthorblockN{Dominik Ilnicki}
+\thanks{Preprint. Nobody outside the project has reviewed it. The author leads the study. The work was done with an AI system on his instructions; see ``Who Did What'' before the references.}}
+\maketitle
+
+\begin{abstract}
+A robot vacuum that finds its place by laser is always slightly wrong. We ask whether the order of its position errors matters for the
+floor it leaves dirty, or only their size. In simulation we record the errors of a robot that matches laser scans and give them to a second robot in the same home:
+once in their own order, once shuffled, like noise that is drawn anew at every look. Homes, hypotheses, statistics
+and sentences for failure were sealed before the main run.
+Over \val{main.n} generated homes, the errors left on average \val{main.long} more floor dirty shuffled than in own order if the planner believes every position,
+\val{known.short} if its map knows how big they are, and \val{filter.short} behind a Kalman filter. A point is one hundredth of the floor.
+\when{steady=parts}{Without the robots that gave up, the three are \val{main.steady}, \val{known.steady} and \val{filter.steady}.}
+\when{beside=yes}{In runs outside the plan, decided while the main run was going, the first was
+\when{limit parts=yes}{\val{lifted.short} without our robot's limit of 8 pushes through narrow places\when{patience parts=yes}{, and }}%
+\when{patience parts=yes}{\val{patient.short} with no limit on pushes and 40 looks around instead of 10}.}
+\when{firm=yes}{So the order matters to a planner that believes every position, and the size of the errors alone does not say how much floor
+is lost.}
+\when{firm=no}{So shuffled errors did cost the first of the three more, but with restrictions.}
+\when{H8=reversed}{We had expected shuffled errors to cost the first of the three more. They cost it less, and we withdraw that claim.}
+\when{H8=equal}{We had expected shuffled errors to cost the first of the three more, and withdraw that claim: for it the two orders cost the
+same within a point.}
+\when{H8=open}{We had expected shuffled errors to cost the first of the three more, and withdraw that claim. Its interval, \val{main.wide} points
+wide, reaches zero, which does not show that the order makes no difference.}
+\riders
+\when{filter=less}{Behind the filter shuffled errors cost less\when{filter small=yes}{, by under a point}.}
+\when{filter=more}{Behind the filter shuffled errors cost more\when{filter small=yes}{, by under a point}.}
+\when{filter=alone}{Behind the filter the interval leaves out zero by itself, but not after correcting for seven tests, so we do not count it.}
+\when{filter=equal}{Behind the filter the order makes no difference worth a point.}
+\when{filter=open}{Whether the order matters behind the filter is not decided.}
+\when{H10 close=yes}{That verdict is too close to call.}
+\when{two=there}{In \val{houses.n} houses that others made, the first was \val{houses.short}, and the one behind the filter
+\val{houses.filter}\when{knowing=there}{; with the map that knows, in a run outside the plan, it was \val{houses.known}}.}
+\when{knowing=missing}{\when{two=there}{The map that knows was not tried there.}}
+\when{reach=both}{The first holds there, too\when{houses small=yes}{, but is under a point}.}
+\when{reach=theirs}{There shuffled errors did cost the first robot more\when{houses small=yes}{, by under a point}, which does not bring the claim back.}
+\when{reach=neither}{\when{two=there}{There the claim was not shown either.}}
+\when{houses=reversed}{There shuffled errors cost the first robot less\when{houses small=yes}{, by under a point}.}
+\when{houses=alone}{There the first interval leaves out zero by itself, but not after correcting for seven tests, so we do not count it.}
+\when{reach=both}{\when{houses middle=few}{Fewer than two in three of these houses go the way of the mean.}}
+\when{reach=both}{\when{houses middle=thin}{Some houses make most of its mean.}}
+\when{reach=both}{\when{houses steady=parts}{Without the robots that gave up it is \val{houses.steady}.}}
+\when{houses limit parts=yes}{Without the limit on pushes, in a run outside the plan, the first was \val{lifted.houses} there.}
+\when{houses limit small=yes}{In these houses the first difference is under a point without the limit on pushes.}
+\when{houses limit=without}{In a run outside the plan without the limit on pushes the first interval lies above zero there. That does not count: the main run alone decides.}
+\when{houses limit=with}{In these houses the first difference was seen only in a robot that gives up after 8 pushes.}
+\when{H8h close=yes}{The verdict on these houses is too close to call.}
+\when{houses=missing}{Houses that others made have not been tried.}
+Everything is simulated. No real robot has driven.
+\end{abstract}
+
+\section{Introduction}
+A robot vacuum with a laser draws a map of the home and finds its place on it by comparing what it sees with what it has drawn. It is
+always off by some centimetres, and as it cleans in lanes, centimetres decide whether a strip of floor stays dirty.
+
+How wrong such a robot is can be said in one number, the root mean square of its position errors. Two robots with the same number can still
+be wrong in very different ways. One is 4\cm{} too far left for a minute, and then slowly drifts to the right. The other is 4\cm{} off in a
+new direction at every look, five times a second. This paper asks one question: \emph{for the floor that is left dirty, does it matter in
+which order the errors come, or only how big they are?}
+
+The answer cannot be guessed from other tasks. A simulated robot that follows a given path strays further with a lasting error than with a
+fast one of the same size~\cite{raghavan2026better}. A program that predicts traffic suffered more from errors that were new in
+every frame than from lasting ones of the same size~\cite{feng2026velocity}. And a cleaning robot plans its path on a map that it has drawn from the same wrong positions.
+
+So we record the errors of a robot that finds its place itself and put them into a second robot of the same kind, which is otherwise told
+where it is. It gets them in their own order, or shuffled. Both times it gets the same values. Shuffled errors stand for noise that
+is drawn anew at every look, independent of the last, as a simulation may add it; we know of no way of finding one's place that makes such errors. So this is a
+question about how planners are tested, and not a forecast for a vacuum. The answer may depend on what the robot does with a position, so we
+ask three robots and always report the three together: (1)~one whose planner \emph{believes every position} it is told and whose map does not
+know that positions can be wrong; (2)~the same robot with a \emph{map that knows} how big the errors are; (3)~the same robot \emph{behind a Kalman
+filter} that weighs every position against the wheels.
+
+This paper was written while the main run was still going and nobody had seen more of it than one figure, how far the main difference spreads between the first 20 homes (Section~\ref{sec:rules}). For every result that can come out in more than
+one way, the sentences for all outcomes were written then, and a script picks them (Section~\ref{sec:repeat}). What we changed or added after we had seen results is listed in \url{docs/paper/README.md}.
+
+\section{Related Work}
+Square brackets in the list of references say where we have read less than the whole work, or nothing of it.
+
+\textbf{Planning for a robot that is unsure of its place.} One line of work on coverage path
+planning, surveyed in~\cite{shen2026coverageb}, builds the uncertainty into the goal or the plan. It asks for a high probability of
+covering most of the floor~\cite{das2011probably}, for coverage that is guaranteed while errors stay
+bounded~\cite{bretl2013robust}, or for high confidence that little dirt is left~\cite{hess2014probabilistic}. Others plan
+with a map of how well a robot can find its place, to avoid collisions~\cite{schirmer2019coverage}, or estimate coverage from the particles of a localisation
+filter~\cite{rottmann2021probabilistic}. As far as we know them,
+most of these works plan for the error. Two also try what it costs one and the same planner, but change its
+size~\cite{das2011probably,rottmann2021probabilistic}. We keep the size and change the order.
+
+\textbf{How position errors are tested in simulation.} Few papers on coverage do it. On 27 December 2026 arXiv listed 115 papers with
+``coverage path planning'' in the abstract. By keyword we found five that add noise to the robot's position in
+simulation~\cite{song2020care,shen2026coverage,shen2026trace,jonnarth2024learning,jonnarth2025real}. All five use Gaussian noise, and none
+says that real errors look like that. CARE, C$^{*}$ and TRACE add 2 to 15\cm{} of it. They do not say how often it is drawn, nor whether a
+filter follows, so nothing here is a verdict on their results; C$^{*}$ and TRACE also drove a real robot that located itself by laser. We
+found no comparison of errors of equal size in a different order in these papers.
+
+\textbf{Equal size, unequal effect.} That the size of an error does not settle what it does is known outside coverage. Raghavan and Singh
+gave a path follower five sequences of position errors, all with a root mean square of 0.30\,m. It strayed 0.25\,m with the fastest and
+0.64\,m with a lasting one~\cite{raghavan2026better}. Two learned driving planners whose commands Canevaro et al.\ disturbed
+lost about ten points more to correlated than to white noise of the same nominal levels~\cite{canevaro2026shift}. In the prediction of
+traffic, tried with one model and with errors in the places of others, the direction is the other one~\cite{feng2026velocity}. For a car that keeps its
+lane, Kigotho et al.\ tried one time over which errors hang together, 10\,s, and leave others to future work~\cite{kigotho2022lane}. A map
+that takes in how uncertain the positions are shows ``vague obstacles''~\cite{ghaffarijadidi2017warped}.
+
+We did not find a study that keeps the size of the position errors, changes their order, and measures the floor that is left dirty. The
+nearest we know have one half of it: errors of equal size that follow each other in another way, but no floor~\cite{raghavan2026better,feng2026velocity}, or
+the floor covered, but errors of different size~\cite{das2011probably,rottmann2021probabilistic}. Some works that may hold more we could not read in full, among
+them two of those above~\cite{bretl2013robust,hess2014probabilistic} and one on cleaning in parallel lanes with large odometry
+errors~\cite{moller2013cleaning}. We searched arXiv, Crossref, Semantic Scholar and the web in December 2026. Journals on farming, other
+languages, and most of the IEEE library beyond abstracts are not covered.
+
+\section{Method}
+\subsection{The robot}
+The robot is a disc of 17\cm{} radius that cleans 15\cm{} to either side of its middle and drives at up to 0.35\,m/s. Its simulator
+advances in steps of 0.05\,s. A laser sends 360 rays per turn, up to 6\,m far, and one turn takes 0.2\,s, during which the robot
+moves on. We call a turn a \emph{look}, so there are five looks in a second. Table~\ref{tab:senses} lists what is wrong with its wheels and
+its laser. These numbers are chosen, not measured.
+
+\begin{table}[t]
+\caption{Errors of the senses: standard deviations, the last a share.}
+\label{tab:senses}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Size & Drawn per \\
+\midrule
+\rows{senses}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The robot that finds its place itself lays every look over the walls it has seen so far. It starts from what the wheels say, searches a grid
+of positions around it for the best match, in the manner of~\cite{olson2009real}, with a score that falls with the distance from the first
+guess, as in the code of Cartographer~\cite{cartographer}. Then it refines the match by least
+squares, point to line~\cite{censi2008variant} or, at chair legs and corners, point to point; we add the wheels as one more measurement. It learns the habits of its wheels on the way. A look
+that does not fit it refuses: it goes by its wheels and leaves the map as it is.
+
+The planner has a map of its own, with squares of 5\cm. Each is divided into nine parts, and every part keeps a running mean of the laser
+hits that fell into it. The robot drives around until no unknown place is worth a look, then cleans room by room: first along the edges as
+the map shows them, then in lanes that do not overlap, then whatever patches it believes to have left out, and drives home. It steers, maps
+and keeps its record of clean floor by where it \emph{believes} to be. Table~\ref{tab:rules} has the
+numbers, a choice as well and the same in all conditions, and the code in \url{src/} all rules. A \emph{push} is the attempt to get through a gap
+that is too narrow on the robot's map.
+
+Besides that map the planner is told which room a place belongs to, it knows where its dock is, and it feels what it runs into: such a hit stays
+on the map whatever the laser says, and the robot backs off and plans anew.
+
+\begin{table}[t]
+\caption{Numbers of the matcher and the planner.}
+\label{tab:rules}
+\centering\scriptsize\setlength\tabcolsep{3pt}
+\begin{tabular}{@{}L{1.75cm}L{6.6cm}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\emph{The matcher}} \\
+its map & 5\cm{} squares, means of up to 60 looks, drawn after 10\cm{} or 5.7$^\circ$ \\
+searches & $\pm3\sigma$ of the wheels' error, at most 60\cm{} and 34$^\circ$, in steps of 5\cm{} and up to 2.9$^\circ$, then 2.5\cm{} and 0.7$^\circ$ \\
+scores a ray & by $(1-d^2/(20\,\text{cm})^2)^2$ if it ends $d$ from a wall \\
+least squares & rays up to 15\cm{} off, at half weight from about 3\cm; five neighbours count as one; up to 12 rounds \\
+refuses a look & if under 40\pct{} of the rays fit, or fewer than 1.5 times as many as speak against it \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{The planner}} \\
+keeps clear & 1.2\cm{} on either side; where it cannot, it tries with 0.7, 1.5, 3, 4.5 and 6\cm{} less, and pushes up to 8 times \\
+cleans & 2.3\cm{} from the wall, then in lanes 30\cm{} apart \\
+looks around & up to 10 times: it forgets its map within 1\,m and turns once on the spot \\
+leaves a room & after 60\,m with under 0.25\,m$^2$ newly clean, or 25 idle decisions \\
+stops & after 90 minutes at the latest \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The homes}
+The main homes come from our own generator, seeds 1001 to 1060, and up to 1120 if more are needed (Section~\ref{sec:stats}). They are flats
+with walls, doors and furniture down to the legs of chairs, furnished without a thought for robots. The second set comes from a program of others, which does leave room for robots: the
+first 60 usable validation houses of ProcTHOR~\cite{deitke2022procthor}, usable meaning at least two rooms, an outer wall without a hole, and
+a place for a dock. We take each thing in them as a box, tables and chairs on four legs, leave out what hangs, and open the inner doors. Nothing moves in any home, and there are no carpets, cables or thresholds. The floor that counts ($T$, Section~\ref{sec:measure})
+is \val{area.homes} in the generated homes\when{two=there}{ and \val{area.houses} in the ProcTHOR houses}.
+
+\subsection{The errors and their order}
+\label{sec:errors}
+Let $(x,y,\theta)$ be where the robot really is, and a hat mark what it believes. At look $k=0,1,\dots,N-1$ the robot that finds its place
+itself is wrong by $e_k=(\hat x_k-x_k,\,\hat y_k-y_k,\,\hat\theta_k-\theta_k)$, in the axes of the home, with angles taken into
+$(-\pi,\pi]$. This list is the recording. A second robot with the same body, the same faults in its wheels and its laser, and the same luck,
+now drives in the same home from the start. At every look $i$ it is told
+\begin{equation}
+z_i=\bigl(x_i,y_i,\theta_i\bigr)+e_{\sigma(i)},
+\end{equation}
+its \emph{own} true place at that moment plus one recorded error. Between two looks it goes by its wheels, like every robot here. What
+differs between the two orders is $\sigma$ alone.
+
+\emph{Own order:} $\sigma(i)=i$. If a robot needs longer than the one that was recorded, the recording is played backwards, then forwards
+again, and so on, so that nothing jumps where it ends.
+
+\emph{Shuffled:} every stretch of $N$ looks is put into an order drawn at random, a new one for each stretch. The three parts of an error stay
+together. Each stretch thus holds every recorded error exactly once, whatever the order. A robot may end in the middle of a stretch, so we report how big the errors came out.
+
+The robot that gets these errors soon leaves the way of the recorded one, and from then on they no longer come where they were made. This is
+true of both orders, so we compare these two, and neither with the robot that finds its place itself.
+
+\subsection{Three robots}
+\emph{The first believes every position:} the planner, the map and the record of clean floor take $z_i$ as it comes.
+
+\emph{The second has a map that knows.} Before it measures how far something is away, every robot here tidies its map. Let $h_q$ be the
+running mean of the hits in part $q$ and $n_q$ their weight, 1 for a reading as good as the laser's best and less for others, counted up to
+40. The mean is moved to the middle of those around it,
+\begin{equation}
+\tilde h_q=\frac{1}{W_q}\sum_p w_ph_p,\; w_p=n_p\max\Bigl(0,1-\frac{\lVert h_p-h_q\rVert^2}{b^2}\Bigr),
+\label{eq:map}
+\end{equation}
+where $p$ runs over the parts of the same square and of the eight around it, and $W_q=\sum_p w_p$. It is left out if $W_q$ is less than a quarter of the largest
+$W_p$ within $2b$ in these nine squares. What the bumper has felt stays as it is. The width $b$ follows from how much the hits of one wall
+are expected to scatter: $b=2.5\,g$ with $g=1$\cm{} for the laser alone. The map that knows gets $b=2.5\sqrt{g^2+s^2}$, where $s$ is the size
+of the recorded error per axis, $s^2=\tfrac12(\overline{e_x^2}+\overline{e_y^2})$, without the error in heading. So it takes hits
+further apart for one wall; nothing else is changed.
+
+\emph{The third is behind a Kalman filter}~\cite{kalman1960approach}, a plain one with one variance $P$ for the place and one, $H$, for the
+heading, both 0 at the start. Say the wheels report since the last look a way of length $d$ and a turn $\varphi$. The filter adds this
+move to its estimate, turned into its own heading, which gives $\hat p^{-}$ and $\hat\theta^{-}$, and then takes over a part of what it
+is told, $z=(z_p,z_\theta)$:
+\begin{align}
+H&\leftarrow H+(0.03\,\varphi)^2+2c^2d/a^2,\nonumber\\
+P&\leftarrow P+(0.01\,d)^2+c^2d+d^2H,\nonumber\\
+K&=P/(P+s^2),\qquad K_\theta=H/(H+s_\theta^2),\nonumber\\
+\hat p&=\hat p^{-}+K(z_p-\hat p^{-}),\quad\hat\theta=\hat\theta^{-}+K_\theta(z_\theta-\hat\theta^{-}),\nonumber\\
+P&\leftarrow(1-K)P,\qquad H\leftarrow(1-K_\theta)H.
+\end{align}
+Here $c=5\,\text{mm}/\sqrt{\text{m}}$ is the slip of Table~\ref{tab:senses}, $a=0.23$\,m the distance between the wheels, and $s_\theta$ the root
+mean square of the recorded errors in heading. The filter is told how big the errors are, not that they hang together. It takes them for independent,
+which is true of the shuffled ones and wrong for those in their own order. The matcher has used the wheels already, so there it counts them
+twice. And it makes the shuffled errors smaller, so this third comparison is not at equal size, and we give both.
+
+\subsection{What else could explain a difference}
+Further conditions change one thing at a time. \emph{By place:} every place gets a mean of the errors recorded around it, weighted by a bell
+curve of 15\cm{} and scaled back to the recorded size. The error then hangs on the place and not on the time. \emph{From the middle on:} own
+order, but the first half of the recording is skipped at first. A recording begins in the dock with no error at all; the shuffled one has
+errors from the first look on, and this robot has them as well. \emph{Blocks:} pieces of 20, 5 or 1\,s stay together while their
+order is shuffled. \emph{Soft seams:} the same with 5\,s, but one block goes over into the next within a second, which shows what the jumps
+between blocks cost.
+
+\subsection{What is counted}
+\label{sec:measure}
+Floor counts as clean where the brush really was, not where the robot believes it was. We count on squares of 1\cm. Let $S$ be all places
+that the middle of the robot can get to from its dock with 2\cm{} to spare on either side, $T$ the squares within 15\cm{} of $S$, and $C$ the squares within
+15\cm{} of where its middle really was at any step. The share of clean floor is $q=|C\cap T|/|T|$. A \emph{point} is one hundredth of $T$. What a condition costs, its \emph{floor lost}, is $100\,(q_{\text{told}}-q)$ against the same robot in the same home with the
+same luck that is told its true place at every look. The main figure of home $h$ is
+\begin{equation}
+D_h=\frac1{R}\sum_{r=1}^{R}100\,\bigl(q^{\text{own}}_{h,r}-q^{\text{shuffled}}_{h,r}\bigr),
+\label{eq:diff}
+\end{equation}
+over the $R=2$ robots with different faults that drove there. It is above 0 if the shuffled errors left more floor dirty.
+How often the robot ran into something is counted beside it and is no part of the floor lost.
+We say that a robot \emph{gave up} if it ran out of time, did not get back, or left out whole passes on more than a tenth of the floor.
+Every missed square of $T$ gets one cause: a whole pass of the brush is missing (\emph{never}), or it lies within 25\cm{} of the outline of $T$ (\emph{edge}) or
+between two lanes (\emph{lanes}).
+
+\section{Protocol and Statistics}
+\label{sec:stats}
+\subsection{Fixed before the main run}
+The plan (\url{study/protocol.json} in the repository) holds every hypothesis, the rule by which it stands or falls, the sentence to
+be written if it falls, all homes, all conditions and the order of the runs. On \val{seal.day} it was sealed together with all files of code
+that the numbers depend on. Their SHA-256 checksums stand in the plan; those of the plan itself and of all code begin with
+\texttt{\val{seal.plan}} and \texttt{\val{seal.code}}. The program refuses to open a home of the main run if any of these files has changed,
+and it writes no report on the main homes before the run is over.
+\when{sealed=again}{A mistake was found later and repaired by the rule below: \val{seal.second why}. This changed
+\texttt{\val{seal.second was}}. The second seal is of \val{seal.second day}, plan \texttt{\val{seal.second plan}}, code \texttt{\val{seal.second code}}. The repair
+was written while the main run was going. We had meant to seal it before we saw a result, but by a slip we had seen that of H8.}
+
+So a reader can check that plan, code and results belong together. That the seal is older than the results is our word: it is commit
+\texttt{\val{seal.commit}} in our own repository, whose history the public copy lacks, and was not registered with a third party.
+
+\subsection{What we had seen before}
+The question comes from \val{dev.n} development homes, the generator's seeds 1 to 10, in which the robot had also been tuned. Table~\ref{tab:before}
+shows what they gave; in \val{dev.houses n} ProcTHOR test houses the first row was \val{dev.houses}. After that we settled the main hypothesis, the wording of H1, H3, H9 and
+H10, the sentences for failure, the map that knows and the start from the middle. Two more changed because of what we had seen: H7 first asked
+that no two conditions change places and then got its margin of 1 point, and H5, that half of the pockets, floor behind a way that is too narrow, open within 3\cm{} of the least
+possible, became a description after \val{H5.seen} had been seen. So the table is where the hypotheses come from, not evidence for them. No main home had been opened. What else we had seen stands in the plan under
+\texttt{seenBefore}: other homes of the generator, the ProcTHOR test houses, one published figure on the validation houses, and, unpacked and deleted before the seal, three files that may give away answers for these.
+
+\begin{table}[t]
+\caption{Seen \emph{before} the plan was sealed: floor lost in \val{dev.n} development homes, in points (medians in brackets). Exploratory.}
+\label{tab:before}
+\centering\footnotesize\setlength\tabcolsep{3pt}
+\begin{tabular}{@{}lrrrcr@{}}
+\toprule
+ & Own & & \multicolumn{3}{c@{}}{Shuffled minus own order} \\
+\cmidrule(l){4-6}
+The robot & order & Shuffled & Mean & 95\pct{} interval & Median \\
+\midrule
+\rows{before}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hypotheses}
+The primary hypothesis, H8, reads: \emph{\val{H8.says}} It holds if the lower end of the 95\pct{} interval of the mean of $D_h$ over the generated
+homes is above 0, which gives chance 2.5\pct{} in the direction we claim. We also say whether it is above 1 point. H8h is the same in ProcTHOR houses. H10 says that behind the filter, too, the order makes a difference, in one direction or the other. The pair with
+the map that knows is described, not tested, and stands beside H8 wherever H8 is given.
+Table~\ref{tab:plan} has the wording of all tests, with their results. H8 is tested alone at 5\pct. Seven
+secondary hypotheses share another 5\pct{} by Holm's method~\cite{holm1979simple}, also if one of them could not be tested. The intervals we
+print are not corrected, so one can leave out 0 while its hypothesis fails. H2, which measure of an error ranks the loss best, and H5 are descriptions. They are not in the table, and what the main run gave for them stands only in \url{study/results/}. H6 is a count.
+
+\subsection{Statistics}
+The home is the unit. For $n$ homes with mean $\bar D$ and standard error $s_D$, we draw $n$ whole homes with replacement 10,000 times. Draw $j$ with mean $\bar D_j$ and standard error $s_j$ gives
+\begin{equation}
+B_j=\bar D+\frac{\bar D-\bar D_j}{\max(s_j,\,s_D/4)}\,s_D,
+\end{equation}
+which is a bootstrap-t~\cite{diciccio1996bootstrap} in which no draw may take its error for less than a quarter of the real one. The
+2.5th and the 97.5th percentile of all $B_j$ are the interval. The chance we give for a difference is twice the share of the $B_j$ on the wrong side of the border; for H4 and H7, which claim that something is small, it is the larger share beyond either border. Two things are called
+\emph{equal} only if the 90\pct{} interval of their difference lies within 1 point of 0. An interval that merely holds 0 is called
+\emph{not decided}. In trials with lopsided made-up losses (\url{test/study.test.js}) our interval is still too sure of itself: it calls a loss
+of one point ``less than one point'' 7 times in 100 with 60 homes and 13 times with 12, instead of 5.
+What is tested is the mean, so it leads. The median stands beside it, and where they part by more than 1 point we say so.
+
+If the main homes differ as much from each other as the development homes, by a standard deviation of \val{dev.spread} points, 60 of them show
+a mean difference of \val{dev.finds} points in 4 of 5 studies.
+\when{look=there}{They differ more, as we knew when the run was going (Section~\ref{sec:rules}): with \val{look.spread} points and \val{look.homes} homes it is about \val{look.finds}.}
+
+\subsection{Rules for the run}
+\label{sec:rules}
+\emph{Known answers first.} An aimless robot in empty rooms and lanes with a known error have to leave the floor that arithmetic says, and in the 787 ProcTHOR test houses with two rooms or more a body as
+wide as a wheelchair has to get into the same kinds of rooms as Sokienah et al.\ found~\cite{sokienah2026wheelchair}. We matched our rule for the start to
+theirs after reading it. If more than ten houses differ, nothing else runs until each is explained.
+\emph{One look.} After 20 homes the program prints the standard deviation of $D_h$ between homes, without the mean or its sign. If it is above 3.9
+points, twice its value, squared, is the new number of homes, up to 120. Up to 5.5 points that makes the standard error half a point.
+\when{look=there}{It printed \val{look.spread}, so there are \val{look.homes} homes, and the standard error to expect is about \val{look.error}.}
+\emph{Unequal size.} If the two errors come out more than 10\pct{} apart in more than a quarter of the homes, H8 is called ``not at equal size''.
+\emph{Crashes.} A home whose runs crash twice, in whatever stage, leaves every stage and is named.
+\emph{Bugs.} If one is found after sealing, the run stops, the repair is described, everything runs again, and both results are published. A bug that touches only the report is repaired, and the report names both codes. Three such faults were found before any result was opened\when{sealed=once}{: wrong numbers of homes in notes, missing medians, and planners not named if H9 fails}\when{sealed=again}{, those named above}. They touch no result, and this paper does not have them.
+\emph{Time.} No stage is stopped because of what it shows. If time runs out, three side stages fall away, in a fixed order.
+
+\subsection{Added while the main run was going}
+\label{sec:added}
+During the main run, one reason being the wide spread that its one look had printed, we looked in other homes for robots that lose much floor. In \val{found.homes} homes that we picked because they are tight, a
+robot with shuffled errors used up its 8 pushes through narrow places beside its dock and went home after \val{found.after} with
+\val{found.left} of the floor left. In twenty more, seeds \val{found.seeds}, named before we drove in them, shuffled minus own order was
+\val{found.mean} points on average (\val{found.interval}; median \val{found.median}; the two part by \val{found.apart} points), from \val{found.range}, and above 0 in all; \val{found.gave}
+robots with shuffled errors gave up, none in own order. Without the limit on pushes the average was \val{found.lifted}. In the home that lost
+most, lifting it did nothing; only with 40 looks around instead of 10 as well did the two robots there clean \val{found.clean}\pct. With both limits raised in
+the five runs that lost most, and the others left as they were, the average was \val{found.both}. For these two averages we had noted no median. So the development homes were mild ones, a few homes may carry the mean of H8, and
+its size may hang on limits of our robot.
+
+All this was known when we fixed what follows. Of the main run we knew only that one figure.
+\when{look=there}{It is \val{look.times} times that of the development homes, so some homes stand far out, to whichever side.}
+The main run was in its second stage, so the runs that decide H8 were already made. Nobody had opened them.
+
+We do not call what we found a bug. The limits do what they are meant to do, are the same in all conditions, and are no part of how floor is
+counted; they are a poor choice in our robot. The code counts a push when it is planned, even if the robot then does not move. In the first home above
+that was not the reason: the robot had moved in most of its pushes. All this is a judgement. Whoever calls it a
+bug would have had to stop the run and start again.
+
+So the main run went on, and it alone decides the hypotheses. On \val{added.day} we committed what three added runs are and what we write for either answer
+(\url{study/added.json}, commit \texttt{\val{added.commit}}, again our word). They drive the sealed
+code in the same homes (i)~without the limit on pushes; (ii)~in the generated homes only, as a \emph{patient} robot, without it and with 40 looks around, the one number we had tried;
+(iii)~unchanged, with the map that knows in the ProcTHOR houses, where the plan does not try it. In (i) and (ii) the robot that makes the recording is
+changed as well, so in some homes the errors themselves are others than in the main run.
+\when{added=none}{These runs are announced and not reported yet.}
+\when{due=some}{Not reported yet: \val{added.due}.}
+\when{broken=yes}{\val{added.broken}.}
+
+\subsection{What would refute us}
+\label{sec:refute}
+If H8 fails, the claim is withdrawn everywhere, in the abstract as well; if only H8h fails, it stands with that restriction. More would weaken it, though these are not rules of the plan: (a)~If the
+errors in their own order cost as much as the shuffled ones, but both more than by place, then what protects a robot is that an error stays
+where it was made. (b)~If soft seams take away most of what blocks cost, jumps are to blame and not lost memory. (c)~If the difference is gone
+at equal size, without the robots that gave up, or after a start from the middle, it was made by one of these. (d)~A real robot on which the
+two orders do the same, which we have not tried, would refute any use of this beyond the simulator.
+
+\section{Results}
+\when{shared=unlike}{\textbf{Before anything else:} \val{shared.other} of \val{shared.n} runs that an added run shares with the main run, and that should be the same to the last digit, came out otherwise. \val{shared.why}.}
+\when{kind=exploratory}{\textbf{These are not the results of the study.} This build shows development homes, to try the scripts with.}
+The numbers come from code \texttt{\val{run.code}} and Node \val{run.node}.
+\when{report=again}{After a repair the report was written again from the same runs, by code \texttt{\val{run.told}}. The first report is published beside it (\url{study/results/first-report.md}).}
+\when{crashed=some}{These homes crashed twice and are left out everywhere: \val{run.crashed}.}
+\when{pieces=some}{These parts of a stage without homes crashed twice and are missing there: \val{run.pieces}.}
+\when{late=some}{These crashed twice in an added run and are left out there: \val{added.crashed}.}
+\when{stages=some}{These stages of the plan have not been calculated: \val{run.waiting}.}
+\when{answers=there}{The known answers came first: \val{answers.same} of \val{answers.houses} houses gave the published one.}
+\when{answers=missing}{The check against known answers is not part of this build.}
+\when{again=same}{A second program, in another language and from the words of the plan, came to the same verdicts.}
+\when{again=other}{A second program, in another language and from the words of the plan, came to the same verdicts with the same draws of homes, and with its own to another one for \val{again.other}.}
+\when{again=missing}{The verdicts have not been calculated a second time yet.}
+\when{close=some}{With other draws of homes these change, so they are too close to call: \val{close.list}.}
+\when{sealed=again}{At first the second program called three runs faulty, as it held errors under 0.5\cm{} for impossible unless a robot is told its true place.
+Behind a filter there are such errors, so we lowered the limit there, after the run.}
+
+\when{maps=there}{%
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{maps}
+\caption{One home twice: the first of the list (seed \val{maps.home}), first robot, not a chosen one. The planner believes every position.
+Told its true place, the robot left \val{maps.told} dirty; finding its place itself, \val{maps.finds}. Not counted is floor where a round robot
+does not fit, or only now and then. Each plan is \val{maps.wide}\,m wide. Simulated.}
+\label{fig:maps}
+\end{figure}}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{chain}
+\caption{The same errors, put together in different ways, in \val{main.n} generated homes. Floor lost against a robot told its true place, one mark per home, the mean over its two robots; the cross is the mean
+with its 95\pct{} interval. The first row is the robot that made the recording, all others get its errors from outside. ``Error'' is the root mean square in place, ``per m'' that of its change over one metre. Simulated.}
+\label{fig:chain}
+\end{figure*}
+
+\begin{table}[t]
+\caption{The three answers: floor lost in \val{main.n} generated homes, in points (medians in brackets, $^{c}$ if over a point away). \when{kind=exploratory}{Exploratory.}}
+\label{tab:three}
+\centering\footnotesize\setlength\tabcolsep{1.9pt}
+\begin{tabular}{@{}lrrrcr@{}}
+\toprule
+ & Own & & \multicolumn{3}{c@{}}{Shuffled minus own order} \\
+\cmidrule(l){4-6}
+The robot & order & Shuffled & Mean & 95\pct{} interval & Median \\
+\midrule
+\rows{three}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Does the order matter?}
+\emph{A planner that believes every position (H8).} Shuffled minus own order: \val{main.long}, see Table~\ref{tab:three}. \when{maps=there}{Fig.~\ref{fig:maps} shows one home.}
+Fig.~\ref{fig:chain} has the steps between. The difference was above 0 in \val{main.above} homes and ran from
+\val{main.range} points. Of the robots, \val{gave.shuffled} gave up with shuffled errors and \val{gave.own} in own order.
+\when{steady=close}{Without them the difference is \val{main.steady}.}
+\when{steady=parts}{Without them the difference is \val{main.steady}, so they move it by more than a point.}
+\when{limit parts=yes}{Without the limit on pushes it was \val{lifted.long}.}
+\when{patience parts=yes}{In the patient robot it was \val{patient.long}.}
+\when{H8=holds}{\textbf{H8 holds:} the errors of the robot's own scan matcher cost more floor when their order is shuffled.}
+\when{H8=reversed}{\textbf{H8 fails.} ``\val{H8.fails}'' Here it points the other way: shuffled errors cost less. The interval is \val{main.wide} points wide.}
+\when{H8=equal}{\textbf{H8 fails.} ``\val{H8.fails}'' The interval is \val{main.wide} points wide, and that of 90\pct{} lies within a point of 0, so by the rule of the plan the two orders cost the same.}
+\when{H8=open}{\textbf{H8 fails.} ``\val{H8.fails}'' More exactly, we could not show that they cost more. The interval is \val{main.wide} points wide and holds 0, which does not show that the order makes no difference.}
+\when{H8 close=yes}{This verdict is too close to call: with other draws of homes for the interval it changes.}
+\when{point=above}{The whole interval lies beyond 1 point.}
+\when{point=under}{The difference is under a point: its 90\pct{} interval lies within 1 point of 0.}
+\when{point=across}{The interval does not lie beyond 1 point as a whole.}
+\when{middle=few}{Fewer than two homes in three go the way of this mean: \val{main.along}.}
+\when{middle=thin}{Some homes make most of this mean: the median is less than half of it.}
+\when{size=same}{The two errors came out more than a tenth apart in \val{size.unequal} homes; the plan allows for a quarter of them.}
+\when{size=unequal}{This is \textbf{not at equal size}: the two errors came out more than a tenth apart in \val{size.unequal} homes.}
+The recorded errors were \val{recorded.homes}\when{two=there}{, and \val{recorded.houses} in the ProcTHOR houses}.
+Over \val{size.runs} runs, the difference and the size of the recorded error correlate by \val{size.goes}.
+\when{little=there}{Looked at afterwards, the difference is \val{slight.gap} points in the \val{slight.n} homes where they were under 3\cm{} on average.}
+\when{reach=ours}{\when{two=there}{Houses that others made do not confirm H8: there the difference is \val{houses.short}.}}
+\when{reach=neither}{\when{two=there}{Houses that others made do not support the claim either: there the difference is \val{houses.short}.}}
+\when{reach=ours}{\when{houses limit parts=yes}{Without the limit on pushes it is \val{lifted.houses} there.}}
+\when{reach=neither}{\when{houses limit parts=yes}{Without the limit on pushes it is \val{lifted.houses} there.}}
+
+\emph{The same with a map that knows how big the errors are.} Shuffled minus own order: \val{known.long}.
+\when{map=more}{Here shuffled errors cost more.}
+\when{map=less}{Here shuffled errors cost less.}
+\when{map=equal}{Here the order makes no difference worth a point.}
+\when{map=open}{Here it is not decided whether the order matters.}
+\when{map small=yes}{The difference is under a point.}
+With this map \val{gave.shuffled, known} robots gave up with shuffled errors and \val{gave.own order, known} in own order; without them the difference is \val{known.steady}.
+\when{cut=smaller}{The difference is smaller than for the first robot, by \val{cut.long}. So much is the price of a map that does not know how wrong the robot is, and not of the order alone.}
+\when{cut=turned}{So knowing the size turns the difference round; the first less this one is \val{cut.long}.}
+\when{cut=larger}{The difference is larger than for the first robot; the first less this one is \val{cut.long}.}
+\when{cut=other}{The first difference less this one is \val{cut.long}.}
+\when{cut=same}{Knowing the size does not change the difference by a point: the first less this one is \val{cut.long}.}
+\when{cut=open}{Whether knowing the size changes the difference is not decided: the first less this one is \val{cut.long}.}
+With this map the robot ran into something \val{bumps.own, known} times per run in own order and
+\val{bumps.shuffled, known} times shuffled, against \val{bumps.own} and \val{bumps.shuffled} times without.
+\when{bumps=more}{That is \val{bumps.times} times as often, so we do not call this map better.}
+
+\emph{The same behind a Kalman filter (H10).} Shuffled minus own order: \val{filter.long}.
+\when{filter=less}{\textbf{H10 holds}, and the errors in their \emph{own} order are the ones that cost more here.}
+\when{filter=more}{\textbf{H10 holds:} behind the filter shuffled errors cost more.}
+\when{filter=alone}{\textbf{H10 fails.} ``\val{H10.fails}'' The interval leaves out 0 by itself, but not after correcting for seven tests, so we do not count it.}
+\when{filter small=yes}{The difference is under a point.}
+\when{filter=equal}{\textbf{H10 fails.} ``\val{H10.fails}'' It does lie there, so there is no effect worth a point.}
+\when{filter=open}{\textbf{H10 fails.} ``\val{H10.fails}'' It does not lie there.}
+\when{H10 close=yes}{This verdict is too close to call.}
+Behind the filter \val{gave.shuffled, filter} robots gave up with shuffled errors and \val{gave.own order, filter} in own order; without them the difference is \val{filter.steady}.
+This compares errors of unequal size: behind the filter they are \val{cm.own, filter}\cm{} big in their own order and
+\val{cm.shuffled, filter}\cm{} shuffled, against \val{cm.own} and \val{cm.shuffled}\cm{} without it (Table~\ref{tab:causes}).
+
+\subsection{Could something else explain it?}
+
+\begin{table}[t]
+\caption{Stricter looks at H8: shuffled minus own order. $^{c}$ As in Table~\ref{tab:three}. \when{kind=exploratory}{Exploratory.}}
+\label{tab:strict}
+\centering\footnotesize\setlength\tabcolsep{3.6pt}
+\begin{tabular}{@{}L{3.7cm}rrcr@{}}
+\toprule
+ & Homes & Points & 95\pct{} interval & Median \\
+\midrule
+\rows{strict}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:strict} takes away, one after the other, what could have made the difference instead of the order.
+The second row keeps only homes where the two errors came out within a tenth of each other, the third only homes where an error in own order, on coming back to a
+place, differed at least half as much as between any two moments. \when{filters=all}{All homes pass both, so these two rows are the main result again.}
+All bare floor counts the floor behind ways that are too narrow as well. In the last two rows the slower robot is behind, too: a run took
+\val{minutes.shuffled} minutes with shuffled errors and \val{minutes.own} in own order.
+\when{strict=all}{In every row the interval leaves out 0, on the same side as the main result.}
+\when{strict=some}{\textbf{The main result does not survive all of it.} The interval holds 0, or lies on the other side, in: \val{strict.not}.}
+\when{strict=none}{As the main result does not leave out 0, there is nothing to defend here; the rows are for the record.}
+
+\emph{Place.} Errors in their own order minus the same by place: \val{place.long}.
+\when{place=more}{That an error does not come back where it was made costs floor, and this has nothing to do with shuffling.}
+\when{place=more}{\when{H8=equal}{Together with the two orders costing the same, this says that what protects a robot is that an error stays where it was made, and not its order in time.}}
+\when{place=less}{Tied to a place the errors cost more than in their own order.}
+\when{place=equal}{Whether an error stays where it was made makes no difference worth a point.}
+\when{place=open}{Whether it matters that an error stays where it was made is not decided.}
+By place minus the robot that finds its place itself: \val{loop.long}.
+\when{loop=equal}{What only the live robot does, learning and refusing looks, adds nothing worth a point.}
+\when{loop=more}{The live robot loses less than its errors do from outside, so its own loop protects it.}
+\when{loop=less}{The live robot loses more than its errors do from outside.}
+\when{loop=open}{What the live robot's own loop adds is not decided.}
+
+\emph{Jumps.} Hard seams minus soft ones, blocks of 5\,s: \val{seams.long}.
+\when{seams=more}{A part of what blocks cost comes from the jumps between them.}
+\when{seams=less}{Soft seams cost more than hard ones, so jumps are not to blame.}
+\when{seams=equal}{The jumps between blocks cost nothing worth a point.}
+\when{seams=open}{What the jumps cost is not decided.}
+\when{two=there}{In the ProcTHOR houses it is \val{seams.houses}.}
+\when{jumps=most}{That is more than half of what blocks of 5\,s cost beyond own order: jumps, and not lost memory, are to blame for most of it.}
+\when{jumps=maybe}{On average it is more than half of what blocks of 5\,s cost beyond own order, so jumps may be to blame for most of that.}
+
+\emph{Time.} With errors in their own order a robot drove \val{time.own} times as long as the recorded one, with shuffled errors \val{time.shuffled} times. In the median run, the robot with the errors in their own order was 10\cm{} from where the recorded one had been at that moment after \val{time.astray}\,s.
+
+\when{rates=there}{\emph{How often noise is drawn.} Described, not tested: in \val{rate.n} homes white noise of 3\cm{} for $x$ and $y$ each cost the first robot
+\val{rate.look} points if it was new at every look, \val{rate.half} every half second, \val{rate.second} every second, and \val{rate.metre}
+once a metre.}
+
+\when{harm=map}{\emph{Where the harm is done.}}
+\when{harm=maybe}{\emph{Where the harm is done.}}
+\when{harm=open}{\emph{Only the steering wrong.}}
+\when{harm=map}{Described, not tested: in \val{steer.n} homes errors of 3\cm{} for $x$ and $y$ each cost the first robot \val{steer.white, own map} points if they were new at every look and \val{steer.slow, own map} if they were slow (over 60\,s). If only its steering was wrong and it drew its map from true positions, that was \val{steer.white} and \val{steer.slow}. So more than half of what errors cost that are new at every look comes by way of the map.}
+\when{harm=maybe}{Described, not tested: in \val{steer.n} homes errors of 3\cm{} for $x$ and $y$ each cost the first robot \val{steer.white, own map} points if they were new at every look and \val{steer.slow, own map} if they were slow (over 60\,s). If only its steering was wrong and it drew its map from true positions, that was \val{steer.white} and \val{steer.slow}. So in \val{steer.map} homes more than half of what errors cost that are new at every look came by way of the map. For the mean this is not decided, because a few homes stand far out.}
+\when{harm=open}{Described, not tested: in \val{steer.n} homes errors of 3\cm{} for $x$ and $y$ each cost the first robot \val{steer.white, own map} points if they were new at every look and \val{steer.slow, own map} if they were slow (over 60\,s). If only its steering was wrong and it drew its map from true positions, that was \val{steer.white} and \val{steer.slow}. So the map is not where most of the harm is done.}
+\when{driven=there}{When a finished way was driven again with such errors put in and a true map, those new at every look left out \val{driven.white}\pct{} of the floor and slow ones \val{driven.slow}\pct.}
+
+\subsection{Which floor is it?}
+\begin{table}[t]
+\caption{Missed floor by cause, errors, and hits per run. \when{kind=exploratory}{Exploratory.}}
+\label{tab:causes}
+\centering\footnotesize\setlength\tabcolsep{3.4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Edge & Lanes & Never & Error & Fit & Head. & Hits \\
+\midrule
+\rows{causes}
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\footnotesize Means over homes, causes in points. Error: root mean square in place, in cm. Fit: the same after laying one way over the
+other as well as it goes. Head.: error in heading, in degrees. Hits: how often the robot ran into something.}
+\end{table}
+
+Table~\ref{tab:causes} splits the missed floor. For the planner that believes every position, shuffled minus own order is, in points, \val{gap.edge} along edges, \val{gap.lanes} between lanes, and \val{gap.never} where a whole pass is missing.
+\when{where=edge}{So \val{gap.part} of the difference lies along edges.}
+\when{where=lanes}{So most of the difference lies between lanes.}
+\when{where=never}{So most of the difference is floor where the robot never went.}
+\when{where=mixed}{So no single cause makes more than half of the difference.}
+\when{where=nowhere}{The interval of the main difference holds 0, so its parts say little.}
+\when{steady=parts}{Without the robots that gave up \val{gap.edge, calm} are along edges.}
+\when{two=there}{In the ProcTHOR houses it is \val{gap.edge, houses} along edges and \val{gap.never, houses} where a whole pass is missing.}
+On its own map, walls seem nearer than to the robot told its true place, by \val{near.own}\cm{} in own order and by \val{near.shuffled}\cm{} shuffled. If a robot kept that much away from every edge, shuffled minus own order would by arithmetic be \val{near.said}
+points there; measured were \val{near.found}. As far as the two agree, this accounts for the strips. It does not predict them, because the robot steers by the same map.
+
+\subsection{Other homes, other planners}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{pairs}
+\caption{Shuffled minus own order, one mark per home; the cross is the mean with its 95\pct{} interval. Right of 0 shuffled errors cost more.
+\when{knowing=missing}{The map that knows was not tried in ProcTHOR houses.}
+Simulated.}
+\label{fig:pairs}
+\end{figure}
+
+\when{houses=missing}{Houses that others made are not part of this build.}
+\when{two=there}{\emph{ProcTHOR houses (H8h).} Shuffled minus own order, every position believed: \val{houses.long}, above 0 in \val{houses.above} houses.}
+\when{houses limit parts=yes}{Without the limit on pushes it was \val{lifted.houses}.}
+\when{houses=holds}{\textbf{H8h holds.}}
+\when{houses=alone}{\textbf{H8h fails.} ``\val{H8h.fails}'' The interval leaves out 0 by itself, but not after correcting for seven tests, so we do not count it.}
+\when{houses=reversed}{\textbf{H8h fails.} ``\val{H8h.fails}'' There shuffled errors cost less.}
+\when{houses=equal}{\textbf{H8h fails.} ``\val{H8h.fails}'' There the two orders cost the same within a point.}
+\when{houses=open}{\textbf{H8h fails.} ``\val{H8h.fails}''}
+\when{houses small=yes}{The difference is under a point.}
+\when{houses middle=few}{Fewer than two houses in three go the way of this mean.}
+\when{houses middle=thin}{Some houses make most of this mean: the median is less than half of it.}
+\when{H8h close=yes}{This verdict is too close to call.}
+\when{two=there}{In these houses \val{gave.own, houses} robots gave up in own order and \val{gave.shuffled, houses} shuffled.}
+\when{houses steady=close}{Without them the difference is \val{houses.steady}.}
+\when{houses steady=parts}{Without them the difference is \val{houses.steady}, so they move it by more than a point. That leaves \val{houses.left}; \val{houses.out}.}
+\when{two=there}{Behind the filter the difference is \val{houses.filter}, and \val{houses.filter, steady} without the robots that gave up, see Fig.~\ref{fig:pairs}.}
+\when{knowing=missing}{\when{two=there}{The map that knows was not tried here, so of the three answers only two are known for these houses.}}
+\when{knowing=there}{With the map that knows, in the added run~(iii) and only described, it is \val{houses.known}, and \val{houses.known, steady} without the robots that gave up; the first less this one is \val{houses.cut}, with all robots.}
+\when{houses map=more}{Here shuffled errors cost more.}
+\when{houses map=less}{Here shuffled errors cost less.}
+\when{houses map=equal}{Here the order makes no difference worth a point.}
+\when{houses map=open}{Whether the order matters with it is not decided.}
+\when{knowing=there}{With it the robot ran into something \val{bumps.own order, known, houses} times per run in own order and \val{bumps.shuffled, known, houses} times shuffled, against \val{bumps.own order, houses} and \val{bumps.shuffled, houses}.}
+\when{shared=same}{The \val{shared.n} runs that are in the main run, too, came out the same to the last digit.}
+\when{others=there}{The lower rows of the figure show two simpler planners written for this study: \emph{snake}, which drives lanes, and one after BA$^{*}$~\cite{viet2013online}. They share the map and the laser with the first, so the three are not independent witnesses, and they ran without the filter and the map that knows. In the generated homes \val{others.gave} gave up with shuffled errors. Without them the difference is \val{others.calm} points.}
+\when{others=missing}{Two simpler planners that the plan also has are not part of this build.}
+
+Table~\ref{tab:plan} has every test.
+\when{fallen=some}{\val{fallen.list}.}
+\when{turns=some}{We looked afterwards what single homes do. Without one of them the answer turns for \val{turns.list}. The verdicts stay as they are.}
+\when{H4=far}{H4 asks for an interval within 1 point on either side of 0 and fails on the far side: by its interval, finding its place cost at most \val{H4.most} points.}
+\when{told=gave}{In \val{stuck.home} a robot that was told its true place gave up after \val{stuck.after} minutes and left \val{stuck.left} of the floor. So every other robot looks better there, which makes the lone marks far to the left in Fig.~\ref{fig:chain}. H8 does not use that robot.}
+The sentence beside one that fails is the plan's word for word, with its margins put in as numbers\when{quoted=yes}{, as are those in quotation marks above}.
+
+\begin{table*}[t]
+\caption{All tests of the plan, in its own words\when{kind=exploratory}{ (development homes, exploratory)}}
+\label{tab:plan}
+\centering\scriptsize\setlength\tabcolsep{4pt}
+\begin{tabular}{@{}lL{6.3cm}rcrrrL{5cm}@{}}
+\toprule
+ & Hypothesis & Found & Interval & Median & Homes & Chance & What the plan says then \\
+\midrule
+\rows{plan}
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\textwidth}{\footnotesize Unless a row says otherwise, it is about generated homes, our own planner and the senses of
+Table~\ref{tab:senses}. Found, interval and median are points of floor. H10 is own order minus shuffled, the reverse of the text. The interval is of 95\pct{} and not corrected, where marked $\dagger$ of 90\pct. H4 holds only if its interval lies within 1 point of 0 on both sides; the upper end is the most that finding its place may cost. Chance: for H8 by itself, for the
+others after Holm. H9 gives the figures of the planner that came nearest to failing, H7 those of the condition with the largest difference, but the chance of the one nearest to failing\when{mujoco=fails}{ (Section~\ref{sec:limits})}. H1, H3 and H9 have one robot in each home; H1 holds it against the one with the same faults that finds its place itself. ``Brains'' are planners. MuJoCo~\cite{todorov2012mujoco} is a second simulator, for the body and the laser. H6 is a side question, about floor behind narrow ways.}
+\end{table*}
+
+% What the map that knows gives in the houses stands in the section before.
+\when{lifted=there}{\subsection{The added runs}\label{sec:later}}
+\when{lifted=missing}{\when{patient=there}{\subsection{The added runs}}}
+\when{lifted=there}{\emph{No limit on pushes.} In the generated homes, every position believed, shuffled minus own order is \val{lifted.long}.}
+\when{limit=both}{The interval lies above 0, so the direction does not hang on that limit.}
+\when{limit small=yes}{The difference is under a point.}
+\when{limit=with}{\when{riddle=no}{The interval does not lie above 0: \textbf{the main claim was seen only in a robot that gives up after 8 pushes.}}}
+\when{riddle=yes}{The interval does not lie above 0: \textbf{without this limit the main claim was not seen.}}
+\when{limit=without}{The interval lies above 0. But the main run alone decides H8, and there it failed.}
+\when{limit=neither}{Here, too, the interval does not lie above 0.}
+\when{limit parts=yes}{The two means part by more than a point, so both stand wherever we give the size of H8.}
+\when{limit parts=no}{The two means part by no more than a point.}
+\when{lifted=there}{Home by home, the main run less this one is \val{lifted.less} (Table~\ref{tab:added}).}
+\when{limit less=more}{So much the limit adds to the difference.}
+\when{limit less=less}{So much the limit takes off the difference.}
+\when{limit less=equal}{So the limit changes nothing worth a point.}
+\when{limit less=open}{Whether the limit changes the difference is not decided.}
+\when{lifted=there}{With shuffled errors \val{lifted.gave shuffled} robots gave up, against \val{gave.shuffled} in the main run, and in own order \val{lifted.gave own} against \val{gave.own}.}
+
+\when{houses limit parts=yes}{In the ProcTHOR houses the difference without the limit is \val{lifted.houses}, against \val{houses.short} in the main run: more than a point apart.}
+\when{houses limit parts=no}{In the ProcTHOR houses the difference without the limit is \val{lifted.houses}, against \val{houses.short} in the main run: no more than a point apart.}
+\when{houses limit=both}{The interval lies above 0, so there the direction does not hang on the limit.}
+\when{houses limit small=yes}{The difference is under a point.}
+\when{houses limit=with}{The interval does not lie above 0: \textbf{in these houses the difference was seen only in a robot that gives up after 8 pushes.}}
+\when{houses limit=without}{The interval lies above 0. But the main run alone decides H8h, and there it failed.}
+\when{houses limit=neither}{The interval does not lie above 0.}
+\when{limit rest=same}{The pairs behind the filter and with the map that knows, described only, come out as they do with the limit, where both were driven: the means part by no more than a point, and the intervals lie on the same side of 0.}
+\when{limit rest=others}{Of the pairs that are described only, some come out otherwise, by more than a point or on another side of 0: \val{lifted.others}.}
+
+\when{patient=there}{\emph{The patient robot.} In the generated homes, every position believed, shuffled minus own order is \val{patient.long}.}
+\when{patience=both}{\when{riddle=no}{The interval lies above 0, so the direction does not hang on giving up this early.}}
+\when{riddle=yes}{The interval lies above 0. So without the limit on pushes the claim was not seen, and with 40 looks around as well it was: \textbf{we cannot say what it hangs on.}}
+\when{patience small=yes}{The difference is under a point.}
+\when{patience=with}{The interval does not lie above 0: \textbf{shuffled errors cost more only in a robot that gives up.}}
+\when{patience=without}{The interval lies above 0. But the main run alone decides H8, and there it failed.}
+\when{patience=neither}{Here, too, the interval does not lie above 0.}
+\when{patience parts=yes}{Its mean parts from that of the main run by more than a point.}
+\when{patience parts=no}{Its mean parts from that of the main run by no more than a point.}
+\when{patient=there}{Home by home, the main run less this one is \val{patient.less}.}
+\when{patience less=more}{So much giving up early adds to the difference.}
+\when{patience less=less}{So much giving up early takes off the difference.}
+\when{patience less=equal}{So giving up early changes nothing worth a point.}
+\when{patience less=open}{Whether giving up early changes the difference is not decided.}
+\when{patient=there}{With shuffled errors \val{patient.gave shuffled} of these robots gave up, in own order \val{patient.gave own}. The 90 minutes ran out in \val{patient.late} runs, against \val{main.late} in the main run. The floor that the robot of the main run left, less what this one left, is \val{patient.saved shuffled} points with shuffled errors and \val{patient.saved own} in own order; above 0 the patient one did better.}
+\when{tired shuffled=yes}{With shuffled errors patience has its price: this robot left more floor than the other.}
+\when{tired own=yes}{In own order patience has its price: this robot left more floor than the other.}
+
+\when{lifted=there}{\addedtable}
+\when{lifted=missing}{\when{patient=there}{\addedtable}}
+
+\section{Discussion}
+\when{firm=yes}{In this simulator the size of the position errors does not settle how much floor a robot leaves dirty. If the planner believes every position, the same errors cost more once they are shuffled. That is one answer of three.}
+\when{firm=no}{If the planner believes every position, the same errors cost more once they are shuffled. But this does not stand without a restriction.}
+\when{H8=reversed}{We expected the same errors to cost more when shuffled, and they cost less. What we saw in the development homes did not come back.}
+\when{H8=equal}{We expected the same errors to cost more when shuffled, and they cost the same within a point. What we saw in the development homes did not come back.}
+\when{H8=open}{We expected the same errors to cost more when shuffled, and could not show it. We cannot say either that the order does not matter: the interval is too wide.}
+\when{steady=parts}{Without the robots that gave up this difference is \val{main.steady}.}
+\riders
+\when{reach=neither}{\when{two=there}{Houses that others made do not support the claim either: there the difference is \val{houses.short}.}}
+\when{reach=neither}{\when{houses limit parts=yes}{Without the limit on pushes it is \val{lifted.houses} there.}}
+\when{houses small=yes}{In the ProcTHOR houses the first difference is under a point.}
+\when{houses middle=few}{In the ProcTHOR houses fewer than two in three go the way of the mean.}
+\when{houses middle=thin}{In the ProcTHOR houses some make most of the mean.}
+\when{houses=holds}{\when{houses steady=parts}{In the ProcTHOR houses, without the robots that gave up, it is \val{houses.steady}.}}
+\when{houses limit=with}{In the ProcTHOR houses the first difference was seen only in a robot that gives up after 8 pushes.}
+\when{houses limit small=yes}{In the ProcTHOR houses the first difference is under a point without the limit on pushes.}
+\when{H8h close=yes}{The verdict on the ProcTHOR houses is too close to call.}
+\when{map=more}{With a map that knows how big the errors are, shuffled errors cost more.}
+\when{map=equal}{With a map that knows how big the errors are, there is no difference worth a point.}
+\when{map=less}{With a map that knows how big the errors are, shuffled errors are the cheaper ones.}
+\when{map=open}{With a map that knows how big the errors are, the question is open.}
+\when{map small=yes}{That difference is under a point.}
+\when{cut=smaller}{Knowing the size takes away a part of the first difference.}
+\when{filter=less}{Behind a filter that takes errors for independent, shuffled ones do less harm than those in their own order: it averages out what is independent and cannot see what lasts.}
+\when{filter=more}{Behind a filter that takes errors for independent, shuffled ones cost more, although it makes them smaller.}
+\when{filter=alone}{Behind a filter that takes errors for independent, what we found does not outlast the correction for seven tests.}
+\when{filter small=yes}{That difference is under a point.}
+\when{filter=equal}{Behind a filter that takes errors for independent, there is no difference worth a point.}
+\when{filter=open}{Behind a filter that takes errors for independent, we cannot say which order costs more.}
+\when{H10 close=yes}{The verdict on the filter is too close to call.}
+None of this forecasts what a vacuum loses. The robot whose errors these are lost \val{live.loss} points.
+
+\emph{Why?} \when{H8=holds}{\when{where=edge}{The floor along edges makes \val{gap.part} of the difference in the generated homes\when{two=there}{ and \val{gap.part, houses} in the ProcTHOR houses}, and we read that part like this. An error that changes slowly moves a wall on the map and the robot by nearly the same amount, so the
+distance between them stays right. An error that is new at every look scatters the hits of a wall over a band. The robot keeps its distance from the nearest of them, and so it stays away from the real wall. \when{cut=smaller}{Knowing how wide the band is brings the wall back
+together, in part.} This is our reading of the numbers above, not a separate test.}}
+\when{H8=holds}{\when{where=lanes}{The floor that makes the difference lies between lanes, not along edges as in the development homes. Our explanation for those, walls that seem nearer than they are, does not cover it.}}
+\when{H8=holds}{\when{where=never}{The floor that makes the difference was never visited: the shuffled errors kept the robot out of places or made it give up. This is not what we saw in the development homes. It is what we had seen in the further homes of Section~\ref{sec:added}. \when{lifted=there}{Section~\ref{sec:later} says how much of it goes away if the robot gives up later.}}}
+\when{H8=holds}{\when{where=mixed}{No single cause stands out, and we have no explanation to defend.}}
+\when{H8=reversed}{We have no explanation that was written down before, and offer none as a finding.}
+\when{H8=equal}{There is no difference to explain.}
+\when{H8=open}{Without a difference that we can show there is nothing to explain.}
+
+\emph{What follows for tests in simulation?}
+We speak only of an error that is new five times a second and reaches the planner without a filter.
+\when{firm=yes}{Whoever adds such an error tests something else than a robot that is as wrong as that but in a lasting way. In our homes it made a planner that believes every position look worse than the errors of a scan matcher do. It helps to say how often an error is drawn and how one follows another, not only how big it is, and what the planner does with a position before it uses it.}
+\when{firm=no}{In our homes it made a planner that believes every position look worse than the errors of a scan matcher do, with the restrictions above. We would recommend no more than to say how often an error is drawn.}
+\when{H8=reversed}{In our homes it made a planner that believes every position look better than the errors of a scan matcher do. We would recommend no more than to say how often an error is drawn.}
+\when{H8=equal}{For our planner it gave nearly the same loss of floor as the errors of a scan matcher in their own order.}
+\when{H8=open}{From this result there is nothing that we would recommend.}
+\when{reach=ours}{All this holds for our homes only.}
+\when{reach=ours}{\when{houses=reversed}{In the ProcTHOR houses the difference is \val{houses.short} and points the other way.}}
+\when{reach=ours}{\when{houses=equal}{In the ProcTHOR houses the difference is \val{houses.short}: within a point the two orders cost the same.}}
+\when{reach=ours}{\when{houses=alone}{In the ProcTHOR houses the difference is \val{houses.short} and does not outlast the correction for seven tests.}}
+\when{reach=ours}{\when{houses=open}{In the ProcTHOR houses the difference is \val{houses.short} and not decided.}}
+\when{reach=ours}{\when{houses limit parts=yes}{Without the limit on pushes it is \val{lifted.houses} there.}}
+\when{reach=ours}{\when{houses=missing}{No others were tried here.}}
+\when{reach=theirs}{In the ProcTHOR houses shuffled errors did cost more. The main hypothesis was not about them, and it does not come back through them.}
+
+\section{Threats and Limits}
+\label{sec:limits}
+\emph{Everything is simulated.} No real robot has driven for this. The second simulator, MuJoCo, checks the body and the laser, not the matcher and not the planner.
+\when{mujoco=fails}{That check did not pass (H7).}
+\when{mujoco=fails}{In \val{mujoco.n} homes the robot in MuJoCo cleaned more floor by \val{mujoco.perfect} points if it was told its place, \val{mujoco.white} under white noise, and \val{mujoco.scan} if it found its place itself, with 90\pct{} intervals. We had allowed 2 points to either side, and take these differences as the error of our simulator.}
+\when{mujoco=holds}{In \val{mujoco.n} homes the robot in MuJoCo cleaned more floor by \val{mujoco.perfect} points if it was told its place, \val{mujoco.white} under white noise, and \val{mujoco.scan} if it found its place itself, with 90\pct{} intervals. That is within the 2 points to either side that we had allowed (H7).}
+\when{mujoco=missing}{It has not been tried for this paper.}
+
+\emph{Both sides get their errors from outside.} The errors of a real robot answer to what it does: where it drives, what it sees, which looks it refuses. Ours do not, in either order. The step from the live robot to its errors by place prices this as a whole.
+
+\emph{One way of finding one's place, one laser.} The recorded errors come from one scan matcher, which we wrote, without a loop closure of the kind large mapping systems have. With other errors the difference will have another size and perhaps another sign.
+
+\emph{Our own planner and its maps.} The planner was tuned in the ten development homes, under white noise among others. One whose lanes overlap, or that drives farther from walls, would lose floor elsewhere. Its map keeps single hits, and it keeps its distance from the nearest one. A map that averages hits and misses may lose less to errors that scatter; we have not tried one. The map that knows gathers hits from nine squares only, less than its width $b$ allows if errors are some centimetres big.
+
+\emph{It gives up.} Our robot stops after 8 pushes and 10 looks around. Shuffled errors draw narrow places where there
+are none and can use this up early, with most of the floor left. In the twenty homes of Section~\ref{sec:added} one home alone makes \val{found.part} of the \val{found.mean} points. With other limits our means may be others\when{lifted=there}{\when{patient=there}{; Section~\ref{sec:later} says by how much for two}}. Others run out of the 90 minutes. In the generated homes these are \val{late.shuffled} of those that gave up with shuffled errors\when{others=there}{, and \val{late.others}}.
+\when{two=there}{In the ProcTHOR houses they are \val{late.shuffled, houses} with shuffled errors and \val{late.own, houses} in own order, and \val{late.told, houses} robots that were told their true place ran out of time there, too.} This limit we have not changed, so we cannot say how big the differences are without it.
+
+\emph{A plain filter.} Ours has two numbers for its uncertainty, starts at the true place, and is told the size of the errors, which a real one has to guess. One that also models slow errors might do better with those in their own order.
+
+\section{How to Repeat It}
+\label{sec:repeat}
+Code, plan, our homes and this paper are in one repository under the MIT licence: \url{https://github.com/ilniczak/flatbot-simm}. The ProcTHOR houses
+are the Allen Institute for AI's (Apache~2.0). It needs Node 20.12 or newer, MuJoCo for H7, Python with numpy, and \TeX{} with \texttt{rsvg-convert}.
+
+\begin{footnotesize}
+\begin{verbatim}
+node study/run.mjs --full
+node study/added.mjs push-limit
+python3 study/recheck.py study/out/full > again.txt
+node docs/paper/build.mjs study/out/full \
+     --added study/out/added --recheck again.txt
+\end{verbatim}
+\end{footnotesize}
+The first line refuses to start if a sealed file has changed, fetches the ProcTHOR houses, and took ours 12 hours on four threads.
+The second makes an added run; the others are \texttt{patient} and \texttt{houses-known}. The third calculates the verdicts again. The same code and homes give the same bytes. What each robot did in each home of our run is in \url{study/results/}, with the stages that this paper leaves out: the noise of other papers, noise that only the planner gets, other senses. The last
+writes every measured number, table and figure, picks the sentences by the verdicts, and refuses other results.
+
+\section*{Who Did What}
+Dominik Ilnicki started the project and leads it. He decided that it should become a study with an answer of its own, and what comes first
+and what later. He is its only author and responsible for all of it. The AI system Claude (Anthropic) worked on his instructions. It
+proposed the question, the plan and the experiments, wrote the code, made the runs and analysed them, looked for the literature and read
+it, and wrote the text and drew the figures of all sections. The second program was written by another agent of this system, from the words of the plan, and
+those who read the paper critically before it came out were such agents, too. No person outside the project has reviewed it. ``We'' means the
+author with this tool.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,218 @@
+{
+  "flatbot": 1,
+  "name": "ProcTHOR house procthor-test-33",
+  "height": 2.829,
+  "rooms": [
+    {
+      "name": {
+        "en": "Bedroom",
+        "pl": "Sypialnia"
+      },
+      "floor": "oak",
+      "rects": [[0, 0, 8.363, 4.181]]
+    },
+    {
+      "name": {
+        "en": "Kitchen",
+        "pl": "Kuchnia"
+      },
+      "floor": "stone",
+      "rects": [[0, 4.181, 4.181, 10.453]]
+    },
+    {
+      "name": {
+        "en": "Living room",
+        "pl": "Salon"
+      },
+      "floor": "oak",
+      "rects": [
+        [4.181, 4.181, 8.363, 10.453],
+        [6.272, 10.453, 8.363, 12.544]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "kind": "door",
+      "at": [1.251, 4.181],
+      "w": 1,
+      "head": 2.073
+    },
+    {
+      "kind": "window",
+      "at": [0, 9.178],
+      "w": 1.218,
+      "sill": 1.109,
+      "head": 1.717
+    },
+    {
+      "kind": "entry",
+      "at": [8.363, 11.398],
+      "w": 1.995,
+      "head": 2.106
+    },
+    {
+      "kind": "window",
+      "at": [7.63, 12.544],
+      "w": 1.407,
+      "sill": 0.604,
+      "head": 2.216
+    },
+    {
+      "kind": "window",
+      "at": [6.272, 11.739],
+      "w": 1.218,
+      "sill": 1.109,
+      "head": 1.717
+    },
+    {
+      "kind": "passage",
+      "at": [4.181, 7.317],
+      "w": 6.272,
+      "head": 2.829
+    }
+  ],
+  "furniture": [
+    {
+      "type": "counter",
+      "at": [0.366, 10.087],
+      "rot": 270,
+      "size": [0.612, 0.611],
+      "under": 0
+    },
+    {
+      "type": "fridge",
+      "at": [3.161, 9.917],
+      "rot": 180,
+      "size": [1.097, 0.952],
+      "under": 0
+    },
+    {
+      "type": "diningTable",
+      "at": [1.111, 7.424],
+      "rot": 270,
+      "size": [2.214, 1.24],
+      "under": 0.719
+    },
+    {
+      "type": "chair",
+      "at": [1.831, 7.424],
+      "rot": 76.305,
+      "size": [0.489, 0.618],
+      "under": 0.922
+    },
+    {
+      "type": "chair",
+      "at": [1.111, 6.157],
+      "rot": 358.336,
+      "size": [0.489, 0.618],
+      "under": 0.922
+    },
+    {
+      "type": "chair",
+      "at": [0.426, 7.424],
+      "rot": 253.40700000000004,
+      "size": [0.489, 0.618],
+      "under": 0.922
+    },
+    {
+      "type": "nightstand",
+      "at": [3.406, 4.408],
+      "rot": 0,
+      "size": [0.378, 0.333],
+      "under": 0
+    },
+    {
+      "type": "tv",
+      "at": [7.355, 4.501],
+      "rot": 0,
+      "size": [1.896, 0.52],
+      "under": 0
+    },
+    {
+      "type": "diningTable",
+      "at": [7.243, 8.971],
+      "rot": 90,
+      "size": [2.214, 1.24],
+      "under": 0.719
+    },
+    {
+      "type": "chair",
+      "at": [6.523, 8.971],
+      "rot": 286.29099999999994,
+      "size": [0.566, 0.654],
+      "under": 0.861
+    },
+    {
+      "type": "chair",
+      "at": [7.929, 8.971],
+      "rot": 100.85899999999998,
+      "size": [0.566, 0.654],
+      "under": 0.861
+    },
+    {
+      "type": "sofa",
+      "at": [7.857, 6.277],
+      "rot": 90,
+      "size": [1.563, 0.892],
+      "under": 0
+    },
+    {
+      "type": "dresser",
+      "at": [5.39, 4.488],
+      "rot": 0,
+      "size": [1.516, 0.494],
+      "under": 0
+    },
+    {
+      "type": "bed",
+      "at": [0.677, 1.233],
+      "rot": 0,
+      "size": [1.233, 2.345],
+      "under": 0
+    },
+    {
+      "type": "dresser",
+      "at": [7.012, 0.455],
+      "rot": 0,
+      "size": [2.581, 0.79],
+      "under": 0
+    },
+    {
+      "type": "chair",
+      "at": [8.126, 4.007],
+      "rot": 180,
+      "size": [0.354, 0.227],
+      "under": 0.403
+    },
+    {
+      "type": "nightstand",
+      "at": [2.539, 3.906],
+      "rot": 180,
+      "size": [0.588, 0.429],
+      "under": 0
+    },
+    {
+      "type": "bed",
+      "at": [4.413, 3.185],
+      "rot": 180,
+      "size": [1.594, 1.871],
+      "under": 0
+    },
+    {
+      "type": "nightstand",
+      "at": [0.246, 3.191],
+      "rot": 270,
+      "size": [0.391, 0.372],
+      "under": 0
+    }
+  ],
+  "source": {
+    "house": "procthor-test-33",
+    "name": "ProcTHOR-10K",
+    "license": "Apache-2.0",
+    "url": "https://github.com/allenai/procthor-10k",
+    "attribution": "Deitke, M., VanderBilt, E., Herrasti, A., Weihs, L., Salvador, J., Ehsani, K., Han, W., Kolve, E., Farhadi, A., Kembhavi, A., Mottaghi, R. (2022). ProcTHOR: Large-Scale Embodied AI Using Procedural Generation. NeurIPS 2022. Copyright Allen Institute for AI.",
+    "changes": "Turned into flatbot flats: walls 1 cm thick, furniture as boxes or on four legs, things more than 12 cm above the floor left out, materials, lights and small objects dropped, coordinates rounded to 1 mm."
+  }
+}

@@ -1,0 +1,77 @@
+study/out/full: full, confirmatory, code 73ed3846d103d821
+   0 known answers: 77 files, missing: none
+   1 order: 120 files, 120 homes, missing: none. After 20 homes H8 spread by 13.6 points, which asks for 120 homes
+   2 order in houses: 60 files, 60 homes, missing: none
+   3 other brains: 120 files, 120 homes, missing: none
+   4 white noise: 120 files, 120 homes, missing: none
+   5 lasting errors: 60 files, 60 homes, missing: none
+   6 smallest shift: 285 files, missing: none
+   7 second simulator: 36 files, 12 homes, missing: none
+   8 noise of the papers: 204 files, 4 homes, missing: none
+   9 planner only and rates: 60 files, 60 homes, missing: none
+  10 other senses: 60 files, 60 homes, missing: none
+  11 offsets: 120 files, 60 homes, missing: none
+  nothing has crashed
+  every run is what its file says
+
+            verdict                                    mean   median           interval   chance homes  agree
+H8   theirs holds                                     8.354      5.9    6.990 to 10.395   0.0002   120  
+     ours   holds                                     8.354    5.900    6.959 to 10.402   0.0000   120  yes
+     luck   40 of 40 times this verdict                                 0.066 and 0.117   0.0000        
+H8h  theirs holds                                    13.133      5.8    9.460 to 18.645   0.0002    60  
+     ours   holds                                    13.133    5.842    9.411 to 18.571   0.0000    60  yes
+     luck   40 of 40 times this verdict                                 0.157 and 0.383   0.0000        
+H1   theirs holds                                    10.235      9.9    9.806 to 10.778   0.0002    60  
+     ours   holds                                    10.235    9.879    9.801 to 10.783   0.0000    60  yes
+     luck   40 of 40 times this verdict                                 0.022 and 0.033   0.0000        
+H3   theirs holds                                     4.956      2.2    2.675 to 15.028   0.0002    60  
+     ours   holds                                     4.956    2.247    2.682 to 15.120   0.0000    60  yes
+     luck   40 of 40 times this verdict                                 0.101 and 0.230   0.0000        
+H4   theirs does not hold                            -0.238      0.0    -1.299 to 0.025   0.2942   120  
+     ours   does not hold                            -0.238    0.024    -1.297 to 0.026   0.3029   120  yes
+     luck   40 of 40 times this verdict                                 0.016 and 0.007   0.0195        
+H9   theirs holds                                     5.328      2.5    3.435 to 11.097   0.0002    60  
+     ours   holds                                     5.328    2.542    3.438 to 11.122   0.0000    60  yes
+     luck   40 of 40 times this verdict                                 0.087 and 1.190   0.0000        ba
+H10  theirs holds                                     1.538      1.1     1.131 to 3.117   0.0002   120  
+     ours   holds                                     1.538    1.055     1.142 to 3.129   0.0000   120  yes
+     luck   40 of 40 times this verdict                                 0.017 and 0.047   0.0000        
+H7   theirs does not hold                             1.137      0.9     0.897 to 1.747   0.1141    12  
+     ours   does not hold                             1.137    0.877     0.897 to 1.748   0.1161    12  yes
+     luck   40 of 40 times this verdict                                 0.009 and 0.036   0.0111        scan
+H6   ours   holds: 0 under the bound, of 11256 ways opened in random rooms and 4518 in houses. The closest had 0.00 cm left
+
+Beside the verdicts, and if the words of the plan are taken another way
+  H8: mean 8.4 and median 5.9 part by more than 1 point, which has to be said in the same sentence
+  H8h: mean 13.1 and median 5.8 part by more than 1 point, which has to be said in the same sentence
+  H3: mean 5.0 and median 2.2 part by more than 1 point, which has to be said in the same sentence
+  H9: mean 5.7 and median 3.7 part by more than 1 point, which has to be said in the same sentence
+  H9: mean 5.3 and median 2.5 part by more than 1 point, which has to be said in the same sentence
+  H9, flatbot: 4.70 (4.47 to 4.99), median 4.48, homes: 60, passes
+  H9, snake: 5.65 (4.20 to 11.96), median 3.69, homes: 60, passes
+  H9, ba: 5.33 (3.44 to 11.12), median 2.54, homes: 60, passes
+  H7, perfect: 0.23 (-2.25 to 0.89), median 0.67, homes: 12, does NOT pass
+  H7, white: 0.81 (0.34 to 1.24), median 0.81, homes: 12, passes
+  H7, scan: 1.14 (0.90 to 1.75), median 0.88, homes: 12, passes
+  H8: the whole interval is above 1 point. In 0 of 120 homes the two errors came out more than 10 % apart: at equal size
+  H8 with a map that is told how big the errors are: 5.44 (3.83 to 7.41), median 2.82, homes: 120
+  H8h hangs on procthor-val:15, 72.1 points. Without it 12.13 (8.76 to 17.02), median 5.82, homes: 59
+  H3 hangs on gen:1037, 82.8 points. Without it 3.64 (2.36 to 9.09), median 2.24, homes: 59
+  H4 hangs on gen:1083, -27.0 points. Without it -0.01 (-0.08 to 0.05), median 0.03, homes: 119, AND THE ANSWER TURNS
+  H9, snake hangs on gen:1056, 46.4 points. Without it 4.96 (3.95 to 9.32), median 3.66, homes: 59
+  H9, ba hangs on gen:1002, 45.6 points. Without it 4.64 (3.10 to 10.43), median 2.53, homes: 59
+  H7, perfect hangs on gen:1007, -5.5 points. Without it 0.75 (0.59 to 1.05), median 0.76, homes: 11, AND THE ANSWER TURNS
+  H8 still holds without the 12 homes that say it loudest
+  H8h still holds without the 6 homes that say it loudest
+  H1, with all seeds of the laser and not only those that white noise had: 10.17 (9.76 to 10.68), median 9.94, homes: 60
+  H5, legs, 0.35 m: within 3 cm 19% of all pockets, 22% of those opened
+  H5, legs, 0.5 m: within 3 cm 24% of all pockets, 35% of those opened
+  H5, legs, 0.6 m: within 3 cm 37% of all pockets, 53% of those opened
+  H5, legs, 0.76 m: within 3 cm 26% of all pockets, 52% of those opened
+  H5, boxes, 0.35 m: within 3 cm 49% of all pockets, 74% of those opened
+  H5, boxes, 0.5 m: within 3 cm 40% of all pockets, 63% of those opened
+  H5, boxes, 0.6 m: within 3 cm 35% of all pockets, 59% of those opened
+  H5, boxes, 0.76 m: within 3 cm 44% of all pockets, 71% of those opened
+
+97 other rows of results.json. With their draws no figures differ
+Every verdict is the same

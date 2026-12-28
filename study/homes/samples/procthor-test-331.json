@@ -1,0 +1,558 @@
+{
+  "flatbot": 1,
+  "name": "ProcTHOR house procthor-test-331",
+  "height": 2.744,
+  "rooms": [
+    {
+      "name": {
+        "en": "Kitchen",
+        "pl": "Kuchnia"
+      },
+      "floor": "stone",
+      "rects": [
+        [4.091, 12.273, 10.228, 14.319],
+        [2.046, 14.319, 10.228, 18.41],
+        [4.091, 18.41, 10.228, 20.455],
+        [8.182, 20.455, 10.228, 24.546]
+      ]
+    },
+    {
+      "name": {
+        "en": "Living room",
+        "pl": "Salon"
+      },
+      "floor": "oak",
+      "rects": [
+        [10.228, 12.273, 16.365, 22.501],
+        [10.228, 22.501, 12.273, 24.546]
+      ]
+    },
+    {
+      "name": {
+        "en": "Living room 2",
+        "pl": "Salon 2"
+      },
+      "floor": "oak",
+      "rects": [
+        [8.182, 6.136, 10.228, 8.182],
+        [8.182, 8.182, 12.273, 10.227],
+        [4.091, 10.227, 16.365, 12.273]
+      ]
+    },
+    {
+      "name": {
+        "en": "Bathroom",
+        "pl": "Łazienka"
+      },
+      "floor": "tile",
+      "rects": [[8.182, 2.045, 10.228, 6.136]]
+    },
+    {
+      "name": {
+        "en": "Bedroom",
+        "pl": "Sypialnia"
+      },
+      "floor": "oak",
+      "rects": [
+        [0, 16.364, 2.046, 18.41],
+        [0, 18.41, 4.091, 20.455],
+        [0, 20.455, 8.182, 24.546]
+      ]
+    },
+    {
+      "name": {
+        "en": "Bedroom 2",
+        "pl": "Sypialnia 2"
+      },
+      "floor": "oak",
+      "rects": [
+        [12.273, 0, 14.319, 2.045],
+        [10.228, 2.045, 14.319, 4.091],
+        [10.228, 4.091, 16.365, 8.182],
+        [12.273, 8.182, 16.365, 10.227]
+      ]
+    },
+    {
+      "name": {
+        "en": "Bedroom 3",
+        "pl": "Sypialnia 3"
+      },
+      "floor": "oak",
+      "rects": [
+        [4.091, 2.045, 8.182, 4.091],
+        [0, 4.091, 8.182, 8.182]
+      ]
+    },
+    {
+      "name": {
+        "en": "Bathroom 2",
+        "pl": "Łazienka 2"
+      },
+      "floor": "tile",
+      "rects": [
+        [0, 8.182, 8.182, 10.227],
+        [0, 10.227, 4.091, 14.319],
+        [0, 14.319, 2.046, 16.364]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "kind": "door",
+      "at": [3.084, 18.41],
+      "w": 1,
+      "head": 2.073
+    },
+    {
+      "kind": "door",
+      "at": [5.59, 12.273],
+      "w": 1,
+      "head": 2.073
+    },
+    {
+      "kind": "entry",
+      "at": [9.174, 24.546],
+      "w": 1,
+      "head": 2.073
+    },
+    {
+      "kind": "window",
+      "at": [12.273, 23.135],
+      "w": 1.218,
+      "sill": 1.066,
+      "head": 1.674
+    },
+    {
+      "kind": "door",
+      "at": [9.425, 6.136],
+      "w": 1,
+      "head": 2.073
+    },
+    {
+      "kind": "door",
+      "at": [10.228, 7.176],
+      "w": 1,
+      "head": 2.073
+    },
+    {
+      "kind": "door",
+      "at": [0.73, 16.364],
+      "w": 1,
+      "head": 2.073
+    },
+    {
+      "kind": "window",
+      "at": [5.493, 24.546],
+      "w": 2.439,
+      "sill": 0.758,
+      "head": 1.977
+    },
+    {
+      "kind": "window",
+      "at": [16.365, 8.086],
+      "w": 1.218,
+      "sill": 1.066,
+      "head": 1.674
+    },
+    {
+      "kind": "window",
+      "at": [4.091, 2.763],
+      "w": 1.218,
+      "sill": 1.066,
+      "head": 1.674
+    },
+    {
+      "kind": "window",
+      "at": [4.771, 2.045],
+      "w": 1.218,
+      "sill": 1.066,
+      "head": 1.674
+    },
+    {
+      "kind": "door",
+      "at": [6.044, 8.182],
+      "w": 1.995,
+      "head": 2.106
+    },
+    {
+      "kind": "passage",
+      "at": [10.228, 18.41],
+      "w": 12,
+      "head": 2.744
+    }
+  ],
+  "furniture": [
+    {
+      "type": "counter",
+      "at": [5.391, 18.871],
+      "rot": 270,
+      "size": [3.048, 2.48],
+      "under": 0
+    },
+    {
+      "type": "fridge",
+      "at": [2.48, 14.962],
+      "rot": 270,
+      "size": [1.166, 0.748],
+      "under": 0
+    },
+    {
+      "type": "diningTable",
+      "at": [5.344, 15.187],
+      "rot": 180,
+      "size": [1.307, 0.754],
+      "under": 0.69
+    },
+    {
+      "type": "chair",
+      "at": [5.344, 14.71],
+      "rot": 8.134000000000015,
+      "size": [0.566, 0.654],
+      "under": 0.861
+    },
+    {
+      "type": "chair",
+      "at": [5.344, 15.664],
+      "rot": 173.17100000000005,
+      "size": [0.566, 0.654],
+      "under": 0.861
+    },
+    {
+      "type": "nightstand",
+      "at": [8.97, 12.52],
+      "rot": 0,
+      "size": [0.54, 0.373],
+      "under": 0
+    },
+    {
+      "type": "tv",
+      "at": [16.045, 19.642],
+      "rot": 90,
+      "size": [1.896, 0.52],
+      "under": 0
+    },
+    {
+      "type": "sofa",
+      "at": [13.176, 19.642],
+      "rot": 270,
+      "size": [2.188, 0.828],
+      "under": 0
+    },
+    {
+      "type": "armchair",
+      "at": [13.306, 17.352],
+      "rot": 332.929,
+      "size": [1.488, 1.208],
+      "under": 0
+    },
+    {
+      "type": "armchair",
+      "at": [13.306, 21.731],
+      "rot": 240.82299999999998,
+      "size": [1.029, 1.069],
+      "under": 0
+    },
+    {
+      "type": "diningTable",
+      "at": [15.198, 12.953],
+      "rot": 0,
+      "size": [2.214, 1.24],
+      "under": 0.719
+    },
+    {
+      "type": "armchair",
+      "at": [11.064, 12.802],
+      "rot": 0,
+      "size": [0.893, 0.938],
+      "under": 0
+    },
+    {
+      "type": "armchair",
+      "at": [15.859, 15.506],
+      "rot": 90,
+      "size": [0.857, 0.891],
+      "under": 0
+    },
+    {
+      "type": "floorLamp",
+      "at": [15.895, 14.528],
+      "rot": 218.59699999999998,
+      "size": [0.512, 0.512],
+      "under": 0
+    },
+    {
+      "type": "plant",
+      "at": [11.328, 24.262],
+      "rot": 6.132000000000005,
+      "size": [0.427, 0.405],
+      "under": 0
+    },
+    {
+      "type": "diningTable",
+      "at": [15.735, 10.654],
+      "rot": 0,
+      "size": [1.14, 0.734],
+      "under": 0.658
+    },
+    {
+      "type": "sofa",
+      "at": [8.463, 11.799],
+      "rot": 180,
+      "size": [2.188, 0.828],
+      "under": 0
+    },
+    {
+      "type": "plant",
+      "at": [11.386, 11.926],
+      "rot": 300.472,
+      "size": [0.427, 0.405],
+      "under": 0
+    },
+    {
+      "type": "nightstand",
+      "at": [11.989, 8.409],
+      "rot": 0,
+      "size": [0.447, 0.333],
+      "under": 0
+    },
+    {
+      "type": "toilet",
+      "at": [9.898, 2.536],
+      "rot": 0,
+      "size": [0.54, 0.862],
+      "under": 0
+    },
+    {
+      "type": "nightstand",
+      "at": [8.316, 2.179],
+      "rot": 270,
+      "size": [0.148, 0.148],
+      "under": 0
+    },
+    {
+      "type": "nightstand",
+      "at": [8.596, 5.731],
+      "rot": 270,
+      "size": [0.689, 0.707],
+      "under": 0
+    },
+    {
+      "type": "washbasin",
+      "at": [8.556, 2.987],
+      "rot": 270,
+      "size": [0.734, 0.627],
+      "under": 0
+    },
+    {
+      "type": "bed",
+      "at": [0.677, 23.313],
+      "rot": 180,
+      "size": [1.233, 2.345],
+      "under": 0
+    },
+    {
+      "type": "dresser",
+      "at": [7.905, 24.086],
+      "rot": 90,
+      "size": [0.8, 0.433],
+      "under": 0
+    },
+    {
+      "type": "nightstand",
+      "at": [5.839, 23.173],
+      "rot": 270,
+      "size": [0.992, 0.835],
+      "under": 0
+    },
+    {
+      "type": "diningTable",
+      "at": [3.403, 22.781],
+      "rot": 180,
+      "size": [2.214, 1.24],
+      "under": 0.719
+    },
+    {
+      "type": "chair",
+      "at": [4.67, 22.781],
+      "rot": 86.209,
+      "size": [0.521, 0.582],
+      "under": 0.787
+    },
+    {
+      "type": "chair",
+      "at": [2.136, 22.781],
+      "rot": 260.626,
+      "size": [0.521, 0.582],
+      "under": 0.787
+    },
+    {
+      "type": "chair",
+      "at": [2.818, 23.501],
+      "rot": 157.26700000000005,
+      "size": [0.521, 0.582],
+      "under": 0.787
+    },
+    {
+      "type": "chair",
+      "at": [4.018, 22.061],
+      "rot": 13.476999999999975,
+      "size": [0.521, 0.582],
+      "under": 0.787
+    },
+    {
+      "type": "chair",
+      "at": [4.048, 23.501],
+      "rot": 186.361,
+      "size": [0.521, 0.582],
+      "under": 0.787
+    },
+    {
+      "type": "desk",
+      "at": [0.272, 20.27],
+      "rot": 270,
+      "size": [1.518, 0.423],
+      "under": 1.68
+    },
+    {
+      "type": "chair",
+      "at": [0.854, 20.27],
+      "rot": 85.65300000000002,
+      "size": [0.483, 0.558],
+      "under": 0.852
+    },
+    {
+      "type": "bed",
+      "at": [15.57, 5.189],
+      "rot": 0,
+      "size": [1.47, 2.076],
+      "under": 0
+    },
+    {
+      "type": "dresser",
+      "at": [12.728, 8.876],
+      "rot": 270,
+      "size": [2.581, 0.79],
+      "under": 0
+    },
+    {
+      "type": "nightstand",
+      "at": [10.329, 2.467],
+      "rot": 179.043,
+      "size": [0.081, 0.089],
+      "under": 0
+    },
+    {
+      "type": "coffeeTable",
+      "at": [10.469, 3.018],
+      "rot": 270,
+      "size": [0.473, 0.361],
+      "under": 0.62
+    },
+    {
+      "type": "bed",
+      "at": [12.95, 1.233],
+      "rot": 0,
+      "size": [1.233, 2.345],
+      "under": 0
+    },
+    {
+      "type": "bed",
+      "at": [1.085, 5.365],
+      "rot": 0,
+      "size": [2.049, 2.428],
+      "under": 0
+    },
+    {
+      "type": "dresser",
+      "at": [7.732, 3.153],
+      "rot": 90,
+      "size": [2.095, 0.78],
+      "under": 0
+    },
+    {
+      "type": "armchair",
+      "at": [7.75, 6.07],
+      "rot": 90,
+      "size": [1.041, 0.744],
+      "under": 0
+    },
+    {
+      "type": "floorLamp",
+      "at": [7.721, 7.181],
+      "rot": 53.817999999999984,
+      "size": [0.574, 0.573],
+      "under": 0
+    },
+    {
+      "type": "diningTable",
+      "at": [3.636, 5.727],
+      "rot": 90,
+      "size": [2.214, 1.24],
+      "under": 0.719
+    },
+    {
+      "type": "chair",
+      "at": [2.916, 5.727],
+      "rot": 253.96000000000004,
+      "size": [0.566, 0.654],
+      "under": 0.861
+    },
+    {
+      "type": "chair",
+      "at": [3.636, 6.994],
+      "rot": 181.10699999999997,
+      "size": [0.566, 0.654],
+      "under": 0.861
+    },
+    {
+      "type": "chair",
+      "at": [4.356, 5.727],
+      "rot": 109.80099999999999,
+      "size": [0.566, 0.654],
+      "under": 0.861
+    },
+    {
+      "type": "nightstand",
+      "at": [6.01, 2.292],
+      "rot": 0,
+      "size": [0.54, 0.373],
+      "under": 0
+    },
+    {
+      "type": "toilet",
+      "at": [0.33, 8.673],
+      "rot": 0,
+      "size": [0.54, 0.862],
+      "under": 0
+    },
+    {
+      "type": "washbasin",
+      "at": [3.664, 13.945],
+      "rot": 180,
+      "size": [0.734, 0.627],
+      "under": 0
+    },
+    {
+      "type": "nightstand",
+      "at": [3.71, 8.429],
+      "rot": 0,
+      "size": [0.54, 0.373],
+      "under": 0
+    },
+    {
+      "type": "nightstand",
+      "at": [0.134, 11.032],
+      "rot": 270,
+      "size": [0.148, 0.148],
+      "under": 0
+    }
+  ],
+  "source": {
+    "house": "procthor-test-331",
+    "name": "ProcTHOR-10K",
+    "license": "Apache-2.0",
+    "url": "https://github.com/allenai/procthor-10k",
+    "attribution": "Deitke, M., VanderBilt, E., Herrasti, A., Weihs, L., Salvador, J., Ehsani, K., Han, W., Kolve, E., Farhadi, A., Kembhavi, A., Mottaghi, R. (2022). ProcTHOR: Large-Scale Embodied AI Using Procedural Generation. NeurIPS 2022. Copyright Allen Institute for AI.",
+    "changes": "Turned into flatbot flats: walls 1 cm thick, furniture as boxes or on four legs, things more than 12 cm above the floor left out, materials, lights and small objects dropped, coordinates rounded to 1 mm."
+  }
+}

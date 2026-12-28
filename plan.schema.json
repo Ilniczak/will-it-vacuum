@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ilniczak/flatbot-simm/main/plan.schema.json",
+  "title": "flatbot plan",
+  "description": "A flat: rooms as rectangles, openings, furniture. Metres, x to the right, y down the page.",
+  "$comment": "What this accepts, check() in src/plan/plan.js accepts, apart from three things a schema cannot say: a rectangle is at least 0.3 m each way, a drawn wall is at least 0.05 m long, and the whole flat is at most 60 m each way. check() is kinder: it cuts long names, turns unknown floors into oak and drops fields it does not know.",
+  "type": "object",
+  "required": ["flatbot", "rooms"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "flatbot": {
+      "const": 1,
+      "description": "Version of the format."
+    },
+    "name": {
+      "$ref": "#/$defs/text",
+      "default": "My flat"
+    },
+    "height": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 6,
+      "default": 2.6,
+      "description": "Floor to ceiling."
+    },
+    "rooms": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+        "$ref": "#/$defs/room"
+      }
+    },
+    "openings": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/opening"
+      }
+    },
+    "walls": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/wall"
+      },
+      "description": "Only extra walls: pillars, half walls, slanted ones. Walls around rooms make themselves."
+    },
+    "furniture": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "$ref": "#/$defs/furniture"
+      }
+    },
+    "dock": {
+      "type": "object",
+      "required": ["at"],
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/point"
+        },
+        "heading": {
+          "$ref": "#/$defs/degrees",
+          "default": 0,
+          "description": "Where the robot faces when it leaves: 0 right, 90 down, 180 left, 270 up."
+        }
+      },
+      "description": "Where the robot's dock stands, its back to a wall. Without it the dock finds its own place."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/line"
+        },
+        "house": {
+          "$ref": "#/$defs/line",
+          "description": "Which of the flats there."
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 600,
+          "pattern": "^https?://"
+        },
+        "license": {
+          "$ref": "#/$defs/line"
+        },
+        "attribution": {
+          "$ref": "#/$defs/line"
+        },
+        "changes": {
+          "$ref": "#/$defs/line",
+          "description": "What was changed on the way here."
+        }
+      },
+      "description": "Whose work this flat is, if it was made from somebody else's. Nothing reads it, but it is kept whenever the plan is saved."
+    }
+  },
+  "$defs": {
+    "line": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "text": {
+      "description": "One text, or one for each language.",
+      "oneOf": [
+        {
+          "type": "string",
+          "maxLength": 80
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "pl": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      ]
+    },
+    "coordinate": {
+      "type": "number",
+      "minimum": -60,
+      "maximum": 120
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/coordinate"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[x, y]"
+    },
+    "degrees": {
+      "type": "number",
+      "minimum": -3600,
+      "maximum": 3600
+    },
+    "room": {
+      "type": "object",
+      "required": ["rects"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "floor": {
+          "enum": ["oak", "walnut", "tile", "stone", "concrete", "carpet"],
+          "default": "oak"
+        },
+        "rects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/coordinate"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "[x0, y0, x1, y1], from the middle of one wall to the middle of the next"
+          },
+          "description": "One rectangle, or several that touch for an L-shaped room."
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "required": ["kind", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["door", "passage", "window", "entry"],
+          "description": "entry is the front door; a passage has no door"
+        },
+        "at": {
+          "$ref": "#/$defs/point",
+          "description": "The middle of the opening, on a wall or within 0.4 m of one."
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 12,
+          "description": "Width. Usually door 0.85, passage 1.4, window 1.5, entry 0.95."
+        },
+        "sill": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Bottom of a window above the floor, usually 0.85."
+        },
+        "head": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 6,
+          "description": "Top above the floor."
+        },
+        "hinge": {
+          "enum": ["start", "end"],
+          "default": "start",
+          "description": "end: hinges on the right, or on the lower end."
+        },
+        "side": {
+          "enum": [1, -1],
+          "default": 1,
+          "description": "-1: opens up the page, or to the right."
+        }
+      }
+    },
+    "wall": {
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/point"
+        },
+        "to": {
+          "$ref": "#/$defs/point"
+        },
+        "t": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 1.5,
+          "default": 0.12,
+          "description": "Thickness."
+        }
+      }
+    },
+    "furniture": {
+      "type": "object",
+      "required": ["type", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "sofa",
+            "loveseat",
+            "armchair",
+            "coffeeTable",
+            "tv",
+            "bookshelf",
+            "rug",
+            "floorLamp",
+            "plant",
+            "counter",
+            "island",
+            "fridge",
+            "diningTable",
+            "chair",
+            "bed",
+            "singleBed",
+            "nightstand",
+            "dresser",
+            "wardrobe",
+            "desk",
+            "officeChair",
+            "shoeCabinet",
+            "doormat",
+            "bathtub",
+            "shower",
+            "toilet",
+            "washbasin",
+            "washer"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/point",
+          "description": "The middle of the piece."
+        },
+        "rot": {
+          "$ref": "#/$defs/degrees",
+          "default": 0,
+          "description": "Turn, clockwise. At 0 the back is up the page; at 90 it is to the right, at 180 down, at 270 to the left."
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 12
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[width along the back, depth], if not the usual size"
+        },
+        "under": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Free height underneath, if not the usual."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    }
+  }
+}

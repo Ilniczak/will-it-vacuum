@@ -1,0 +1,41 @@
+{
+  "flatbot": 1,
+  "name": { "en": "Studio", "pl": "Kawalerka" },
+  "height": 2.7,
+  "rooms": [
+    { "name": {"en": "Main room", "pl": "Pokój z aneksem"}, "floor": "oak", "rects": [[0, 0, 5.6, 4.4], [0, 4.4, 2.2, 6.6]] },
+    { "name": {"en": "Hall", "pl": "Przedpokój"}, "floor": "tile", "rects": [[2.2, 4.4, 3.9, 6.6]] },
+    { "name": {"en": "Bathroom", "pl": "Łazienka"}, "floor": "tile", "rects": [[3.9, 4.4, 5.6, 6.6]] }
+  ],
+  "openings": [
+    { "kind": "window", "at": [1.7, -0.09], "w": 2.2, "sill": 0.45, "head": 2.3 },
+    { "kind": "window", "at": [4.55, -0.09], "w": 1.2, "sill": 0.85, "head": 2.3 },
+    { "kind": "window", "at": [-0.09, 5.3], "w": 1, "sill": 1.05, "head": 2.3 },
+    { "kind": "passage", "at": [3.05, 4.4], "w": 1.2 },
+    { "kind": "entry", "at": [3.05, 6.69], "w": 0.95 },
+    { "kind": "door", "at": [3.9, 5.1], "w": 0.8, "side": -1 }
+  ],
+  "furniture": [
+    { "type": "rug", "at": [1.85, 1.65], "rot": 270, "size": [2.4, 1.7], "color": "#c9a24b" },
+    { "type": "loveseat", "at": [0.49, 1.65], "rot": 270, "size": [1.8, 0.86], "color": "#4f6d7a" },
+    { "type": "coffeeTable", "at": [1.62, 1.65], "rot": 90, "size": [0.95, 0.55] },
+    { "type": "plant", "at": [0.26, 0.28] },
+    { "type": "floorLamp", "at": [0.22, 2.76] },
+    { "type": "armchair", "at": [2.45, 0.62], "rot": 40, "size": [0.72, 0.72], "color": "#b9664a" },
+    { "type": "bookshelf", "at": [3.3, 1.06], "rot": 90, "size": [2, 0.32] },
+    { "type": "bed", "at": [4.5, 1.36], "rot": 90, "size": [1.4, 2.04] },
+    { "type": "nightstand", "at": [5.33, 0.45], "rot": 90 },
+    { "type": "wardrobe", "at": [4.74, 4.04], "rot": 180, "size": [1.56, 0.6] },
+    { "type": "diningTable", "at": [1.72, 3.55], "size": [0.8, 0.8] },
+    { "type": "chair", "at": [1.7, 3.04], "rot": 6 },
+    { "type": "chair", "at": [1.76, 4.05], "rot": 172 },
+    { "type": "counter", "at": [0.37, 5.3], "rot": 270 },
+    { "type": "fridge", "at": [1.83, 6.2], "rot": 180 },
+    { "type": "shoeCabinet", "at": [2.41, 5.98], "rot": 270, "size": [0.9, 0.3] },
+    { "type": "doormat", "at": [3.05, 6.2], "rot": 180, "size": [0.8, 0.5] },
+    { "type": "shower", "at": [5.09, 4.91] },
+    { "type": "toilet", "at": [5.24, 5.62], "rot": 90 },
+    { "type": "washbasin", "at": [4.24, 6.33], "rot": 180, "size": [0.5, 0.42] }
+  ],
+  "dock": { "at": [2.31, 4.95], "heading": 0 }
+}

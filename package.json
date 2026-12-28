@@ -1,0 +1,15 @@
+{
+  "name": "flatbot",
+  "version": "0.1.0",
+  "description": "Draw your flat and watch a robot vacuum figure it out. Lidar, mapping and cleaning in the browser, no build, no dependencies.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

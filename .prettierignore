@@ -1,0 +1,10 @@
+vendor/
+model/
+fonts/
+node_modules/
+package-lock.json
+plans/
+study/real.json
+study/homes/raw/
+test/voronoi.json
+study/results/

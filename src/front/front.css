@@ -1,0 +1,1443 @@
+/* The front page. Tokens, buttons and the frame of the page come from style.css. */
+.front {
+  --edge: 2rem;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+}
+.sheet {
+  position: absolute;
+}
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  display: block;
+}
+
+/* ---------- the picture ---------- */
+.aims #scene:not(:active) {
+  cursor: pointer;
+}
+.views,
+.drawing {
+  position: absolute;
+  inset: 0;
+}
+.views {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.ready .views {
+  opacity: 1;
+  transition-duration: 0.6s;
+}
+.front .kinds,
+.front .lang,
+.hero,
+.front .controls,
+.result,
+.now,
+.front .note {
+  z-index: 1;
+}
+
+.plan .floor {
+  fill: var(--floor, #26624f);
+}
+.plan .things {
+  fill: var(--things, #3f8570);
+}
+.plan path {
+  fill: none;
+}
+.plan .wall {
+  stroke: var(--ink);
+}
+.plan .glass {
+  stroke: var(--soft);
+}
+.drawing .plan {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.drawing .mat {
+  stroke: #2b7059;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.drawing {
+  --floor: #24604d;
+  --things: #2f7560;
+}
+/* The laser draws the walls one after another. */
+.drawing .wall {
+  stroke-dasharray: 1.001;
+  animation: draw 0.5s calc(var(--i) * 18ms) cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+.drawing .floor,
+.drawing .things,
+.drawing .glass {
+  animation: appear 0.5s 0.35s backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.001;
+    stroke: var(--laser);
+  }
+  75% {
+    stroke: var(--laser);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.ready .drawing {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+/* A thin line along the bottom of the picture; the words are in the panel, and here for those who listen. */
+.front .loading {
+  top: auto;
+  bottom: 0;
+  width: 100%;
+  transform: translateX(-50%);
+  animation: appear 0.4s 1.2s backwards; /* mostly it is over before anybody would look for it */
+}
+.front .loading i {
+  margin: 0;
+}
+.front #loadingText {
+  position: absolute;
+  bottom: 0; /* further down it would make the picture scroll */
+  clip-path: inset(50%);
+}
+.front .ready .loading {
+  visibility: hidden;
+}
+.front .failed #loadingText {
+  position: static;
+  clip-path: none;
+}
+.front .failed .loading {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(26rem, 84%);
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--deep);
+  text-align: left;
+  text-wrap: pretty;
+  z-index: 2;
+  animation: none;
+}
+.failed .hero {
+  visibility: hidden;
+}
+.front .note {
+  top: 5rem;
+}
+
+/* ---------- the headline ---------- */
+.hero {
+  left: var(--edge);
+  bottom: 5.75rem;
+  max-width: none;
+  pointer-events: none;
+  opacity: 1 !important;
+}
+.hero h1 {
+  font-size: 2.875rem;
+  line-height: 1.02;
+  transition: opacity 0.4s;
+}
+.hero h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.hero .lead {
+  max-width: none;
+  margin-top: 0.65rem;
+  font-size: 1.0625rem;
+}
+.start {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  pointer-events: auto;
+}
+.start > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: 8px;
+  font:
+    600 1rem/1 Barlow,
+    sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.do {
+  background: var(--laser);
+  color: var(--well);
+}
+.do:hover {
+  background: #ff9558;
+}
+.also {
+  background: var(--deep);
+  color: var(--ink);
+}
+.also:hover {
+  background: var(--line);
+}
+.hero .lead,
+.hero .start {
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+.hero .also {
+  transition:
+    opacity 0.4s,
+    visibility 0.4s,
+    background-color 0.15s;
+}
+[data-look='later'] .hero :is(.lead, .also) {
+  opacity: 0;
+  visibility: hidden;
+}
+[data-look='later'] .hero h1 {
+  opacity: 0; /* not hidden: a screen reader still finds the title of the page */
+}
+/* Close to the floor there is no free mat behind the orange button. */
+.stage:is([data-view='near'], [data-view='follow'], [data-view='eye'])[data-look='later'] .hero .start {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- controls ---------- */
+.front .controls {
+  left: var(--edge);
+  right: var(--edge);
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+}
+.controls .solo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 1rem 0 0.8rem;
+  overflow: hidden;
+}
+.controls button:disabled {
+  color: #6f9a89;
+  background: var(--deep);
+  cursor: default;
+}
+.controls .short {
+  display: none;
+}
+#skip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--laser);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 0;
+}
+#skip[aria-pressed='true'] {
+  background: var(--deep);
+  color: var(--ink);
+}
+#skipText {
+  min-width: 6.9em;
+  text-align: left;
+}
+.plain .views-of {
+  display: none;
+}
+.now {
+  display: none;
+  font:
+    600 1.1875rem/1.2 'Barlow Semi Condensed',
+    sans-serif;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  background: var(--deep); /* it may well stand before a pale wall */
+  pointer-events: none;
+  animation: appear 0.6s 0.4s backwards;
+}
+/* ---------- the result ---------- */
+.result {
+  position: absolute;
+  left: var(--edge);
+  bottom: 5.75rem;
+  width: 25rem;
+  max-width: calc(100% - 2 * var(--edge));
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--deep);
+  animation: arrive 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+.result h2 {
+  margin: 0;
+  padding-right: 2.5rem;
+  font-size: 1.75rem;
+  outline-offset: 4px;
+}
+.result h2:focus-visible {
+  outline: none;
+}
+.result p {
+  margin-top: 0.5rem;
+  text-wrap: pretty;
+}
+.why {
+  margin-top: 0.6rem;
+  box-shadow:
+    inset 0 1px var(--line),
+    inset 0 -1px var(--line);
+}
+#ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  text-align: left;
+}
+#ask:focus-visible {
+  outline-offset: -2px;
+}
+#ask:hover {
+  color: var(--laser);
+}
+#ask[aria-expanded='true'] .icon {
+  rotate: 180deg;
+}
+.result .why p {
+  margin: 0;
+  padding: 0.5rem 0 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+.why a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+#causeList li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.75rem;
+}
+#causeList i {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 3px;
+}
+#causeList b {
+  margin-left: auto;
+  font-weight: 600;
+}
+.next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.next > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  background: var(--mat);
+  color: inherit;
+  font:
+    500 0.9375rem/1.15 Barlow,
+    sans-serif;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.next > :hover {
+  background: var(--line);
+}
+.next > #copy {
+  background: var(--ink);
+  color: var(--well);
+}
+.next > #copy:hover {
+  background: #fff;
+}
+.next > .do {
+  background: var(--laser);
+  color: var(--well);
+  font-weight: 600;
+}
+.next > .do:hover {
+  background: #ff9558;
+}
+.close {
+  position: absolute;
+  right: 0.6rem;
+  top: 0.7rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--soft);
+}
+.close:hover {
+  background: var(--mat);
+  color: var(--ink);
+}
+.stage:has(.result:not([hidden])) .hero {
+  visibility: hidden;
+}
+
+/* ---------- the panel ---------- */
+.front .panel {
+  padding: 1.25rem 1.5rem 1.5rem;
+  gap: 1.3rem;
+}
+.front .panel h2 {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+.head-of {
+  display: flex;
+  gap: 0.5rem;
+}
+.which {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 4rem;
+  padding: 0 0.5rem 0 0.4rem;
+  border-radius: 8px;
+  background: var(--mat);
+  text-align: left;
+  transition: background-color 0.15s;
+}
+.which .name {
+  flex: 1;
+  min-width: 0;
+}
+.which b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font:
+    600 1.0625rem/1.15 'Barlow Semi Condensed',
+    sans-serif;
+}
+.which small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.dice {
+  width: 3rem;
+  height: 4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--mat);
+  transition: background-color 0.15s;
+}
+.dice .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.dice:active .icon {
+  transform: rotate(40deg);
+}
+.which:hover,
+.dice:hover {
+  background: var(--line);
+}
+.which:hover small {
+  color: var(--ink);
+}
+.picture {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 6px;
+  background: var(--well);
+}
+.picture .plan {
+  width: 100%;
+  height: 100%;
+}
+#thumb {
+  width: 3.5rem;
+  height: 3.2rem;
+  padding: 0.25rem;
+}
+
+.fit h2 {
+  display: flex;
+  justify-content: space-between;
+}
+#answer {
+  font-weight: 600;
+}
+#answer.bad {
+  color: var(--laser);
+}
+.verdict {
+  margin-top: 0.8rem;
+  min-height: 4.35em; /* three lines, so that nothing below moves when the answer comes */
+  text-wrap: pretty;
+}
+.sizes {
+  margin-top: 0.7rem;
+  background: var(--well);
+}
+.sizes[hidden] {
+  display: none;
+}
+.sizes button {
+  flex: 1 1 0;
+  display: grid;
+  gap: 0.25rem;
+  height: 3rem;
+  padding: 0;
+  align-content: center;
+}
+.sizes small {
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+.sizes [aria-pressed='true'] small {
+  color: #3d6a59;
+}
+.sizes button:hover:not([aria-pressed='true']) {
+  background: var(--mat);
+}
+.places {
+  margin-top: 0.35rem;
+}
+.places:empty {
+  display: none;
+}
+.places button,
+.onward a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.35rem 0;
+  text-align: left;
+  line-height: 1.25;
+  box-shadow: inset 0 -1px var(--line);
+}
+.places small,
+.onward small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+.places .more {
+  color: var(--soft);
+  min-height: 2.75rem;
+}
+.places .more:hover {
+  color: var(--ink);
+}
+.places b {
+  flex: none;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.places button:is(:hover, :focus-visible) b {
+  color: var(--laser);
+}
+/* The advice belongs to the place above it: one line under both. */
+.front #places li {
+  display: flow-root;
+  box-shadow: inset 0 -1px var(--line);
+}
+#places li > button:first-child {
+  box-shadow: none;
+}
+#places li > p {
+  padding: 0 0 0.7rem;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.places .advice {
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.7rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.6rem;
+  border-radius: 8px;
+  background: var(--mat);
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 0.15s;
+}
+.places .advice:hover {
+  background: var(--line);
+}
+.advice span {
+  flex: 1;
+  text-wrap: balance;
+}
+.advice .icon {
+  color: var(--laser);
+}
+.advice small {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+}
+.advice:hover small {
+  color: var(--ink);
+}
+.moved {
+  margin-top: 0.8rem;
+  padding: 0.6rem 0.75rem 0;
+  border-radius: 8px;
+  background: var(--well);
+  text-wrap: pretty;
+}
+.ways-on {
+  display: flex;
+  gap: 1.25rem;
+}
+.moved .ways-on > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+.moved .ways-on > :hover {
+  text-decoration-color: currentColor;
+}
+
+/* What size fits here */
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.25rem 0 0.35rem;
+}
+.fields label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--soft);
+}
+.fields i {
+  font-style: normal;
+  margin-left: -0.15rem;
+}
+.fields input {
+  width: 3rem;
+  height: 2.75rem;
+  padding: 0;
+  font:
+    500 1rem/1 Barlow,
+    sans-serif;
+  text-align: center;
+  color: var(--ink);
+  background: var(--well);
+  border: 1px solid #458471;
+  border-radius: 8px;
+  appearance: textfield;
+}
+.fields input::-webkit-inner-spin-button {
+  display: none;
+}
+.fields input:invalid {
+  border-color: var(--laser);
+}
+.chart {
+  padding-bottom: 0.75rem;
+  transition: opacity 0.2s;
+}
+.chart[hidden] {
+  display: none;
+}
+.chart.old {
+  opacity: 0.35;
+}
+.plot {
+  position: relative;
+  height: 6.5rem;
+  margin: 0.6rem 2.5rem 0 0.4rem;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plot path {
+  fill: none;
+  stroke: #7da896;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.plot path.on {
+  stroke: var(--ink);
+}
+.plot path.grid {
+  stroke: var(--line);
+  stroke-width: 1px;
+  opacity: 0.7;
+}
+.plot span {
+  position: absolute;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--soft);
+  pointer-events: none;
+}
+.plot .tick {
+  left: calc(100% + 0.5rem);
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.plot .line {
+  left: 0;
+  padding-right: 0.25rem;
+  background: var(--deep); /* no grid behind words */
+  z-index: 1;
+}
+.plot .line.on {
+  color: var(--ink);
+}
+.plot::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--x, 0) * 100%);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--soft);
+  opacity: 0;
+}
+.plot.read::before {
+  opacity: 0.8;
+}
+#sizeDot {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  z-index: 2;
+}
+#sizeDot::after {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--laser);
+  box-shadow: 0 0 0 2px var(--deep);
+}
+#sizeDot:focus-visible {
+  outline: none;
+}
+#sizeDot:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.plot.held,
+.plot.held #sizeDot {
+  cursor: grabbing;
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.35rem 2.5rem 0 0.4rem;
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+.axis span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* What not everybody asks for is folded away: a line each. */
+.fold {
+  box-shadow: inset 0 -1px var(--line);
+}
+.places:not(:empty) + .fold,
+.verdict ~ .places:empty + .fold {
+  margin-top: 0.35rem;
+}
+.fold[hidden] {
+  display: none;
+}
+.fold summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  color: var(--soft);
+  cursor: pointer;
+  list-style: none;
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold summary::after {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: -0.2rem 0.15rem 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 0.2s;
+}
+.fold[open] summary::after {
+  rotate: 225deg;
+  margin-top: 0.2rem;
+}
+.fold summary output {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.fold summary output + *,
+.fold summary:has(output)::after {
+  margin-left: 0;
+}
+.fold summary:hover,
+.fold[open] summary {
+  color: var(--ink);
+}
+.fold p:not(.axis) {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.fold .places {
+  margin-top: 0;
+}
+.fold li:last-child button {
+  box-shadow: none;
+}
+
+.front #map {
+  margin-top: 0.7rem;
+  height: auto;
+  aspect-ratio: 1.55; /* the same for every flat, so that the numbers below stay where they are */
+  max-height: 15rem;
+}
+.front .hint {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+.progress {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  align-items: end;
+  margin-top: 0.9rem;
+}
+.big {
+  min-width: 8rem;
+}
+.big b {
+  display: block;
+  font:
+    600 2.75rem/0.9 'Barlow Semi Condensed',
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.big span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.curve {
+  position: relative;
+  height: 3.25rem;
+  border-bottom: 1px solid var(--line);
+  cursor: crosshair;
+}
+.curve svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.curve .line {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.curve .dot {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem;
+  border-radius: 50%;
+  background: var(--laser);
+}
+.curve::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--x, 0) * 100%);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--soft);
+  opacity: 0;
+}
+.curve output {
+  position: absolute;
+  right: 0;
+  bottom: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--deep);
+  font-size: 0.8125rem;
+  opacity: 0;
+}
+.curve.read::before,
+.curve.read output {
+  opacity: 1;
+}
+.front dl {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1rem;
+}
+.front dt {
+  font-size: 0.875rem;
+}
+.place {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.place h3 {
+  font:
+    600 1.0625rem/1.2 'Barlow Semi Condensed',
+    sans-serif;
+}
+.place .group {
+  background: var(--well);
+}
+.place .group button {
+  padding: 0 0.6rem;
+}
+.place .group button:hover:not([aria-pressed='true']) {
+  background: var(--mat);
+}
+.place p {
+  grid-column: 1 / -1;
+  min-height: 2.75em; /* two lines, whatever they say */
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.375;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.front dd {
+  font-size: 1.125rem;
+}
+.front #rooms {
+  margin-top: 0.25rem;
+}
+.front #rooms button {
+  padding: 0;
+}
+.onward ul {
+  margin-top: 0.25rem;
+}
+.onward a {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 3.5rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+.onward a:hover span {
+  color: var(--laser);
+}
+.front .fine {
+  margin: 0;
+  padding: 0;
+}
+.front .code {
+  margin: -0.75rem 0;
+}
+.fine a {
+  display: inline-block;
+  padding: 0.75rem 0;
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+.empty .panel > :not(.head-of, .flats, .code),
+.homeless .panel > :not(.head-of, .flats, .code, .fit),
+.failed .controls {
+  display: none;
+}
+
+/* ---------- choosing a flat ---------- */
+.flats {
+  position: fixed;
+  inset: 1.25rem 22.75rem auto auto;
+  width: 31rem;
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--deep);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--mat);
+}
+.flats::backdrop {
+  background: none;
+}
+.flats ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0.4rem 0.4rem 0.6rem;
+  border-radius: 8px;
+  color: inherit;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.tile .picture {
+  width: 100%;
+  height: 6.25rem;
+  padding: 0.6rem;
+}
+.tile .picture .icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--soft);
+}
+.tile .name {
+  margin: 0.5rem 0.2rem 0;
+  font:
+    600 1.0625rem/1.15 'Barlow Semi Condensed',
+    sans-serif;
+}
+.tile small {
+  margin: 0.2rem 0.2rem 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+.tile:hover {
+  background: var(--mat);
+}
+.tile[aria-current] {
+  background: var(--ink);
+  color: var(--well);
+}
+.tile[aria-current] small {
+  color: #3d6a59;
+}
+
+@media (max-width: 1240px) and (min-width: 821px) {
+  .front {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+  .front .panel {
+    padding-inline: 1.1rem;
+  }
+  .flats {
+    right: 20.75rem;
+  }
+  .place {
+    grid-template-columns: 1fr;
+    row-gap: 0.5rem;
+  }
+  .place .group button {
+    flex: 1;
+  }
+  .result {
+    width: 21rem;
+  }
+  .hero h1 {
+    font-size: 2.375rem;
+  }
+}
+@media (max-width: 1120px) and (min-width: 821px) {
+  .controls .long {
+    display: none;
+  }
+  .controls .short {
+    display: inline;
+  }
+}
+@media (max-width: 960px) and (min-width: 821px) {
+  .front {
+    --edge: 1rem;
+  }
+  .front .kinds {
+    left: var(--edge);
+  }
+  .front .kinds .source,
+  .front .kinds .wide {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 1.875rem;
+  }
+  .front .controls {
+    gap: 0.4rem;
+  }
+  .front .controls .group button {
+    padding: 0 0.55rem;
+  }
+}
+
+/* Where the row gets short, the icons speak for themselves; the words stay for screen readers. */
+@media (max-width: 1360px) {
+  .controls .solo > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .controls .solo {
+    padding: 0 0.8rem;
+  }
+}
+
+/* ---------- a phone held upright: the picture, then the buttons, then the panel ---------- */
+@media (max-width: 820px) and (min-height: 501px), (max-width: 599px) {
+  .front {
+    --edge: 0.75rem;
+    display: block;
+    overflow: auto;
+  }
+  .front .stage {
+    display: grid;
+    grid-template: 'picture' min(62svh, 34rem) 'result' auto 'start' auto 'controls' auto / minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    background: var(--deep);
+  }
+  .front .kinds,
+  .front .lang {
+    top: calc(0.5rem + env(safe-area-inset-top));
+  }
+  .views,
+  .drawing {
+    grid-area: picture;
+    position: relative;
+    background: var(--mat);
+  }
+  .hero {
+    display: contents;
+  }
+  .hero h1 {
+    grid-area: picture;
+    align-self: start;
+    z-index: 1;
+    margin: calc(4.3rem + env(safe-area-inset-top)) var(--edge) 0;
+    font-size: min(1.625rem, 6.6vw);
+    line-height: 1.1;
+    pointer-events: none;
+  }
+  [data-look='later'].ready .now {
+    display: block;
+    grid-area: picture;
+    place-self: start;
+    margin: calc(4.2rem + env(safe-area-inset-top)) var(--edge) 0;
+  }
+  .hero .lead {
+    display: none;
+  }
+  .hero .start {
+    grid-area: start;
+    margin: 0.75rem var(--edge) 0;
+  }
+  .hero :is(.start, .also) {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .stage:has(.result:not([hidden])) .start {
+    display: none; /* the card brings its own */
+  }
+  .start > * {
+    flex: 1 1 auto;
+    padding: 0 0.8rem;
+  }
+  .also,
+  .front .solo {
+    background: var(--mat);
+  }
+  .controls .group {
+    background: var(--well);
+  }
+  .front .controls {
+    grid-area: controls;
+    position: static;
+    flex-wrap: wrap;
+    margin: 0.6rem var(--edge) 0;
+    gap: 0.5rem;
+  }
+  .front .controls .views-of {
+    flex: 1 1 100%;
+  }
+  .result {
+    grid-area: result;
+    position: relative;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    margin: 0.75rem var(--edge) 0;
+    background: var(--mat);
+  }
+  .next > * {
+    background: var(--deep);
+  }
+  .front .loading {
+    top: calc(min(62svh, 34rem) - 3px);
+    bottom: auto;
+  }
+  .front .failed .loading {
+    top: min(31svh, 17rem);
+  }
+  .front .panel {
+    padding: 1.5rem 0.75rem calc(2rem + env(safe-area-inset-bottom));
+  }
+  .flats {
+    inset: auto 0 0;
+    width: auto;
+    max-width: none;
+    max-height: 62svh;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    border-radius: 12px 12px 0 0;
+  }
+  .flats ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The smallest phones: short names for the views, and what does not fit goes into a second row. */
+@media (max-width: 359px) {
+  .hero .start {
+    flex-wrap: wrap;
+  }
+  .front .controls .long {
+    display: none;
+  }
+  .front .controls .short {
+    display: inline;
+  }
+}
+
+/* ---------- a phone on its side: the picture and a narrow panel ---------- */
+@media (max-height: 500px) and (min-width: 600px) {
+  .front {
+    --edge: calc(0.6rem + env(safe-area-inset-left));
+    display: grid;
+    overflow: hidden;
+    grid-template-columns: minmax(0, 1fr) calc(17.5rem + env(safe-area-inset-right));
+  }
+  .front .stage {
+    height: auto;
+    min-height: 0;
+  }
+  .front .kinds {
+    left: var(--edge);
+    top: 0.5rem;
+  }
+  .front .lang {
+    right: 0.5rem;
+    top: 0.5rem;
+  }
+  .hero {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+  .hero .lead {
+    display: none;
+  }
+  .start {
+    margin-top: 0.5rem;
+  }
+  .start > * {
+    height: 2.75rem;
+    padding: 0 1rem;
+  }
+  [data-look='later'] .hero .start,
+  [data-look='first'] .controls {
+    opacity: 0;
+    visibility: hidden;
+  }
+  [data-look='later'].ready .now {
+    display: block;
+    position: absolute;
+    left: var(--edge);
+    top: 3.6rem;
+    font-size: 1.0625rem;
+    max-width: 11.5rem; /* the corner of the flat begins right beside it */
+  }
+  .front .controls {
+    flex-wrap: nowrap;
+    bottom: calc(0.6rem + env(safe-area-inset-bottom));
+    right: 0.4rem;
+    gap: 0.35rem;
+  }
+  .front .controls .long {
+    display: none;
+  }
+  .front .controls .short {
+    display: inline;
+  }
+  .front .controls .group button {
+    min-width: 2.5rem;
+    padding: 0 0.55rem;
+  }
+  .front .controls .solo {
+    padding: 0 0.75rem;
+  }
+  /* The card lies on the panel and leaves the picture alone. */
+  .result {
+    position: fixed;
+    left: auto;
+    right: 0;
+    top: 5rem;
+    bottom: 0;
+    width: calc(17.5rem + env(safe-area-inset-right));
+    padding: 0.5rem calc(0.75rem + env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) 0.75rem;
+    border-radius: 0;
+    overflow-y: auto;
+    z-index: 2;
+  }
+  .result h2 {
+    font-size: 1.375rem;
+  }
+  .result p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .next {
+    margin-top: 0.7rem;
+  }
+  .front .panel {
+    overflow-y: auto;
+    gap: 1.1rem;
+    padding: 0.5rem calc(0.75rem + env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) 0.75rem;
+  }
+  .verdict,
+  .fold {
+    font-size: 0.9rem;
+  }
+  .place {
+    grid-template-columns: 1fr;
+    row-gap: 0.5rem;
+  }
+  .place .group button {
+    flex: 1;
+  }
+  .place p {
+    min-height: 4.125em; /* here it takes three */
+  }
+  .fields label span {
+    min-width: 4.25rem; /* one under the other here: the boxes line up */
+  }
+  #thumb {
+    display: none;
+  }
+  .which {
+    padding-left: 0.75rem;
+  }
+  .front .note {
+    top: auto;
+    bottom: 4.2rem;
+    max-width: 92%;
+    width: max-content;
+  }
+  .flats {
+    inset: 0.5rem calc(18rem + env(safe-area-inset-right)) auto auto;
+    width: calc(100vw - 18.5rem - env(safe-area-inset-right) - env(safe-area-inset-left));
+    max-height: calc(100dvh - 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front *,
+  .front ::before,
+  .front ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}

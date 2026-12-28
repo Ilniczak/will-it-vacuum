@@ -1,0 +1,1579 @@
+{
+ "stamp": {
+  "kind": "added before the results were opened",
+  "size": "full",
+  "homes": null,
+  "code": "e2eb36de8b781b20",
+  "node": "v22.24.0"
+ },
+ "verdicts": [
+  {
+   "id": "H8",
+   "role": "primary",
+   "says": "For a robot that takes the told position as it comes and whose map does not know how wrong it is, the errors of its own scan matcher cost more floor when their order is shuffled than in their own order, both put in from outside.",
+   "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is above 0. Also said: whether it is above 1 point. Always said beside it: the same difference behind a filter (H10) and with a map that is told how big the errors are.",
+   "value": 7.698315,
+   "interval": [6.482118, 9.542246],
+   "chance": 0.00019998,
+   "holds": true,
+   "n": 120,
+   "note": "Median 5.6, above 0 in 120 of 120 homes. Without the runs that gave up: 5.0 (4.4 to 5.7), median 4.1, 114 homes. The whole interval is above 1 point.",
+   "corrected": null,
+   "verdict": "holds"
+  },
+  {
+   "id": "H8h",
+   "role": "secondary",
+   "says": "The same in ProcTHOR houses.",
+   "rule": "As H8, in ProcTHOR houses.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H1",
+   "role": "secondary",
+   "says": "White noise of 3 cm for x and y costs at least 5 points more floor than finding one's place by laser.",
+   "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is at least `edge`.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H3",
+   "role": "secondary",
+   "says": "A constant offset of 4.2 cm costs more floor when the map is true than when the map shares it.",
+   "rule": "flatbot, generated homes: the lower end of the 95 % interval of the mean paired difference is above 0. The offset is there from the start. Slow noise is described, not tested.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H4",
+   "role": "secondary",
+   "says": "Finding its place by laser costs a robot less than 1 point.",
+   "rule": "flatbot, generated homes, senses 'vacuum': the 90 % interval of the mean loss lies within plus and minus `same`.",
+   "value": -0.01900658,
+   "interval": [-0.08193189, 0.03666997],
+   "share": 0.9,
+   "chance": 0.00009999,
+   "holds": true,
+   "n": 120,
+   "corrected": 0.00069993,
+   "verdict": "holds"
+  },
+  {
+   "id": "H9",
+   "role": "secondary",
+   "says": "A plain filter with the wheels removes at least half of what white noise of 3 cm costs, for each of three brains.",
+   "rule": "Generated homes: for flatbot, the snake and BA* alike, the lower end of the 95 % interval of (`left` x loss without the filter - loss with it) is above 0. All three have to pass, so this needs no correction of its own.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H10",
+   "role": "secondary",
+   "says": "Behind a filter, too, the order of the errors makes a difference, in one direction or the other.",
+   "rule": "flatbot, generated homes: the 95 % interval of the mean paired difference, own order minus shuffled, leaves out 0.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H7",
+   "role": "secondary",
+   "says": "In MuJoCo clean floor differs by less than 2 points, and no two conditions clearly change places.",
+   "rule": "The 90 % interval of the mean paired difference lies within plus and minus `body` for every condition, and no two conditions come the other way round unless they lie within `same` of each other in both simulators.",
+   "verdict": "not tested in this run"
+  },
+  {
+   "id": "H6",
+   "role": "count",
+   "says": "No set of shifts opens a way unless the two largest add up to at least the width of the robot less the width of the way.",
+   "rule": "Not one case under the bound by more than `slack`.",
+   "verdict": "not tested in this run"
+  }
+ ],
+ "steps": {
+  "e0": {
+   "rooms": [
+    {
+     "room": "3x3",
+     "runs": 20,
+     "k": 1.162448,
+     "spread": 0.1154169,
+     "r2": 0.9892995
+    },
+    {
+     "room": "4x5",
+     "runs": 20,
+     "k": 1.115299,
+     "spread": 0.09595959,
+     "r2": 0.9947708
+    },
+    {
+     "room": "8x8",
+     "runs": 20,
+     "k": 1.069311,
+     "spread": 0.04021843,
+     "r2": 0.9983186
+    }
+   ],
+   "lanes": [
+    {
+     "what": "lanes",
+     "overlap": 0,
+     "sd": 0.02,
+     "rounds": 400,
+     "missed": 0.03887373,
+     "said": 0.038501,
+     "lanesSay": 0.03645515,
+     "edgesSay": 0.002045858
+    },
+    {
+     "what": "lanes",
+     "overlap": 0,
+     "sd": 0.03,
+     "rounds": 400,
+     "missed": 0.05691998,
+     "said": 0.05633013,
+     "lanesSay": 0.05326134,
+     "edgesSay": 0.003068787
+    },
+    {
+     "what": "lanes",
+     "overlap": 0,
+     "sd": 0.05,
+     "rounds": 400,
+     "missed": 0.09731003,
+     "said": 0.09720388,
+     "lanesSay": 0.09208923,
+     "edgesSay": 0.005114645
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.03,
+     "sd": 0.02,
+     "rounds": 400,
+     "missed": 0.009910934,
+     "said": 0.009679604,
+     "lanesSay": 0.007649363,
+     "edgesSay": 0.002030241
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.03,
+     "sd": 0.03,
+     "rounds": 400,
+     "missed": 0.02435207,
+     "said": 0.02424283,
+     "lanesSay": 0.02119747,
+     "edgesSay": 0.003045361
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.03,
+     "sd": 0.05,
+     "rounds": 400,
+     "missed": 0.06247328,
+     "said": 0.06227339,
+     "lanesSay": 0.05719779,
+     "edgesSay": 0.005075602
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.06,
+     "sd": 0.02,
+     "rounds": 400,
+     "missed": 0.002747771,
+     "said": 0.002728036,
+     "lanesSay": 0.0006663192,
+     "edgesSay": 0.002061717
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.06,
+     "sd": 0.03,
+     "rounds": 400,
+     "missed": 0.009549201,
+     "said": 0.009146397,
+     "lanesSay": 0.006053821,
+     "edgesSay": 0.003092576
+    },
+    {
+     "what": "lanes",
+     "overlap": 0.06,
+     "sd": 0.05,
+     "rounds": 400,
+     "missed": 0.03677059,
+     "said": 0.03649497,
+     "lanesSay": 0.03134068,
+     "edgesSay": 0.005154293
+    }
+   ],
+   "houses": 787,
+   "reach": [
+    {
+     "width": 0.4,
+     "squares": 99.4,
+     "published": 0.9936468,
+     "squaresHere": 0.9936468,
+     "ours": {
+      "share": 0.9949174,
+      "only": [
+       [371],
+       []
+      ]
+     },
+     "theirs": {
+      "share": 0.9936468,
+      "only": [
+       [],
+       []
+      ]
+     }
+    },
+    {
+     "width": 0.76,
+     "squares": 87,
+     "exact": 87,
+     "published": 0.8703939,
+     "squaresHere": 0.8576874,
+     "ours": {
+      "share": 0.8831004,
+      "only": [
+       [20, 118, 139, 161, 193, 317, 379, 527, 545, 627, 685, 686, 743, 746, 865, 869, 956],
+       [25, 56, 79, 134, 389, 695, 750]
+      ]
+     },
+     "theirs": {
+      "share": 0.8703939,
+      "only": [
+       [193],
+       [506]
+      ]
+     }
+    },
+    {
+     "width": 0.915,
+     "squares": 74.7,
+     "exact": 75.9,
+     "published": 0.7585769,
+     "squaresHere": 0.7318933,
+     "ours": {
+      "share": 0.7611182,
+      "only": [
+       [12, 193, 453, 519, 627, 676, 784, 843],
+       [2, 79, 354, 389, 652, 826]
+      ]
+     },
+     "theirs": {
+      "share": 0.7560356,
+      "only": [
+       [193],
+       [354, 826, 829]
+      ]
+     }
+    }
+   ],
+   "different": 5,
+   "apart": [
+    {
+     "house": 193,
+     "width": 0.76,
+     "open": true,
+     "way": 0.965,
+     "why": "the same as theirs once things are counted by their rule"
+    },
+    {
+     "house": 193,
+     "width": 0.915,
+     "open": true,
+     "way": 0.965,
+     "why": "the same as theirs once things are counted by their rule"
+    },
+    {
+     "house": 354,
+     "width": 0.915,
+     "open": false,
+     "way": 0.9143,
+     "why": "its widest way is 0.7 mm too narrow"
+    },
+    {
+     "house": 506,
+     "width": 0.76,
+     "open": false,
+     "way": 0.7596,
+     "why": "its widest way is 0.4 mm too narrow"
+    },
+    {
+     "house": 826,
+     "width": 0.915,
+     "open": false,
+     "way": 0.7817,
+     "why": "the same as theirs once things are counted by their rule"
+    },
+    {
+     "house": 829,
+     "width": 0.915,
+     "open": false,
+     "way": 0.9149,
+     "why": "its widest way is 0.1 mm too narrow"
+    }
+   ],
+   "checks": [
+    {
+     "what": "random robot, 3x3 m",
+     "fine": true
+    },
+    {
+     "what": "random robot, 4x5 m",
+     "fine": true
+    },
+    {
+     "what": "random robot, 8x8 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0 m, 0.02 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0 m, 0.03 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0 m, 0.05 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.03 m, 0.02 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.03 m, 0.03 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.03 m, 0.05 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.06 m, 0.02 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.06 m, 0.03 m",
+     "fine": true
+    },
+    {
+     "what": "lanes, overlap 0.06 m, 0.05 m",
+     "fine": true
+    },
+    {
+     "what": "houses, 5 of 787 differ",
+     "fine": true
+    }
+   ],
+   "fine": true
+  },
+  "e2": {
+   "order": {
+    "homes": [
+     {
+      "home": "gen:1001",
+      "value": 1.543445,
+      "recorded": 0.02582261,
+      "own": 0.0259573,
+      "shuffled": 0.02585301,
+      "bond": 0.9533866
+     },
+     {
+      "home": "gen:1002",
+      "value": 3.614075,
+      "recorded": 0.03314138,
+      "own": 0.03174284,
+      "shuffled": 0.03313978,
+      "bond": 0.9751524
+     },
+     {
+      "home": "gen:1003",
+      "value": 15.71714,
+      "recorded": 0.1072325,
+      "own": 0.1001132,
+      "shuffled": 0.1072201,
+      "bond": 0.9863759
+     },
+     {
+      "home": "gen:1004",
+      "value": 1.303825,
+      "recorded": 0.02856976,
+      "own": 0.02881655,
+      "shuffled": 0.0285016,
+      "bond": 1.006305
+     },
+     {
+      "home": "gen:1005",
+      "value": 14.99233,
+      "recorded": 0.06234077,
+      "own": 0.06323066,
+      "shuffled": 0.06238962,
+      "bond": 0.9586162
+     },
+     {
+      "home": "gen:1006",
+      "value": 5.609765,
+      "recorded": 0.05727425,
+      "own": 0.05901862,
+      "shuffled": 0.0572666,
+      "bond": 0.9574381
+     },
+     {
+      "home": "gen:1007",
+      "value": 50.12373,
+      "recorded": 0.1330186,
+      "own": 0.1316877,
+      "shuffled": 0.1328365,
+      "bond": 0.9155845
+     },
+     {
+      "home": "gen:1008",
+      "value": 19.4122,
+      "recorded": 0.06911054,
+      "own": 0.06997578,
+      "shuffled": 0.06915053,
+      "bond": 0.9032493
+     },
+     {
+      "home": "gen:1009",
+      "value": 27.31545,
+      "recorded": 0.1196032,
+      "own": 0.1216939,
+      "shuffled": 0.1195524,
+      "bond": 0.8716064
+     },
+     {
+      "home": "gen:1010",
+      "value": 11.69491,
+      "recorded": 0.0702763,
+      "own": 0.07278798,
+      "shuffled": 0.07031356,
+      "bond": 0.9724563
+     },
+     {
+      "home": "gen:1011",
+      "value": 7.732,
+      "recorded": 0.06274694,
+      "own": 0.06716791,
+      "shuffled": 0.06277946,
+      "bond": 0.9119623
+     },
+     {
+      "home": "gen:1012",
+      "value": 3.127865,
+      "recorded": 0.03325309,
+      "own": 0.03252452,
+      "shuffled": 0.03328188,
+      "bond": 0.8274776
+     },
+     {
+      "home": "gen:1013",
+      "value": 0.306395,
+      "recorded": 0.01962412,
+      "own": 0.02024595,
+      "shuffled": 0.01955559,
+      "bond": 0.9401183
+     },
+     {
+      "home": "gen:1014",
+      "value": 1.39877,
+      "recorded": 0.033581,
+      "own": 0.03367774,
+      "shuffled": 0.03356751,
+      "bond": 0.9930257
+     },
+     {
+      "home": "gen:1015",
+      "value": 2.38084,
+      "recorded": 0.03698609,
+      "own": 0.03776647,
+      "shuffled": 0.03704998,
+      "bond": 0.9723037
+     },
+     {
+      "home": "gen:1016",
+      "value": 11.34437,
+      "recorded": 0.07671807,
+      "own": 0.07596142,
+      "shuffled": 0.07673159,
+      "bond": 0.959103
+     },
+     {
+      "home": "gen:1017",
+      "value": 10.51989,
+      "recorded": 0.03379573,
+      "own": 0.03483984,
+      "shuffled": 0.03387722,
+      "bond": 0.9551076
+     },
+     {
+      "home": "gen:1018",
+      "value": 6.465745,
+      "recorded": 0.05186785,
+      "own": 0.05146024,
+      "shuffled": 0.0518356,
+      "bond": 0.9255758
+     },
+     {
+      "home": "gen:1019",
+      "value": 1.45986,
+      "recorded": 0.02966547,
+      "own": 0.02748122,
+      "shuffled": 0.02969644,
+      "bond": 0.9779784
+     },
+     {
+      "home": "gen:1020",
+      "value": 3.37475,
+      "recorded": 0.0550533,
+      "own": 0.05547132,
+      "shuffled": 0.05519016,
+      "bond": 0.8798518
+     },
+     {
+      "home": "gen:1021",
+      "value": 10.22997,
+      "recorded": 0.05767671,
+      "own": 0.05741387,
+      "shuffled": 0.05766062,
+      "bond": 0.9061937
+     },
+     {
+      "home": "gen:1022",
+      "value": 3.28572,
+      "recorded": 0.05709196,
+      "own": 0.05772574,
+      "shuffled": 0.05706059,
+      "bond": 0.8645843
+     },
+     {
+      "home": "gen:1023",
+      "value": 12.11889,
+      "recorded": 0.1207671,
+      "own": 0.1158368,
+      "shuffled": 0.1208482,
+      "bond": 0.9620251
+     },
+     {
+      "home": "gen:1024",
+      "value": 4.257225,
+      "recorded": 0.05530114,
+      "own": 0.05473164,
+      "shuffled": 0.05531825,
+      "bond": 0.9341025
+     },
+     {
+      "home": "gen:1025",
+      "value": 6.27448,
+      "recorded": 0.04950989,
+      "own": 0.04827285,
+      "shuffled": 0.04951797,
+      "bond": 0.8803745
+     },
+     {
+      "home": "gen:1026",
+      "value": 2.78733,
+      "recorded": 0.03118818,
+      "own": 0.03149071,
+      "shuffled": 0.03113766,
+      "bond": 0.9270713
+     },
+     {
+      "home": "gen:1027",
+      "value": 3.96727,
+      "recorded": 0.03700249,
+      "own": 0.03772485,
+      "shuffled": 0.03692558,
+      "bond": 1.038207
+     },
+     {
+      "home": "gen:1028",
+      "value": 2.005055,
+      "recorded": 0.02420969,
+      "own": 0.02380967,
+      "shuffled": 0.02420308,
+      "bond": 0.9565182
+     },
+     {
+      "home": "gen:1029",
+      "value": 1.44802,
+      "recorded": 0.02593634,
+      "own": 0.02608569,
+      "shuffled": 0.02596009,
+      "bond": 0.8928464
+     },
+     {
+      "home": "gen:1030",
+      "value": 4.687865,
+      "recorded": 0.04782175,
+      "own": 0.04785553,
+      "shuffled": 0.04781187,
+      "bond": 0.9952511
+     },
+     {
+      "home": "gen:1031",
+      "value": 20.73523,
+      "recorded": 0.06620103,
+      "own": 0.06824598,
+      "shuffled": 0.06613193,
+      "bond": 0.8724508
+     },
+     {
+      "home": "gen:1032",
+      "value": 8.37874,
+      "recorded": 0.06754819,
+      "own": 0.06796888,
+      "shuffled": 0.06757518,
+      "bond": 0.9310286
+     },
+     {
+      "home": "gen:1033",
+      "value": 9.545235,
+      "recorded": 0.06311148,
+      "own": 0.06134501,
+      "shuffled": 0.06312013,
+      "bond": 0.9678573
+     },
+     {
+      "home": "gen:1034",
+      "value": 5.609465,
+      "recorded": 0.0444808,
+      "own": 0.04548884,
+      "shuffled": 0.04452991,
+      "bond": 0.9413578
+     },
+     {
+      "home": "gen:1035",
+      "value": 1.510615,
+      "recorded": 0.02433133,
+      "own": 0.02510809,
+      "shuffled": 0.02429368,
+      "bond": 0.881291
+     },
+     {
+      "home": "gen:1036",
+      "value": 30.06206,
+      "recorded": 0.07246689,
+      "own": 0.07791571,
+      "shuffled": 0.07237387,
+      "bond": 0.9322764
+     },
+     {
+      "home": "gen:1037",
+      "value": 3.050915,
+      "recorded": 0.02856413,
+      "own": 0.02848913,
+      "shuffled": 0.02856217,
+      "bond": 0.92657
+     },
+     {
+      "home": "gen:1038",
+      "value": 3.032675,
+      "recorded": 0.04541697,
+      "own": 0.0454967,
+      "shuffled": 0.04537463,
+      "bond": 1.035948
+     },
+     {
+      "home": "gen:1039",
+      "value": 10.2539,
+      "recorded": 0.06687979,
+      "own": 0.06477347,
+      "shuffled": 0.06688827,
+      "bond": 0.9671303
+     },
+     {
+      "home": "gen:1040",
+      "value": 4.09443,
+      "recorded": 0.05444693,
+      "own": 0.05313126,
+      "shuffled": 0.05447055,
+      "bond": 1.051762
+     },
+     {
+      "home": "gen:1041",
+      "value": 1.992955,
+      "recorded": 0.0545736,
+      "own": 0.0541715,
+      "shuffled": 0.05463553,
+      "bond": 0.9418034
+     },
+     {
+      "home": "gen:1042",
+      "value": 7.09778,
+      "recorded": 0.04021276,
+      "own": 0.03898404,
+      "shuffled": 0.04013353,
+      "bond": 0.9075895
+     },
+     {
+      "home": "gen:1043",
+      "value": 6.050885,
+      "recorded": 0.06311706,
+      "own": 0.06507396,
+      "shuffled": 0.06311976,
+      "bond": 0.928328
+     },
+     {
+      "home": "gen:1044",
+      "value": 2.19506,
+      "recorded": 0.04888934,
+      "own": 0.0507874,
+      "shuffled": 0.04889905,
+      "bond": 0.8296397
+     },
+     {
+      "home": "gen:1045",
+      "value": 4.853695,
+      "recorded": 0.05253405,
+      "own": 0.05339892,
+      "shuffled": 0.05252259,
+      "bond": 0.9569647
+     },
+     {
+      "home": "gen:1046",
+      "value": 15.38851,
+      "recorded": 0.1264687,
+      "own": 0.1305243,
+      "shuffled": 0.1264663,
+      "bond": 0.9469897
+     },
+     {
+      "home": "gen:1047",
+      "value": 6.891205,
+      "recorded": 0.0431285,
+      "own": 0.04341141,
+      "shuffled": 0.04309499,
+      "bond": 0.8986683
+     },
+     {
+      "home": "gen:1048",
+      "value": 4.69223,
+      "recorded": 0.03663617,
+      "own": 0.03756307,
+      "shuffled": 0.03668599,
+      "bond": 0.9309662
+     },
+     {
+      "home": "gen:1049",
+      "value": 10.78671,
+      "recorded": 0.06116961,
+      "own": 0.05962398,
+      "shuffled": 0.06116012,
+      "bond": 0.9275948
+     },
+     {
+      "home": "gen:1050",
+      "value": 8.087835,
+      "recorded": 0.08523974,
+      "own": 0.08221035,
+      "shuffled": 0.08518792,
+      "bond": 0.9430999
+     },
+     {
+      "home": "gen:1051",
+      "value": 8.29047,
+      "recorded": 0.06180376,
+      "own": 0.06073332,
+      "shuffled": 0.06189828,
+      "bond": 0.8582759
+     },
+     {
+      "home": "gen:1052",
+      "value": 4.75916,
+      "recorded": 0.04530492,
+      "own": 0.0457414,
+      "shuffled": 0.04529435,
+      "bond": 1.001356
+     },
+     {
+      "home": "gen:1053",
+      "value": 2.29564,
+      "recorded": 0.04435443,
+      "own": 0.04442191,
+      "shuffled": 0.044445,
+      "bond": 0.9741011
+     },
+     {
+      "home": "gen:1054",
+      "value": 14.34666,
+      "recorded": 0.05915469,
+      "own": 0.05791074,
+      "shuffled": 0.05911536,
+      "bond": 0.9223161
+     },
+     {
+      "home": "gen:1055",
+      "value": 2.59647,
+      "recorded": 0.04403727,
+      "own": 0.04308376,
+      "shuffled": 0.0439933,
+      "bond": 0.7334045
+     },
+     {
+      "home": "gen:1056",
+      "value": 5.74947,
+      "recorded": 0.05141503,
+      "own": 0.05431324,
+      "shuffled": 0.05145208,
+      "bond": 0.8138229
+     },
+     {
+      "home": "gen:1057",
+      "value": 4.8445,
+      "recorded": 0.04099236,
+      "own": 0.04097724,
+      "shuffled": 0.04094525,
+      "bond": 0.9218842
+     },
+     {
+      "home": "gen:1058",
+      "value": 10.42496,
+      "recorded": 0.06029393,
+      "own": 0.06319653,
+      "shuffled": 0.06024806,
+      "bond": 0.9669728
+     },
+     {
+      "home": "gen:1059",
+      "value": 6.002145,
+      "recorded": 0.04755197,
+      "own": 0.04793882,
+      "shuffled": 0.04755325,
+      "bond": 0.8554182
+     },
+     {
+      "home": "gen:1060",
+      "value": 11.02374,
+      "recorded": 0.05858314,
+      "own": 0.06172995,
+      "shuffled": 0.05859444,
+      "bond": 0.9088715
+     },
+     {
+      "home": "gen:1061",
+      "value": 3.628485,
+      "recorded": 0.03453378,
+      "own": 0.03349476,
+      "shuffled": 0.03453524,
+      "bond": 1.013709
+     },
+     {
+      "home": "gen:1062",
+      "value": 11.79809,
+      "recorded": 0.06787187,
+      "own": 0.06702833,
+      "shuffled": 0.06794623,
+      "bond": 0.889627
+     },
+     {
+      "home": "gen:1063",
+      "value": 7.21747,
+      "recorded": 0.05431767,
+      "own": 0.05632568,
+      "shuffled": 0.05434376,
+      "bond": 0.941951
+     },
+     {
+      "home": "gen:1064",
+      "value": 7.342545,
+      "recorded": 0.06443435,
+      "own": 0.06465326,
+      "shuffled": 0.0644353,
+      "bond": 0.8092229
+     },
+     {
+      "home": "gen:1065",
+      "value": 2.45689,
+      "recorded": 0.05483287,
+      "own": 0.05557367,
+      "shuffled": 0.05481313,
+      "bond": 0.6504325
+     },
+     {
+      "home": "gen:1066",
+      "value": 0.41962,
+      "recorded": 0.01709721,
+      "own": 0.01678604,
+      "shuffled": 0.01708084,
+      "bond": 1.073332
+     },
+     {
+      "home": "gen:1067",
+      "value": 0.03809,
+      "recorded": 0.01531,
+      "own": 0.01515415,
+      "shuffled": 0.01536411,
+      "bond": 1.039239
+     },
+     {
+      "home": "gen:1068",
+      "value": 2.123345,
+      "recorded": 0.04622565,
+      "own": 0.04606457,
+      "shuffled": 0.04623769,
+      "bond": 0.8985999
+     },
+     {
+      "home": "gen:1069",
+      "value": 7.950965,
+      "recorded": 0.05246823,
+      "own": 0.05284836,
+      "shuffled": 0.05249207,
+      "bond": 0.9348099
+     },
+     {
+      "home": "gen:1070",
+      "value": 5.1752,
+      "recorded": 0.05011175,
+      "own": 0.05246925,
+      "shuffled": 0.05007573,
+      "bond": 0.9206897
+     },
+     {
+      "home": "gen:1071",
+      "value": 7.69621,
+      "recorded": 0.05838909,
+      "own": 0.05793463,
+      "shuffled": 0.05841425,
+      "bond": 0.8687845
+     },
+     {
+      "home": "gen:1072",
+      "value": 2.87035,
+      "recorded": 0.02440946,
+      "own": 0.02466015,
+      "shuffled": 0.02441858,
+      "bond": 0.9363524
+     },
+     {
+      "home": "gen:1073",
+      "value": 7.09108,
+      "recorded": 0.06999735,
+      "own": 0.06839815,
+      "shuffled": 0.07003154,
+      "bond": 0.9397684
+     },
+     {
+      "home": "gen:1074",
+      "value": 9.683165,
+      "recorded": 0.05011455,
+      "own": 0.05021272,
+      "shuffled": 0.05005569,
+      "bond": 0.9204119
+     },
+     {
+      "home": "gen:1075",
+      "value": 4.15741,
+      "recorded": 0.03910434,
+      "own": 0.03852979,
+      "shuffled": 0.03908769,
+      "bond": 0.9154914
+     },
+     {
+      "home": "gen:1076",
+      "value": 3.03506,
+      "recorded": 0.03682868,
+      "own": 0.03740532,
+      "shuffled": 0.0367761,
+      "bond": 0.9122586
+     },
+     {
+      "home": "gen:1077",
+      "value": 14.60589,
+      "recorded": 0.05438892,
+      "own": 0.05454777,
+      "shuffled": 0.0543728,
+      "bond": 0.8821977
+     },
+     {
+      "home": "gen:1078",
+      "value": 16.88881,
+      "recorded": 0.1012555,
+      "own": 0.1035255,
+      "shuffled": 0.1012312,
+      "bond": 0.9461914
+     },
+     {
+      "home": "gen:1079",
+      "value": 10.11583,
+      "recorded": 0.06863456,
+      "own": 0.0672185,
+      "shuffled": 0.0686214,
+      "bond": 0.9566885
+     },
+     {
+      "home": "gen:1080",
+      "value": 32.23689,
+      "recorded": 0.09993083,
+      "own": 0.1040275,
+      "shuffled": 0.09993549,
+      "bond": 0.9214395
+     },
+     {
+      "home": "gen:1081",
+      "value": 0.712005,
+      "recorded": 0.01370827,
+      "own": 0.01374749,
+      "shuffled": 0.01372442,
+      "bond": 0.8709386
+     },
+     {
+      "home": "gen:1082",
+      "value": 2.59805,
+      "recorded": 0.03945281,
+      "own": 0.03826787,
+      "shuffled": 0.03946834,
+      "bond": 0.9108351
+     },
+     {
+      "home": "gen:1083",
+      "value": 6.351,
+      "recorded": 0.06307346,
+      "own": 0.06183115,
+      "shuffled": 0.06302034,
+      "bond": 1.00977
+     },
+     {
+      "home": "gen:1084",
+      "value": 4.768325,
+      "recorded": 0.06151079,
+      "own": 0.06186871,
+      "shuffled": 0.06145491,
+      "bond": 1.015441
+     },
+     {
+      "home": "gen:1085",
+      "value": 12.81851,
+      "recorded": 0.06560295,
+      "own": 0.06287066,
+      "shuffled": 0.06561844,
+      "bond": 0.8845477
+     },
+     {
+      "home": "gen:1086",
+      "value": 11.2421,
+      "recorded": 0.06662994,
+      "own": 0.06644513,
+      "shuffled": 0.06671353,
+      "bond": 0.9785238
+     },
+     {
+      "home": "gen:1087",
+      "value": 8.764785,
+      "recorded": 0.05842129,
+      "own": 0.06179106,
+      "shuffled": 0.05844555,
+      "bond": 0.8920652
+     },
+     {
+      "home": "gen:1088",
+      "value": 0.86811,
+      "recorded": 0.04474548,
+      "own": 0.04480983,
+      "shuffled": 0.04469985,
+      "bond": 1.01274
+     },
+     {
+      "home": "gen:1089",
+      "value": 4.82386,
+      "recorded": 0.05081248,
+      "own": 0.05441369,
+      "shuffled": 0.05086587,
+      "bond": 0.9915376
+     },
+     {
+      "home": "gen:1090",
+      "value": 3.457085,
+      "recorded": 0.03875392,
+      "own": 0.03920247,
+      "shuffled": 0.03869955,
+      "bond": 0.997516
+     },
+     {
+      "home": "gen:1091",
+      "value": 7.00814,
+      "recorded": 0.06278404,
+      "own": 0.06272016,
+      "shuffled": 0.06282294,
+      "bond": 0.9969794
+     },
+     {
+      "home": "gen:1092",
+      "value": 10.80757,
+      "recorded": 0.07733038,
+      "own": 0.07780126,
+      "shuffled": 0.07736477,
+      "bond": 0.9979611
+     },
+     {
+      "home": "gen:1093",
+      "value": 1.991145,
+      "recorded": 0.03221493,
+      "own": 0.03118071,
+      "shuffled": 0.03214675,
+      "bond": 0.9549874
+     },
+     {
+      "home": "gen:1094",
+      "value": 5.396095,
+      "recorded": 0.03327015,
+      "own": 0.03274839,
+      "shuffled": 0.03327647,
+      "bond": 0.9515971
+     },
+     {
+      "home": "gen:1095",
+      "value": 7.757695,
+      "recorded": 0.05879092,
+      "own": 0.05508569,
+      "shuffled": 0.05881239,
+      "bond": 0.916307
+     },
+     {
+      "home": "gen:1096",
+      "value": 6.50419,
+      "recorded": 0.04858598,
+      "own": 0.05151729,
+      "shuffled": 0.04854054,
+      "bond": 0.9463708
+     },
+     {
+      "home": "gen:1097",
+      "value": 8.865115,
+      "recorded": 0.06617531,
+      "own": 0.06750959,
+      "shuffled": 0.06620929,
+      "bond": 0.953532
+     },
+     {
+      "home": "gen:1098",
+      "value": 0.81023,
+      "recorded": 0.01824817,
+      "own": 0.01875026,
+      "shuffled": 0.01822456,
+      "bond": 0.8860351
+     },
+     {
+      "home": "gen:1099",
+      "value": 0.80031,
+      "recorded": 0.01907199,
+      "own": 0.0185257,
+      "shuffled": 0.01903013,
+      "bond": 0.8484745
+     },
+     {
+      "home": "gen:1100",
+      "value": 9.13885,
+      "recorded": 0.07466599,
+      "own": 0.07466818,
+      "shuffled": 0.07468305,
+      "bond": 0.9185863
+     },
+     {
+      "home": "gen:1101",
+      "value": 2.942005,
+      "recorded": 0.03440889,
+      "own": 0.03487671,
+      "shuffled": 0.03442401,
+      "bond": 1.010075
+     },
+     {
+      "home": "gen:1102",
+      "value": 17.16213,
+      "recorded": 0.1218932,
+      "own": 0.1256199,
+      "shuffled": 0.1219756,
+      "bond": 0.9363339
+     },
+     {
+      "home": "gen:1103",
+      "value": 6.15079,
+      "recorded": 0.05219905,
+      "own": 0.05176211,
+      "shuffled": 0.0522459,
+      "bond": 0.8485911
+     },
+     {
+      "home": "gen:1104",
+      "value": 1.555295,
+      "recorded": 0.03519807,
+      "own": 0.03401081,
+      "shuffled": 0.03511056,
+      "bond": 0.9423423
+     },
+     {
+      "home": "gen:1105",
+      "value": 2.853805,
+      "recorded": 0.05130636,
+      "own": 0.05198589,
+      "shuffled": 0.0513445,
+      "bond": 0.9941248
+     },
+     {
+      "home": "gen:1106",
+      "value": 1.81714,
+      "recorded": 0.02584819,
+      "own": 0.02544475,
+      "shuffled": 0.02585506,
+      "bond": 1.002057
+     },
+     {
+      "home": "gen:1107",
+      "value": 7.598595,
+      "recorded": 0.07169079,
+      "own": 0.07315572,
+      "shuffled": 0.07168476,
+      "bond": 0.9944869
+     },
+     {
+      "home": "gen:1108",
+      "value": 1.954795,
+      "recorded": 0.02819716,
+      "own": 0.02967779,
+      "shuffled": 0.02820194,
+      "bond": 1.010662
+     },
+     {
+      "home": "gen:1109",
+      "value": 2.90027,
+      "recorded": 0.04038872,
+      "own": 0.03931021,
+      "shuffled": 0.04049768,
+      "bond": 1.01062
+     },
+     {
+      "home": "gen:1110",
+      "value": 21.83407,
+      "recorded": 0.07291425,
+      "own": 0.07250898,
+      "shuffled": 0.07297878,
+      "bond": 0.8678375
+     },
+     {
+      "home": "gen:1111",
+      "value": 13.66079,
+      "recorded": 0.0812085,
+      "own": 0.0787122,
+      "shuffled": 0.08116374,
+      "bond": 0.9703588
+     },
+     {
+      "home": "gen:1112",
+      "value": 0.6392,
+      "recorded": 0.01909429,
+      "own": 0.02001671,
+      "shuffled": 0.01911967,
+      "bond": 0.9833444
+     },
+     {
+      "home": "gen:1113",
+      "value": 12.86276,
+      "recorded": 0.1053974,
+      "own": 0.102569,
+      "shuffled": 0.1054045,
+      "bond": 0.9594261
+     },
+     {
+      "home": "gen:1114",
+      "value": 3.805795,
+      "recorded": 0.02969415,
+      "own": 0.02855484,
+      "shuffled": 0.0297046,
+      "bond": 0.887349
+     },
+     {
+      "home": "gen:1115",
+      "value": 3.7884,
+      "recorded": 0.03521744,
+      "own": 0.03683492,
+      "shuffled": 0.03530385,
+      "bond": 0.9507597
+     },
+     {
+      "home": "gen:1116",
+      "value": 0.5039,
+      "recorded": 0.035479,
+      "own": 0.03640253,
+      "shuffled": 0.03546886,
+      "bond": 0.7109949
+     },
+     {
+      "home": "gen:1117",
+      "value": 46.14804,
+      "recorded": 0.1021608,
+      "own": 0.1003169,
+      "shuffled": 0.1021153,
+      "bond": 0.9673991
+     },
+     {
+      "home": "gen:1118",
+      "value": 5.4783,
+      "recorded": 0.03949003,
+      "own": 0.04103392,
+      "shuffled": 0.0395202,
+      "bond": 0.9368906
+     },
+     {
+      "home": "gen:1119",
+      "value": 3.977435,
+      "recorded": 0.05445642,
+      "own": 0.05592021,
+      "shuffled": 0.05451578,
+      "bond": 0.9208015
+     },
+     {
+      "home": "gen:1120",
+      "value": 9.007165,
+      "recorded": 0.06673036,
+      "own": 0.06727052,
+      "shuffled": 0.06676361,
+      "bond": 0.9846069
+     }
+    ],
+    "steps": [
+     {
+      "a": "shuffled",
+      "b": "own order",
+      "what": "the order of the errors (H8)",
+      "n": 120,
+      "mean": 7.698315,
+      "interval": [6.482118, 9.542246],
+      "narrow": [6.673263, 9.180514],
+      "median": 5.609615,
+      "spread": 7.964454,
+      "least": 0.03809,
+      "most": 50.12373,
+      "sign": 1,
+      "equal": false,
+      "says": "more"
+     }
+    ],
+    "strict": [
+     {
+      "what": "All homes",
+      "n": 120,
+      "mean": 7.698315,
+      "interval": [6.482118, 9.542246],
+      "narrow": [6.673263, 9.180514],
+      "median": 5.609615,
+      "spread": 7.964454,
+      "least": 0.03809,
+      "most": 50.12373
+     },
+     {
+      "what": "Without runs that gave up",
+      "n": 114,
+      "mean": 4.989161,
+      "interval": [4.370333, 5.686298],
+      "narrow": [4.472422, 5.562043],
+      "median": 4.072905,
+      "spread": 3.544264,
+      "least": 0.03809,
+      "most": 16.88881
+     },
+     {
+      "what": "Only homes where the two errors came out within 10 % of each other",
+      "n": 120,
+      "mean": 7.698315,
+      "interval": [6.482118, 9.542246],
+      "narrow": [6.673263, 9.180514],
+      "median": 5.609615,
+      "spread": 7.964454,
+      "least": 0.03809,
+      "most": 50.12373
+     },
+     {
+      "what": "Only homes where the error in its own order had nothing left to do with the place",
+      "n": 120,
+      "mean": 7.698315,
+      "interval": [6.482118, 9.542246],
+      "narrow": [6.673263, 9.180514],
+      "median": 5.609615,
+      "spread": 7.964454,
+      "least": 0.03809,
+      "most": 50.12373
+     },
+     {
+      "what": "Counted on all bare floor of the home, also behind ways that count as too narrow",
+      "n": 120,
+      "mean": 7.125598,
+      "interval": [6.045932, 8.758556],
+      "narrow": [6.217195, 8.429762],
+      "median": 5.336752,
+      "spread": 7.044839,
+      "least": 0.268765,
+      "most": 43.56393
+     },
+     {
+      "what": "Floor clean after 20 minutes",
+      "n": 120,
+      "mean": 15.73698,
+      "interval": [13.87709, 17.66771],
+      "narrow": [14.19111, 17.35362],
+      "median": 15.59877,
+      "spread": 10.53714,
+      "least": 0.03809,
+      "most": 41.05826
+     },
+     {
+      "what": "Floor clean after 30 minutes",
+      "n": 120,
+      "mean": 15.75222,
+      "interval": [13.4658, 18.30608],
+      "narrow": [13.82909, 17.83743],
+      "median": 13.00124,
+      "spread": 13.25387,
+      "least": 0.03809,
+      "most": 57.63399
+     }
+    ],
+    "sized": 0.7879015
+   },
+   "others": [
+    {
+     "label": "flatbot, generated homes",
+     "kind": "b",
+     "n": 120,
+     "mean": 7.698315,
+     "interval": [6.482118, 9.542246],
+     "narrow": [6.673263, 9.180514],
+     "median": 5.609615,
+     "spread": 7.964454,
+     "least": 0.03809,
+     "most": 50.12373
+    }
+   ],
+   "ranks": [
+    {
+     "key": "ate",
+     "name": "absolute",
+     "n": 120,
+     "mean": 0.07083333,
+     "interval": [-0.02479299, 0.1639076],
+     "narrow": [-0.008622414, 0.1469231],
+     "median": 0.5,
+     "spread": 0.5157023,
+     "least": -1,
+     "most": 1
+    },
+    {
+     "key": "aligned",
+     "name": "after the best shift and turn",
+     "n": 120,
+     "mean": 0.7416667,
+     "interval": [0.6823465, 0.7924396],
+     "narrow": [0.6919416, 0.7839249],
+     "median": 1,
+     "spread": 0.2969264,
+     "least": -0.5,
+     "most": 1
+    },
+    {
+     "key": "perMetre",
+     "name": "per metre",
+     "n": 120,
+     "mean": 0.9958333,
+     "interval": [0.9791667, 1.000686],
+     "narrow": [0.9791667, 1.000686],
+     "median": 1,
+     "spread": 0.04564355,
+     "least": 0.5,
+     "most": 1
+    },
+    {
+     "key": "passToPass",
+     "name": "from pass to pass",
+     "n": 120,
+     "mean": 0.9375,
+     "interval": [0.8988301, 0.9655072],
+     "narrow": [0.9061095, 0.9592597],
+     "median": 1,
+     "spread": 0.1660528,
+     "least": 0.5,
+     "most": 1
+    }
+   ],
+   "strips": [
+    {
+     "condition": "scan",
+     "found": -0.1492326,
+     "said": 0.009810385,
+     "nearer": 0.005367823
+    },
+    {
+     "condition": "own order",
+     "found": 1.490142,
+     "said": 1.812311,
+     "nearer": 0.933705
+    },
+    {
+     "condition": "shuffled",
+     "found": 5.845202,
+     "said": 7.032594,
+     "nearer": 3.630561
+    }
+   ],
+   "conditions": [
+    {
+     "brain": "flatbot",
+     "kind": "generated homes",
+     "condition": "scan",
+     "n": 120,
+     "mean": -0.01900658,
+     "interval": [-0.0951215, 0.04781451],
+     "narrow": [-0.08193189, 0.03666997],
+     "median": 0.023565,
+     "spread": 0.395675,
+     "least": -1.33615,
+     "most": 0.809875
+    },
+    {
+     "brain": "flatbot",
+     "kind": "generated homes",
+     "condition": "own order",
+     "n": 120,
+     "mean": 1.84902,
+     "interval": [1.61815, 2.245569],
+     "narrow": [1.649924, 2.178466],
+     "median": 1.480638,
+     "spread": 1.606747,
+     "least": -0.24063,
+     "most": 14.31064
+    },
+    {
+     "brain": "flatbot",
+     "kind": "generated homes",
+     "condition": "shuffled",
+     "n": 120,
+     "mean": 9.547335,
+     "interval": [8.159596, 11.6942],
+     "narrow": [8.377361, 11.31456],
+     "median": 6.828968,
+     "spread": 9.251107,
+     "least": 0.52538,
+     "most": 64.43438
+    }
+   ],
+   "hypotheses": {
+    "H8": {
+     "value": 7.698315,
+     "interval": [6.482118, 9.542246],
+     "chance": 0.00019998,
+     "holds": true,
+     "n": 120,
+     "note": "Median 5.6, above 0 in 120 of 120 homes. Without the runs that gave up: 5.0 (4.4 to 5.7), median 4.1, 114 homes. The whole interval is above 1 point."
+    },
+    "H4": {
+     "value": -0.01900658,
+     "interval": [-0.08193189, 0.03666997],
+     "share": 0.9,
+     "chance": 0.00009999,
+     "holds": true,
+     "n": 120
+    }
+   }
+  }
+ }
+}
