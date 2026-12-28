@@ -116,6 +116,8 @@ export const TEXT = {
     onwardHumanoidHint: 'It finds your things and puts them away',
     source: '“Will it vacuum?” is open source.',
     sourceLink: 'See the code on GitHub',
+    sibling: 'Another robot, another question:',
+    siblingLink: 'Will it carry a mug?',
     scene: '3D model of the flat with the robot at work. Arrow keys turn the view, the space bar pauses.',
 
     undock: 'Leaving the dock',
@@ -263,6 +265,8 @@ export const TEXT = {
     onwardHumanoidHint: 'Znajdzie rzeczy i odłoży je na miejsce',
     source: '„Will it vacuum?” ma otwarty kod.',
     sourceLink: 'Zobacz go na GitHubie',
+    sibling: 'Inny robot, inne pytanie:',
+    siblingLink: 'Czy doniesie kubek?',
     scene: 'Model 3D mieszkania z pracującym robotem. Strzałki obracają widok, spacja zatrzymuje.',
 
     undock: 'Wyjeżdża ze stacji',

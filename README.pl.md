@@ -90,9 +90,13 @@ _Punkt to jedna setna podłogi. Minus znaczy, że pomieszane błędy kosztują m
 
 Sporą część tych średnich robią roboty, które się poddały: bez nich 8,4 zmienia się w 5,0, a w środkowym mieszkaniu w 4,0. Dwa z dziewięciu testów się nie powiodły, żaden z nich nie dotyczył kolejności. Wszystko to symulacja i nikt z zewnątrz jeszcze jej nie ocenił. Więcej po angielsku: [badanie](docs/study.md) i [artykuł](docs/paper/paper.pdf).
 
+## Drugi robot
+
+Robot sprzątający musi się tylko zmieścić. [Will it carry?](https://github.com/Ilniczak/will-it-carry/blob/main/README.pl.md) sprawdza, czy robot z dwoma ramionami przyniesie kubek ze stołu do kuchni, także w Twoim pokoju.
+
 ## Kto to zrobił
 
-Projekt i badanie zaczął i prowadzi [Dominik Ilnicki](https://github.com/ilniczak), i to on za nie odpowiada. Kod, przejazdy i teksty wykonał na jego polecenie system AI, Claude firmy Anthropic: [kto co zrobił](docs/who-did-what.md) (po angielsku).
+Projekt i badanie zaczął i prowadzi [Dominik Ilnicki](https://github.com/ilniczak), i to on za nie odpowiada. Kod, przejazdy i teksty powstały na jego polecenie za pomocą narzędzi AI: [kto co zrobił](docs/who-did-what.md) (po angielsku).
 
 Kod jest na [licencji MIT](LICENSE).
 

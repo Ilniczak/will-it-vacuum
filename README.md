@@ -8,7 +8,7 @@
 
 - **It starts with an empty map** and a laser, finds its way, cleans and drives home. The film is one such run, sped up.
 - **The page says whether your robot fits** and, where it does not, what to move and how far.
-- **No account, nothing to install.** It is all simulated, and your flat stays in your browser.
+- **It runs in your browser.** This is a robot vacuum simulator with no account and nothing to install, and your flat stays with you.
 
 [Will it fit](#will-your-robot-fit) · [write a brain](#race-your-own-brain) · [two legs](#a-robot-on-two-legs) · [run it yourself](#on-your-own-computer) · [Gazebo, ROS 2, MuJoCo](#in-other-simulators) · [the study](#the-study) · [po polsku](README.pl.md)
 
@@ -124,25 +124,9 @@ In 14 flats, with one run each, it cleaned nearly the same share of the floor in
 
 A robot that finds its place by laser is always a little wrong. Does only the size of these errors matter, or also their order? [The study](docs/study.md) records them and plays them back to a robot that is otherwise told its place: once in their own order, once shuffled.
 
-In 120 simulated homes set aside for this, the shuffled errors left more floor dirty in every single one: on average 12.9% of it instead of 4.5%, in the middle home 9.7% instead of 4.1%. But it depends on what the robot does with the positions it is told:
+In 120 simulated homes set aside for this, the shuffled errors left more floor dirty in every single one: on average 12.9% of it instead of 4.5%, in the middle home 9.7% instead of 4.1%. Robots that gave up make much of that average: without them the difference of 8.4 points becomes 5.0. And it depends on the robot. One that checks each position against its wheels (a Kalman filter) lost a little less floor with shuffled errors, 1.5 points.<!-- numbers: docs/study.md, "What came out" -->
 
-| The robot                                                 | Shuffled errors cost more by | In the middle home |
-| --------------------------------------------------------- | ---------------------------: | -----------------: |
-| believes every position                                   |     8.4 points (7.0 to 10.4) |                5.9 |
-| draws its map knowing how large the errors are            |      5.4 points (3.8 to 7.4) |                2.8 |
-| checks each position against its wheels (a Kalman filter) |   −1.5 points (−3.1 to −1.1) |               −1.1 |
-
-<!-- numbers: docs/study.md, "What came out"; the three belong together -->
-
-_A point is one hundredth of the floor. Minus means that shuffled errors cost less. In brackets: where the average over many such homes plausibly lies (95% interval). The middle home has as many homes above it as below._
-
-In 60 houses that others made, the first row was 13.1 points (9.5 to 18.6), 5.8 in the middle, and again above 0 in every one. Robots that gave up make much of these averages: without them the 8.4 points become 5.0, 4.0 in the middle, and the 13.1 become 4.0, 3.1 in the middle. Little of it is there [because our robot gives up too early](docs/study.md#how-much-hangs-on-a-few-robots): with one that keeps trying for longer the 8.4 become 7.7, 5.6 in the middle.
-
-So here, noise that is new at every look made a robot that believes every position look worse than equally big errors that last. Whoever tests a cleaning robot with noise should say how often it is drawn.
-
-Homes, rules and what we would say if we were wrong were [locked before the run](study/README.md#the-protocol). Two of the nine tests failed, neither of them about the order of the errors: [which ones, and why](docs/study.md#what-came-out). [All results](study/results/README.md) are here to calculate again, and there is [a paper](docs/paper/paper.pdf), which nobody outside has reviewed yet.
-
-That errors of equal size can do unequal harm is known, for example from [path following](https://arxiv.org/abs/2609.02811). We searched arXiv and the web in December 2026 and did not find it measured for floor coverage.
+So whoever tests a cleaning robot with noise should say how often it is drawn. Two of the nine tests failed, neither of them about the order of the errors. [What came out, with the tables](docs/study.md#what-came-out) · [all results](study/results/README.md) · [the paper](docs/paper/paper.pdf), which nobody outside has reviewed yet.
 
 ## What is simulated and what is simplified
 
@@ -157,13 +141,17 @@ No real robot has driven with this brain yet. In the simulation:
 | What to move      | Exact distances between furniture and walls                                       | It tries a list of moves, not all of them, and is only as good as your drawing            |
 | The walking robot | Where it fits, what it sees and what it reaches                                   | Geometry, not physics: it always knows where it is, and cannot drop anything or fall over |
 
+## The other robot
+
+A vacuum only has to fit. [Will it carry?](https://github.com/Ilniczak/will-it-carry) asks whether a robot with two arms can bring a mug from the table to the kitchen, and lets you try it with your own room.
+
 ## Join in
 
 A flat, a brain or a piece of furniture is easy to add: [CONTRIBUTING.md](CONTRIBUTING.md) says how. A plan is [a small JSON file](docs/plan-format.md), and [your own 3D model](docs/your-own-3d-model.md) works, too. If the robot does something silly, [send us the flat][stuck].
 
 ## Who made it
 
-[Dominik Ilnicki](https://github.com/ilniczak) started this project, leads it and its study, and is responsible for both. The code, the runs and the texts were made with an AI system, Claude, on his instructions: [who did what](docs/who-did-what.md).
+[Dominik Ilnicki](https://github.com/ilniczak) started this project, leads it and its study, and is responsible for both. The code, the runs and the texts were made with AI tools on his instructions: [who did what](docs/who-did-what.md).
 
 [MIT licence](LICENSE). Three.js, the fonts, and the homes and tables of others in the study keep [their own](THIRD_PARTY_NOTICES.md).
 
